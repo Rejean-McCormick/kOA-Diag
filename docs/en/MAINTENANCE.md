@@ -14,6 +14,8 @@ py -3 -m unittest discover -s tests -p 'test_c0_reboot_v553.py' -v
 
 The graphical tests require Tk and a display. The Linux-only reboot refusal test is skipped on Windows. Use isolated temporary private storage in tests. Never run owner or live-service validation merely to validate a documentation/UI change.
 
+Alignment fixtures pass a copy of the complete Python environment to their temporary Git commands. This preserves intentionally empty configuration values after the Windows test process restores a temporary environment override.
+
 ## UI lifecycle and regression recipe
 
 A15 targets the pending Tk `poll`, `drain`, `tick` callbacks observed in the A14 Windows test log. Scheduled callbacks must be owned by the widget that created them and canceled on destruction, not merely guarded after the callback begins. Do not suppress errors globally. Existing close guards for ongoing native/contract/sync/campaign activity remain in place. Closing a view does not undo any completed work. Test destruction and reopening in a single Tk interpreter, then repeat the A14 manual navigation recipe: archive read, root switch, contracts and mandates, selected report export and manual Audit transfer. Verify no implicit execution, no leaked callbacks, no false qualification.

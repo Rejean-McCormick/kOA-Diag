@@ -1,0 +1,22 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-katalyse-fakeplant-return",
+  "owner": "Katalyse",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:15:59.242195+00:00",
+  "ended_at_utc": "2026-12-30T23:16:04.479939+00:00",
+  "cwd": "C:\\mycode\\Katalyse\\Katalyse",
+  "python_executable": "C:\\mycode\\Katalyse\\Katalyse\\.venv\\Scripts\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "scripts/qualify-fakeplant-return.py"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 1,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T230653Z-0046eb42\\native-katalyse-fakeplant-return.log"
+}

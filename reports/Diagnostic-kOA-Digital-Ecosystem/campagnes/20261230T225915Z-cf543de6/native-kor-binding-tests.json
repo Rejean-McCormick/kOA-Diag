@@ -1,0 +1,40 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-kor-binding-tests",
+  "owner": "Kor",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-30T22:59:19.158949+00:00",
+  "ended_at_utc": "2026-12-30T23:00:11.096207+00:00",
+  "cwd": "C:\\mycode\\Kor\\kor",
+  "python_executable": "C:\\mycode\\Kor\\kor\\.venv\\Scripts\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "pytest",
+    "-v",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_orgo_binding.py",
+    "tests/test_koali_health.py",
+    "tests/test_service.py"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite pytest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "passed": 31
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T225915Z-cf543de6\\native-kor-binding-tests.log",
+  "navigation_registration": {
+    "owner": "Kor",
+    "catalogue_id": "Rejean-McCormick/Kor",
+    "relative_root": "Kor/kor",
+    "present": true,
+    "scope": "C0_ADDITIONAL",
+    "registered_version": "0.7.0",
+    "qualification": "NOT_EVALUATED"
+  }
+}

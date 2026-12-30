@@ -1,7 +1,8 @@
 """A2/A3 tests use local fixtures only; no network or owner execution."""
-import json, tempfile, unittest, hashlib, shutil, subprocess
+import json, tempfile, unittest, hashlib, shutil
 from pathlib import Path
 from unittest.mock import patch
+from git_fixture import run_fixture_git
 from koa_ecosystem_diag.version_inventory import observe, Cancelled
 from koa_ecosystem_diag.alignment_analysis import analyse, constraint_result, propagation, ordered_actions, load_reference, stable_id
 from koa_ecosystem_diag.alignment_cli import validate_analysis, save, cli
@@ -20,7 +21,7 @@ class AnalysisTest(unittest.TestCase):
     def write_package(self,p,name,version,deps=None):
         (p/'package.json').write_text(json.dumps({'name':name,'version':version,'dependencies':deps or {}}))
     def git(self,p,*args):
-        subprocess.run(['git','-C',str(p),*args],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        run_fixture_git(p,*args)
     def init(self,p):
         if not shutil.which('git'): self.skipTest('Git unavailable')
         for a in [('init','-b','main'),('config','user.email','fixture@example.invalid'),('config','user.name','Fixture'),('remote','add','origin','https://github.com/demo/'+p.name+'.git'),('add','.'),('commit','-m','initial')]: self.git(p,*a)

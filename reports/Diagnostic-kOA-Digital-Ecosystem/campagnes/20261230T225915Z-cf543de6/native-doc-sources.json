@@ -1,0 +1,35 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-doc-sources",
+  "owner": "Doc Server",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-30T23:01:21.978546+00:00",
+  "ended_at_utc": "2026-12-30T23:01:22.903575+00:00",
+  "cwd": "C:\\mycode\\DocServer\\kOA-Doc-Server",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "source-probe"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Résolution du catalogue courant; aucun total historique imposé.",
+    "source": "execution",
+    "exit_code": 0,
+    "observed": {
+      "catalog_sources": 124,
+      "catalog_reported_sources": 124,
+      "language_count": 12,
+      "language_domains_present": true,
+      "missing_sources": [],
+      "missing_languages": [],
+      "policy_source": "C0-local"
+    },
+    "counts": {
+      "sources": 124,
+      "languages": 12,
+      "missing": 0
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T225915Z-cf543de6\\native-doc-sources.log"
+}

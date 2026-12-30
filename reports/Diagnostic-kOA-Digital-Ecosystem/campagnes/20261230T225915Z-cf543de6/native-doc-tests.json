@@ -1,0 +1,31 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-doc-tests",
+  "owner": "Doc Server",
+  "mode": "developpement",
+  "started_at_utc": "2026-12-30T22:59:32.815710+00:00",
+  "ended_at_utc": "2026-12-30T23:01:21.271488+00:00",
+  "cwd": "C:\\mycode\\DocServer\\kOA-Doc-Server",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 207,
+      "skipped": 2,
+      "passed": 205
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T225915Z-cf543de6\\native-doc-tests.log"
+}

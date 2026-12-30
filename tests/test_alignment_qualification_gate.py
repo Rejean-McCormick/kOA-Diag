@@ -1,9 +1,10 @@
 """A18 fixture evidence is synthetic. Real local Git identity regression."""
-import io,json,subprocess,unittest,zipfile,shutil
+import io,json,unittest,zipfile,shutil
 from pathlib import Path
 from unittest.mock import patch
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding,PublicFormat
+from git_fixture import run_fixture_git
 from koa_ecosystem_diag import qualification_gate as g, owner_evidence as e, contract_catalog as c, contract_discovery as d, contract_consolidation as a16, boundary_registry as b, qualification_gate_sync as s
 import test_alignment_contract_catalog as fixture
 
@@ -18,7 +19,7 @@ class GateTests(unittest.TestCase):
         for path in (self.f.p,self.f.q):
             (path/'test_native.py').write_bytes(b'# Synthetic fixture test definition\n')
             for args in [('init','-b','main'),('config','user.email','fixture@example.invalid'),('config','user.name','Fixture'),('config','core.autocrlf','false'),('remote','add','origin','https://github.com/demo/'+path.name+'.git'),('add','.'),('commit','-m','fixture')]:self.git(path,*args)
-    def git(self,path,*args):subprocess.run(['git','-C',str(path),*args],check=True,capture_output=True)
+    def git(self,path,*args):run_fixture_git(path,*args)
     def make_campaign(self,data):
         _,doc=d.collect(self.root)
         for t in doc['native_evidence_requests']:t['inventory_revision_context']=data['repositories'][t['repo']]['revision']

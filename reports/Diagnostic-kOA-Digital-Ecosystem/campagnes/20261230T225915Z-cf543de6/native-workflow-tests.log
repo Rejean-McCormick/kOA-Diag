@@ -1,0 +1,217 @@
+TAP version 13
+# Subtest: Explicit inputs compose deterministic protected steps, scope and source-grounded dependency reasons
+ok 1 - Explicit inputs compose deterministic protected steps, scope and source-grounded dependency reasons
+  ---
+  duration_ms: 73.7553
+  type: 'test'
+  ...
+# Subtest: Partial scope review advances A only, and public projection excludes internal records
+ok 2 - Partial scope review advances A only, and public projection excludes internal records
+  ---
+  duration_ms: 74.4957
+  type: 'test'
+  ...
+# Subtest: Withdrawing A invalidates only its dependents, creates correction, and blocks stale republication
+ok 3 - Withdrawing A invalidates only its dependents, creates correction, and blocks stale republication
+  ---
+  duration_ms: 31.7291
+  type: 'test'
+  ...
+# Subtest: When B was already published, withdrawing A preserves B and never leaks union notes
+ok 4 - When B was already published, withdrawing A preserves B and never leaks union notes
+  ---
+  duration_ms: 87.8866
+  type: 'test'
+  ...
+# Subtest: Refusal retains outgoing ownership until an authorized alternate explicitly accepts
+ok 5 - Refusal retains outgoing ownership until an authorized alternate explicitly accepts
+  ---
+  duration_ms: 28.5122
+  type: 'test'
+  ...
+# Subtest: Explicit designation gaps fail closed; invalid graph or actor edits are rejected
+ok 6 - Explicit designation gaps fail closed; invalid graph or actor edits are rejected
+  ---
+  duration_ms: 73.3738
+  type: 'test'
+  ...
+# Subtest: Same refusal mechanism is reusable for W021 and W062 without clinical or staffing disclosure
+ok 7 - Same refusal mechanism is reusable for W021 and W062 without clinical or staffing disclosure
+  ---
+  duration_ms: 5.3187
+  type: 'test'
+  ...
+# Subtest: Generated artifacts rebuild byte-for-byte and remain CLI-readable
+ok 8 - Generated artifacts rebuild byte-for-byte and remain CLI-readable
+  ---
+  duration_ms: 1731.574
+  type: 'test'
+  ...
+# Subtest: Catalog covers 8 families, 60 patterns, 40 principles and 80 operations without dangling links
+ok 9 - Catalog covers 8 families, 60 patterns, 40 principles and 80 operations without dangling links
+  ---
+  duration_ms: 47.4614
+  type: 'test'
+  ...
+# Subtest: 14 case files match their actors, stages, 170 evidence records, 56 stress tests and 70 rules
+ok 10 - 14 case files match their actors, stages, 170 evidence records, 56 stress tests and 70 rules
+  ---
+  duration_ms: 4.0619
+  type: 'test'
+  ...
+# Subtest: All 448 distinct compositions reach completion and enforce every join and dependency
+ok 11 - All 448 distinct compositions reach completion and enforce every join and dependency
+  ---
+  duration_ms: 2730.0119
+  type: 'test'
+  ...
+# 448 dependency graphs, 6560 acceptances, 672 joins checked one prerequisite early.
+# Subtest: Reopening each baseline and fully constrained step clears exactly its dependent work
+ok 12 - Reopening each baseline and fully constrained step clears exactly its dependent work
+  ---
+  duration_ms: 151.3185
+  type: 'test'
+  ...
+# 410 reopenings checked against an independent traversal.
+# Subtest: Each of the 70 rule additions and removals preserves evidence outside the affected branch
+ok 13 - Each of the 70 rule additions and removals preserves evidence outside the affected branch
+  ---
+  duration_ms: 215.0154
+  type: 'test'
+  ...
+# Subtest: Insert and remove a custom checkpoint immediately before the D05 join
+ok 14 - Insert and remove a custom checkpoint immediately before the D05 join
+  ---
+  duration_ms: 7.231
+  type: 'test'
+  ...
+# Subtest: Rules and custom inserts at one anchor form an ordered chain after both original inputs
+ok 15 - Rules and custom inserts at one anchor form an ordered chain after both original inputs
+  ---
+  duration_ms: 3.8782
+  type: 'test'
+  ...
+# Subtest: Custom parallel work survives pauses, branch edits, rework and a JSON history round trip
+ok 16 - Custom parallel work survives pauses, branch edits, rework and a JSON history round trip
+  ---
+  duration_ms: 34.6347
+  type: 'test'
+  ...
+# Subtest: Invalid custom graphs reject cycles, missing IDs, duplicate IDs and malformed links
+ok 17 - Invalid custom graphs reject cycles, missing IDs, duplicate IDs and malformed links
+  ---
+  duration_ms: 1.7759
+  type: 'test'
+  ...
+# Subtest: Invalid configurations cannot assign an unknown owner, bypass a join or add unknown rules
+ok 18 - Invalid configurations cannot assign an unknown owner, bypass a join or add unknown rules
+  ---
+  duration_ms: 1.5033
+  type: 'test'
+  ...
+# Subtest: Actor ownership, evidence and explicit checkpoint confirmation are mandatory on replay
+ok 19 - Actor ownership, evidence and explicit checkpoint confirmation are mandatory on replay
+  ---
+  duration_ms: 78.5245
+  type: 'test'
+  ...
+# Subtest: Imported history is validated from its first edition, including size and format limits
+ok 20 - Imported history is validated from its first edition, including size and format limits
+  ---
+  duration_ms: 5.219
+  type: 'test'
+  ...
+# Subtest: Five outcomes each generate eight functional draft configurations
+ok 21 - Five outcomes each generate eight functional draft configurations
+  ---
+  duration_ms: 40.5828
+  type: 'test'
+  ...
+# Subtest: The loading dock example holds release while the other 23 tables are packed
+ok 22 - The loading dock example holds release while the other 23 tables are packed
+  ---
+  duration_ms: 1.1775
+  type: 'test'
+  ...
+# Subtest: Five distinct guided runs for each of 100 role cases
+ok 23 - Five distinct guided runs for each of 100 role cases
+  ---
+  duration_ms: 65.4354
+  type: 'test'
+  ...
+# Subtest: All 500 interruptions, resolutions, handoffs and corrections replay in the original engine
+ok 24 - All 500 interruptions, resolutions, handoffs and corrections replay in the original engine
+  ---
+  duration_ms: 245.3652
+  type: 'test'
+  ...
+# Subtest: The offline application rebuilds byte for byte
+ok 25 - The offline application rebuilds byte for byte
+  ---
+  duration_ms: 787.1038
+  type: 'test'
+  ...
+# Subtest: GitHub description fits and all local documentation links resolve
+ok 26 - GitHub description fits and all local documentation links resolve
+  ---
+  duration_ms: 142.4126
+  type: 'test'
+  ...
+# Subtest: Wiki navigation covers all pages in portable and owner-specific exports
+ok 27 - Wiki navigation covers all pages in portable and owner-specific exports
+  ---
+  duration_ms: 10.1303
+  type: 'test'
+  ...
+# Subtest: All 14 wiki exercises refer to the correct rule and anchor
+ok 28 - All 14 wiki exercises refer to the correct rule and anchor
+  ---
+  duration_ms: 1.1959
+  type: 'test'
+  ...
+# Subtest: CLI regenerates the checked-in examples and validates saved sessions
+ok 29 - CLI regenerates the checked-in examples and validates saved sessions
+  ---
+  duration_ms: 4392.5099
+  type: 'test'
+  ...
+# Subtest: 100 different lead roles, missions and triggers across 10 sectors
+ok 30 - 100 different lead roles, missions and triggers across 10 sectors
+  ---
+  duration_ms: 7.0281
+  type: 'test'
+  ...
+# Subtest: Every Koali participant has a trace to the original workshop and its decisions
+ok 31 - Every Koali participant has a trace to the original workshop and its decisions
+  ---
+  duration_ms: 2.9093
+  type: 'test'
+  ...
+# Subtest: Every role workflow completes with and without its optional disruption
+ok 32 - Every role workflow completes with and without its optional disruption
+  ---
+  duration_ms: 317.7705
+  type: 'test'
+  ...
+# 1290 accepted steps, 158 joins, 1250 premature releases rejected across 200 runs.
+# Subtest: Each disruption invalidates only its target and dependent decisions
+ok 33 - Each disruption invalidates only its target and dependent decisions
+  ---
+  duration_ms: 73.8133
+  type: 'test'
+  ...
+# Subtest: Embedded Studio script renders baseline, generated workflow, public projection and recovery controllers
+ok 34 - Embedded Studio script renders baseline, generated workflow, public projection and recovery controllers
+  ---
+  duration_ms: 338.8467
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6557.6563

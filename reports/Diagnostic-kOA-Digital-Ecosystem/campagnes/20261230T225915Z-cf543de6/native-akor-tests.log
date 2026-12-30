@@ -1,0 +1,64 @@
+test_missing_repositories_fails_without_output (test_akor.BasicTests.test_missing_repositories_fails_without_output) ... ok
+test_no_mutating_injector_invocation_in_preflight (test_akor.BasicTests.test_no_mutating_injector_invocation_in_preflight) ... ok
+test_readme_is_english_utf8_and_nul_free (test_akor.BasicTests.test_readme_is_english_utf8_and_nul_free) ... ok
+test_review_escapes_untrusted_markup (test_akor.BasicTests.test_review_escapes_untrusted_markup) ... ok
+test_sources_in_flat_and_split_workspaces (test_akor.BasicTests.test_sources_in_flat_and_split_workspaces) ... ok
+test_utf8_json_and_newline (test_akor.BasicTests.test_utf8_json_and_newline) ... ok
+test_windows_launchers_ascii_crlf_and_nul_free (test_akor.BasicTests.test_windows_launchers_ascii_crlf_and_nul_free) ... ok
+test_curriculum_mismatch_never_silently_corrected (test_akor.FullSourceTests.test_curriculum_mismatch_never_silently_corrected) ... ok
+test_no_publication_or_dispatch (test_akor.FullSourceTests.test_no_publication_or_dispatch) ... ok
+test_no_secret_fragment_text_in_generated_output (test_akor.FullSourceTests.test_no_secret_fragment_text_in_generated_output) ... ok
+test_official_orgo_injector_validate_and_plan (test_akor.FullSourceTests.test_official_orgo_injector_validate_and_plan) ... ok
+test_role_projections_are_not_authorizations (test_akor.FullSourceTests.test_role_projections_are_not_authorizations) ... ok
+test_source_repositories_are_unchanged (test_akor.FullSourceTests.test_source_repositories_are_unchanged) ... ok
+test_writing_into_source_tree_is_refused (test_akor.FullSourceTests.test_writing_into_source_tree_is_refused) ... ok
+test_11_tasks_are_only_request_not_permission (test_tandem_authority_request.AuthorityRequestTests.test_11_tasks_are_only_request_not_permission) ... ok
+test_duplicate_nested_field_denied (test_tandem_authority_request.AuthorityRequestTests.test_duplicate_nested_field_denied) ... ok
+test_duplicate_task_denied (test_tandem_authority_request.AuthorityRequestTests.test_duplicate_task_denied) ... ok
+test_extra_child_personal_field_denied (test_tandem_authority_request.AuthorityRequestTests.test_extra_child_personal_field_denied) ... ok
+test_forged_permission_flag_denied (test_tandem_authority_request.AuthorityRequestTests.test_forged_permission_flag_denied) ... ok
+test_invalid_scope_denied (test_tandem_authority_request.AuthorityRequestTests.test_invalid_scope_denied) ... ok
+test_no_overlarge_or_nan (test_tandem_authority_request.AuthorityRequestTests.test_no_overlarge_or_nan) ... ok
+test_stable_sha (test_tandem_authority_request.AuthorityRequestTests.test_stable_sha) ... ok
+test_bad_scenario_ref_cannot_escape_root (test_tandem_gate.TandemGateTests.test_bad_scenario_ref_cannot_escape_root) ... ok
+test_duplicate_mission_json_rejected (test_tandem_gate.TandemGateTests.test_duplicate_mission_json_rejected) ... ok
+test_forged_done_state_rejected_against_source (test_tandem_gate.TandemGateTests.test_forged_done_state_rejected_against_source) ... ok
+test_missing_owner_module_fails_closed (test_tandem_gate.TandemGateTests.test_missing_owner_module_fails_closed) ... ok
+test_missing_source_fails_closed (test_tandem_gate.TandemGateTests.test_missing_source_fails_closed) ... ok
+test_non_synthetic_source_rejected (test_tandem_gate.TandemGateTests.test_non_synthetic_source_rejected) ... ok
+test_private_field_rejected_by_owner (test_tandem_gate.TandemGateTests.test_private_field_rejected_by_owner) ... ok
+test_report_cli_never_mutates (test_tandem_gate.TandemGateTests.test_report_cli_never_mutates) ... ok
+test_symlink_mission_is_rejected (test_tandem_gate.TandemGateTests.test_symlink_mission_is_rejected) ... ok
+test_synthetic_valid_but_never_granted (test_tandem_gate.TandemGateTests.test_synthetic_valid_but_never_granted) ... ok
+test_unreviewed_fragment_ref_rejected (test_tandem_gate.TandemGateTests.test_unreviewed_fragment_ref_rejected) ... ok
+test_wrong_release_rejected (test_tandem_gate.TandemGateTests.test_wrong_release_rejected) ... ok
+test_wrong_role_rejected (test_tandem_gate.TandemGateTests.test_wrong_role_rejected) ... ok
+test_wrong_step_ref_rejected (test_tandem_gate.TandemGateTests.test_wrong_step_ref_rejected) ... ok
+test_wrong_tenant_rejected (test_tandem_gate.TandemGateTests.test_wrong_tenant_rejected) ... ok
+test_wrong_world_rejected (test_tandem_gate.TandemGateTests.test_wrong_world_rejected) ... ok
+test_zero_expected_uuid_rejected (test_tandem_gate.TandemGateTests.test_zero_expected_uuid_rejected) ... ok
+test_all_authorizations_denied (test_tandem_intent.IntentTests.test_all_authorizations_denied) ... ok
+test_minimal_intent_has_no_private_fragments_or_student_info (test_tandem_intent.IntentTests.test_minimal_intent_has_no_private_fragments_or_student_info) ... ok
+test_reject_private_field (test_tandem_intent.IntentTests.test_reject_private_field) ... ok
+test_reject_wrong_references (test_tandem_intent.IntentTests.test_reject_wrong_references) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 3.591s
+
+OK
+{
+  "format": "akor.tandem-handoff-check/1.0",
+  "status": "synthetic_preview_checked",
+  "scenario_ref": "fete-sorciere",
+  "task_count": 2,
+  "authority": "orgo",
+  "source_sha256": "e3eadb578a6ae9f3811dfa9141eac5eab2df570fcf541dc9abceb9304dd1746e",
+  "preview_sha256": "130b6420dd1a6a66f80725d6b36062f5c4e616bd2d1db049cf8d8d239b79afb5",
+  "declared_scope_matches": true,
+  "runtime_admitted": false,
+  "teacher_authorized": false,
+  "permissions_verified": false,
+  "world_release_verified": false,
+  "dispatch_allowed": false,
+  "may_publish_to_child": false
+}

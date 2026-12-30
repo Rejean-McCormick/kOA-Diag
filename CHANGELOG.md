@@ -1,5 +1,9 @@
 # Change log — current reading layer
 
+## Unreleased — Windows Git test fixtures
+
+- Preserve the complete test environment, including empty Git configuration values, when running Git commands in temporary alignment fixtures.
+
 ## Unreleased — Kor and Akor diagnostic coverage
 
 - Observe the exact C0 supplemental registration for Kor and include the owner contract and service tests in manual plans.

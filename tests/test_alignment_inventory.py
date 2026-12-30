@@ -4,10 +4,10 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+from git_fixture import run_fixture_git
 from koa_ecosystem_diag.version_inventory import observe, Cancelled
 from koa_ecosystem_diag.alignment_cli import validate, save, cli
 
@@ -27,7 +27,7 @@ class InventoryTest(unittest.TestCase):
         result = observe(self.root,registry=self.reg); validate(result[0]); return result
 
     def git(self, *args, repo=None):
-        return subprocess.check_output(['git','-C',str(repo or self.repo),*args],stderr=subprocess.DEVNULL,text=True).strip()
+        return run_fixture_git(repo or self.repo, *args)
 
     def setup_git(self):
         if not shutil.which('git'): self.skipTest('Git unavailable')

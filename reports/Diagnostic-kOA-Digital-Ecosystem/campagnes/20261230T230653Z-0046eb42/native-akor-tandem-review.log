@@ -1,0 +1,22 @@
+{
+  "format": "tandem-education.cross-repo-offline-qualification/1.0",
+  "status": "PASS_REVIEW_ONLY",
+  "repositories": [
+    "Akor",
+    "Orgo_Worlds",
+    "Orgo"
+  ],
+  "scenario_ref": "fete-sorciere",
+  "task_count": 11,
+  "planned_case_count": 1,
+  "scope_consistent": true,
+  "runtime_admitted": false,
+  "teacher_authorized": false,
+  "permissions_verified": false,
+  "world_release_verified": false,
+  "dispatch_allowed": false,
+  "may_publish_to_child": false,
+  "workflow_published": false,
+  "db_writes": 0,
+  "network_calls": 0
+}

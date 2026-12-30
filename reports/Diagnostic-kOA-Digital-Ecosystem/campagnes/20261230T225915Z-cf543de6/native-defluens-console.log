@@ -1,0 +1,13 @@
+test_actual_check_process_runs_in_wordbench_directory (test_console.ConsoleTests.test_actual_check_process_runs_in_wordbench_directory)
+Execute a harmless local Python fixture through the real subprocess boundary. ... ok
+test_command_uses_legacy_language_scope_with_older_catalog (test_console.ConsoleTests.test_command_uses_legacy_language_scope_with_older_catalog) ... ok
+test_command_uses_recommendation_for_current_campaign_but_not_comparison (test_console.ConsoleTests.test_command_uses_recommendation_for_current_campaign_but_not_comparison) ... ok
+test_reports_are_read_only_and_preserve_raw (test_console.ConsoleTests.test_reports_are_read_only_and_preserve_raw) ... ok
+test_settings_local_only_and_absolute (test_console.ConsoleTests.test_settings_local_only_and_absolute) ... ok
+test_token_guards_api_and_settings (test_console.ConsoleTests.test_token_guards_api_and_settings) ... Ars Magna Defluens local console: http://127.0.0.1:53053/?token=kQdPwO2LuZvHt30A3cHC9SB4qjC87h9h456hdA
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.874s
+
+OK

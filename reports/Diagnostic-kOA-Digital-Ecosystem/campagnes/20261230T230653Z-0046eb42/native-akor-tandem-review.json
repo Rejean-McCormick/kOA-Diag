@@ -1,0 +1,23 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-akor-tandem-review",
+  "owner": "Akor",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:10:39.640948+00:00",
+  "ended_at_utc": "2026-12-30T23:10:40.967772+00:00",
+  "cwd": "C:\\mycode\\Ekole\\Akor\\Akor",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "run_akor.py",
+    "--verify-tandem"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Validation propriétaire terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T230653Z-0046eb42\\native-akor-tandem-review.log"
+}

@@ -1,0 +1,209 @@
+TAP version 13
+# Subtest: All 500 references open the matching Studio task in Exploration only
+ok 1 - All 500 references open the matching Studio task in Exploration only
+  ---
+  duration_ms: 3352.168
+  type: 'test'
+  ...
+# Subtest: The source, the embedded Studio and the searchable titles agree
+ok 2 - The source, the embedded Studio and the searchable titles agree
+  ---
+  duration_ms: 81.5601
+  type: 'test'
+  ...
+# Subtest: all 170 workshop decisions have only their intended navigation fields
+ok 3 - all 170 workshop decisions have only their intended navigation fields
+  ---
+  duration_ms: 10.0142
+  type: 'test'
+  ...
+# Subtest: summary separates all 73 participants, including classmates with the same role
+ok 4 - summary separates all 73 participants, including classmates with the same role
+  ---
+  duration_ms: 3.4315
+  type: 'test'
+  ...
+# Subtest: explicit app labels support cross-app steps and interruptions in order
+ok 5 - explicit app labels support cross-app steps and interruptions in order
+  ---
+  duration_ms: 17.4803
+  type: 'test'
+  ...
+# Subtest: missing product names stay unmapped and never become destinations
+ok 6 - missing product names stay unmapped and never become destinations
+  ---
+  duration_ms: 0.7305
+  type: 'test'
+  ...
+# Subtest: bad IDs, duplicate cases, duplicate steps, partial data and oversize input are refused
+ok 7 - bad IDs, duplicate cases, duplicate steps, partial data and oversize input are refused
+  ---
+  duration_ms: 2.8732
+  type: 'test'
+  ...
+# Subtest: the portable browser API works without require or module globals
+ok 8 - the portable browser API works without require or module globals
+  ---
+  duration_ms: 18.8875
+  type: 'test'
+  ...
+# Subtest: additional local W files project every baseline decision and interruption
+ok 9 - additional local W files project every baseline decision and interruption
+  ---
+  duration_ms: 195.3893
+  type: 'test'
+  ...
+# Subtest: Proposed controls preserve baseline dependencies and require owner review
+ok 10 - Proposed controls preserve baseline dependencies and require owner review
+  ---
+  duration_ms: 9.6453
+  type: 'test'
+  ...
+# Subtest: A required descendant reveals its ancestors in inventory order, never its siblings
+ok 11 - A required descendant reveals its ancestors in inventory order, never its siblings
+  ---
+  duration_ms: 4.7129
+  type: 'test'
+  ...
+# Subtest: A broken inventory fails before rendering
+ok 12 - A broken inventory fails before rendering
+  ---
+  duration_ms: 1.0114
+  type: 'test'
+  ...
+# Subtest: Every profile, stage, app request and mode respects admission, fallback and stage ownership
+ok 13 - Every profile, stage, app request and mode respects admission, fallback and stage ownership
+  ---
+  duration_ms: 39.9825
+  type: 'test'
+  ...
+# 360 projections including unknown destinations
+# Subtest: Work moves from inspection to the city and back to the site without moving authority
+ok 14 - Work moves from inspection to the city and back to the site without moving authority
+  ---
+  duration_ms: 0.5148
+  type: 'test'
+  ...
+# Subtest: The public visitor cannot enter Orgo, inspect staff records or reveal another app through expansion
+ok 15 - The public visitor cannot enter Orgo, inspect staff records or reveal another app through expansion
+  ---
+  duration_ms: 0.8198
+  type: 'test'
+  ...
+# Subtest: The design reference shows every Orgo section but can never advance a case
+ok 16 - The design reference shows every Orgo section but can never advance a case
+  ---
+  duration_ms: 1.4966
+  type: 'test'
+  ...
+# Subtest: Only the assigned person at the right station with both confirmations can advance
+ok 17 - Only the assigned person at the right station with both confirmations can advance
+  ---
+  duration_ms: 9.6234
+  type: 'test'
+  ...
+# Subtest: Unknown identities, inherited object keys and invalid stages fail closed
+ok 18 - Unknown identities, inherited object keys and invalid stages fail closed
+  ---
+  duration_ms: 0.8816
+  type: 'test'
+  ...
+# Subtest: Malformed identities and confirmation objects cannot substitute for expected types
+ok 19 - Malformed identities and confirmation objects cannot substitute for expected types
+  ---
+  duration_ms: 0.4369
+  type: 'test'
+  ...
+# Subtest: The field mask can reveal an extra action but cannot give a shopkeeper an internal field
+ok 20 - The field mask can reveal an extra action but cannot give a shopkeeper an internal field
+  ---
+  duration_ms: 0.7222
+  type: 'test'
+  ...
+# Subtest: Every destination has a unique address and an existing parent where applicable
+ok 21 - Every destination has a unique address and an existing parent where applicable
+  ---
+  duration_ms: 5.7289
+  type: 'test'
+  ...
+# Subtest: The seven source universes expose 68 distinct worlds, including all 13 Mosaic cases
+ok 22 - The seven source universes expose 68 distinct worlds, including all 13 Mosaic cases
+  ---
+  duration_ms: 0.8131
+  type: 'test'
+  ...
+# Subtest: The two independent school catalogues contain 234 lessons and remain distinct from the three campuses
+ok 23 - The two independent school catalogues contain 234 lessons and remain distinct from the three campuses
+  ---
+  duration_ms: 65.2936
+  type: 'test'
+  ...
+# Subtest: UCCKK and Kristal Farms expose each matching kind without merging their identities
+ok 24 - UCCKK and Kristal Farms expose each matching kind without merging their identities
+  ---
+  duration_ms: 52.475
+  type: 'test'
+  ...
+# Subtest: A shared Moodle path always retains the requested site identity
+ok 25 - A shared Moodle path always retains the requested site identity
+  ---
+  duration_ms: 39.3389
+  type: 'test'
+  ...
+# Subtest: Search goes directly to a world view and can retain or explicitly change the current view
+ok 26 - Search goes directly to a world view and can retain or explicitly change the current view
+  ---
+  duration_ms: 54.5057
+  type: 'test'
+  ...
+# Subtest: All 765 original Studio anchors retain actor, place and exact case-scoped IDs
+ok 27 - All 765 original Studio anchors retain actor, place and exact case-scoped IDs
+  ---
+  duration_ms: 6.0945
+  type: 'test'
+  ...
+# Subtest: Exact Studio references outrank similar words or IDs embedded in the place label
+ok 28 - Exact Studio references outrank similar words or IDs embedded in the place label
+  ---
+  duration_ms: 92.3294
+  type: 'test'
+  ...
+# Subtest: Child searches, pins, recents and direct addresses stay inside the three selected lessons
+ok 29 - Child searches, pins, recents and direct addresses stay inside the three selected lessons
+  ---
+  duration_ms: 2.9814
+  type: 'test'
+  ...
+# Subtest: A school profile can reach permitted Mosaic learning, while restricted views stay absent
+ok 30 - A school profile can reach permitted Mosaic learning, while restricted views stay absent
+  ---
+  duration_ms: 3.9549
+  type: 'test'
+  ...
+# Subtest: Unrecognized identities and malformed destinations cannot grant access
+ok 31 - Unrecognized identities and malformed destinations cannot grant access
+  ---
+  duration_ms: 1.2464
+  type: 'test'
+  ...
+# Subtest: The app name reveals primary contexts first, without flooding the initial results
+ok 32 - The app name reveals primary contexts first, without flooding the initial results
+  ---
+  duration_ms: 4.7989
+  type: 'test'
+  ...
+# Subtest: Searching every full reference ranks the correct destination first
+ok 33 - Searching every full reference ranks the correct destination first
+  ---
+  duration_ms: 6043.0637
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6833.5497

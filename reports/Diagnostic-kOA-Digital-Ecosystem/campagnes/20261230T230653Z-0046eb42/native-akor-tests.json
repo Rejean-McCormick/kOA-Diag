@@ -1,0 +1,30 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-akor-tests",
+  "owner": "Akor",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:10:36.974996+00:00",
+  "ended_at_utc": "2026-12-30T23:10:39.135618+00:00",
+  "cwd": "C:\\mycode\\Ekole\\Akor\\Akor",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite unittest courante terminée.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 43,
+      "passed": 43
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T230653Z-0046eb42\\native-akor-tests.log"
+}

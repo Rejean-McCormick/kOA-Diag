@@ -1,0 +1,32 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-kor-orgo",
+  "owner": "Kor",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:10:36.435142+00:00",
+  "ended_at_utc": "2026-12-30T23:10:36.495430+00:00",
+  "cwd": "C:\\mycode\\Kor\\kor",
+  "python_executable": null,
+  "node_executable": null,
+  "arguments": [],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Lecture authentifiée Kor–Orgo confirmée par la sonde propriétaire.",
+    "source": "execution",
+    "observed": {
+      "port": 8305,
+      "http_code": 200,
+      "orgo_ready": true
+    }
+  },
+  "local_log": null,
+  "navigation_registration": {
+    "owner": "Kor",
+    "catalogue_id": "Rejean-McCormick/Kor",
+    "relative_root": "Kor/kor",
+    "present": true,
+    "scope": "C0_ADDITIONAL",
+    "registered_version": "0.7.0",
+    "qualification": "NOT_EVALUATED"
+  }
+}

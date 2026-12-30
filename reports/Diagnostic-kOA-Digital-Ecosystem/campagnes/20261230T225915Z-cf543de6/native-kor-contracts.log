@@ -1,0 +1,2 @@
+22 schemas meta-validated; 14 payloads: positive, empty, unknown-field and required-field checks PASS
+Canonical IK/owner conformance: BLOCKED (canonical sources not supplied)

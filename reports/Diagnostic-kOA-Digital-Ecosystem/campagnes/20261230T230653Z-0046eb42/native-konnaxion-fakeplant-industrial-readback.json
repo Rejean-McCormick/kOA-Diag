@@ -1,0 +1,22 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-konnaxion-fakeplant-industrial-readback",
+  "owner": "Konnaxion",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:15:56.244429+00:00",
+  "ended_at_utc": "2026-12-30T23:16:04.815962+00:00",
+  "cwd": "C:\\mycode\\Konnaxion\\Konnaxion",
+  "python_executable": "C:\\Users\\rejea\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+  "node_executable": null,
+  "arguments": [
+    "scripts/qualify-fakeplant-industrial.py"
+  ],
+  "result": {
+    "verdict": "FAIL",
+    "detail": "La validation propriétaire a signalé un écart.",
+    "source": "execution",
+    "exit_code": 1,
+    "counts": {}
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T230653Z-0046eb42\\native-konnaxion-fakeplant-industrial-readback.log"
+}

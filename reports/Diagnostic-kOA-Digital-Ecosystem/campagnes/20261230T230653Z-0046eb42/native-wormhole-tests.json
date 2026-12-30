@@ -1,0 +1,43 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-wormhole-tests",
+  "owner": "kOA-Wormhole",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:10:41.555536+00:00",
+  "ended_at_utc": "2026-12-30T23:10:49.004616+00:00",
+  "cwd": "C:\\mycode\\kOA_Digital_Ecosystem\\kOA-Wormhole",
+  "python_executable": null,
+  "node_executable": "C:\\Program Files\\Volta\\node.EXE",
+  "arguments": [
+    "--test",
+    "--test-reporter=tap",
+    "masks/catalog.test.js",
+    "masks/visibility.test.js",
+    "wayfinder.test.js",
+    "journeys.test.js"
+  ],
+  "result": {
+    "verdict": "PASS",
+    "detail": "Suite Node locale; les tests ignorés restent explicites.",
+    "source": "execution",
+    "exit_code": 0,
+    "counts": {
+      "tests": 33,
+      "pass": 33,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "local_log": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\campagnes\\20261230T230653Z-0046eb42\\native-wormhole-tests.log",
+  "navigation_registration": {
+    "owner": "kOA-Wormhole",
+    "catalogue_id": "Rejean-McCormick/kOA-Wormhole",
+    "relative_root": "kOA_Digital_Ecosystem/kOA-Wormhole",
+    "present": true,
+    "scope": "C0_ADDITIONAL",
+    "registered_version": "v2",
+    "qualification": "NOT_EVALUATED"
+  }
+}

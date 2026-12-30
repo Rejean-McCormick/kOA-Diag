@@ -1,0 +1,33 @@
+{
+  "schema": "koa.diag.native-validation-evidence/2",
+  "step_id": "native-wormhole-http",
+  "owner": "kOA-Wormhole",
+  "mode": "approfondie",
+  "started_at_utc": "2026-12-30T23:10:54.083068+00:00",
+  "ended_at_utc": "2026-12-30T23:10:54.205456+00:00",
+  "cwd": "C:\\mycode\\kOA_Digital_Ecosystem\\kOA-Wormhole",
+  "python_executable": null,
+  "node_executable": null,
+  "arguments": [],
+  "result": {
+    "verdict": "PASS",
+    "detail": "HTTP 200; empreinte déclarée identique au HTML du dépôt.",
+    "source": "execution",
+    "observed": {
+      "port": 47653,
+      "http_code": 200,
+      "checkout_sha256": "38ee3e57ddf71308681055bb2f26d556d1cde11ff316a1ce304d70b4f1fba4d8",
+      "served_sha256": "38ee3e57ddf71308681055bb2f26d556d1cde11ff316a1ce304d70b4f1fba4d8"
+    }
+  },
+  "local_log": null,
+  "navigation_registration": {
+    "owner": "kOA-Wormhole",
+    "catalogue_id": "Rejean-McCormick/kOA-Wormhole",
+    "relative_root": "kOA_Digital_Ecosystem/kOA-Wormhole",
+    "present": true,
+    "scope": "C0_ADDITIONAL",
+    "registered_version": "v2",
+    "qualification": "NOT_EVALUATED"
+  }
+}

@@ -1,0 +1,2118 @@
+TAP version 13
+# {"timestamp":"2026-12-30T23:15:09.948Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"c384c311-564f-40b2-9ced-c864c37d1337","principalId":"local-user","endpoint":"/api/bootstrap","status":200,"durationMs":21.65}
+# {"timestamp":"2026-12-30T23:15:10.276Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"f3eb4d1b-abd0-4413-ad87-93654d9abbe4","principalId":"local-user","endpoint":"/api/query","status":200,"durationMs":5.14}
+# {"timestamp":"2026-12-30T23:15:10.370Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"0c29fdfd-aff1-4b2b-b5b0-a3c51cb24c5b","principalId":"local-user","endpoint":"/api/constellation","status":200,"durationMs":88.15}
+# {"timestamp":"2026-12-30T23:15:10.385Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"8ff0534c-c02e-4d3b-bcec-a9a107fb96cc","principalId":"local-user","endpoint":"/api/navigation/plan","status":200,"durationMs":10.02}
+# {"timestamp":"2026-12-30T23:15:10.546Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"58a03de7-f69a-41d8-8aea-62296650cdaf","principalId":"local-user","endpoint":"/api/navigation/project","status":200,"durationMs":155.1}
+# {"timestamp":"2026-12-30T23:15:10.552Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"4c235777-c45e-4d63-987b-5ea406a4cb56","principalId":null,"endpoint":"/api/query","status":403,"code":"ACCESS_DENIED","message":"Origine non autorisée."}
+# {"timestamp":"2026-12-30T23:15:10.552Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"4c235777-c45e-4d63-987b-5ea406a4cb56","principalId":null,"endpoint":"/api/query","status":403,"durationMs":0.97}
+# {"timestamp":"2026-12-30T23:15:10.557Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"08865771-b133-4d16-9e7c-f1c4b766cac5","principalId":"local-user","endpoint":"/api/query","status":415,"code":"INVALID_QUERY","message":"Content-Type application/json requis."}
+# {"timestamp":"2026-12-30T23:15:10.558Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"08865771-b133-4d16-9e7c-f1c4b766cac5","principalId":"local-user","endpoint":"/api/query","status":415,"durationMs":0.9}
+# {"timestamp":"2026-12-30T23:15:10.571Z","level":"error","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"1d1eb34d-3207-4277-aeaa-136d70db8751","principalId":"local-user","endpoint":"/api/sa","status":503,"code":"SA_UNAVAILABLE","message":"Aucun service SA configuré."}
+# {"timestamp":"2026-12-30T23:15:10.571Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"1d1eb34d-3207-4277-aeaa-136d70db8751","principalId":"local-user","endpoint":"/api/sa","status":503,"durationMs":10.07}
+# {"timestamp":"2026-12-30T23:15:10.576Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"bb15843a-1953-4bde-8736-00232ea257b2","principalId":"local-user","endpoint":"/api/query","status":400,"code":"INVALID_QUERY","message":"query-spec: / must have required property 'schemaVersion'; / must have required property 'context'; / must have required property 'selection'"}
+# {"timestamp":"2026-12-30T23:15:10.576Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"bb15843a-1953-4bde-8736-00232ea257b2","principalId":"local-user","endpoint":"/api/query","status":400,"durationMs":1.41}
+# {"timestamp":"2026-12-30T23:15:10.582Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"07411d00-08d6-4f2e-88ff-0b1d7db736e7","principalId":"local-user","endpoint":"/api/query","status":413,"code":"PAYLOAD_TOO_LARGE","message":"Requête limitée à 64 Kio."}
+# {"timestamp":"2026-12-30T23:15:10.583Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"07411d00-08d6-4f2e-88ff-0b1d7db736e7","principalId":"local-user","endpoint":"/api/query","status":413,"durationMs":2}
+# {"timestamp":"2026-12-30T23:15:10.585Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"9e316a44-9de2-4afb-8ead-b71a065324ca","principalId":"local-user","endpoint":"/api/nope","status":404,"code":"NOT_FOUND","message":"Endpoint introuvable."}
+# {"timestamp":"2026-12-30T23:15:10.588Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"9e316a44-9de2-4afb-8ead-b71a065324ca","principalId":"local-user","endpoint":"/api/nope","status":404,"durationMs":2.35}
+# {"timestamp":"2026-12-30T23:15:10.669Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"fd0a0d6a-ace2-4c4c-9c10-6fc5bcb0f61b","principalId":"local-user","endpoint":"/api/validate-state","status":200,"durationMs":3.67}
+# {"timestamp":"2026-12-30T23:15:10.673Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"8144967e-ad6c-42c3-9467-2dbf7c387234","principalId":"local-user","endpoint":"/api/validate-state","status":409,"code":"CONTEXT_UNAVAILABLE","message":"Politique de lecture inconnue."}
+# {"timestamp":"2026-12-30T23:15:10.674Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"8144967e-ad6c-42c3-9467-2dbf7c387234","principalId":"local-user","endpoint":"/api/validate-state","status":409,"durationMs":2.34}
+# {"timestamp":"2026-12-30T23:15:10.678Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: HTTP API serves working queries, validation and explicit SA unavailability
+ok 1 - HTTP API serves working queries, validation and explicit SA unavailability
+  ---
+  duration_ms: 1404.0112
+  type: 'test'
+  ...
+# Subtest: session cookie carries no bearer token, is HttpOnly Secure Strict and restores read principal
+ok 2 - session cookie carries no bearer token, is HttpOnly Secure Strict and restores read principal
+  ---
+  duration_ms: 24.1571
+  type: 'test'
+  ...
+# Subtest: session refuses tampered or expired receipts and any rotated auth token
+ok 3 - session refuses tampered or expired receipts and any rotated auth token
+  ---
+  duration_ms: 3.4009
+  type: 'test'
+  ...
+# Subtest: explicit bearer overrides cookie, and wrong bearer cannot fall through to valid cookie
+ok 4 - explicit bearer overrides cookie, and wrong bearer cannot fall through to valid cookie
+  ---
+  duration_ms: 0.7817
+  type: 'test'
+  ...
+# Subtest: login receipt also works with multiple principals and stays scoped to the token
+ok 5 - login receipt also works with multiple principals and stays scoped to the token
+  ---
+  duration_ms: 5.8574
+  type: 'test'
+  ...
+# Subtest: session endpoints set an HttpOnly cookie and do not leak token into response JSON
+ok 6 - session endpoints set an HttpOnly cookie and do not leak token into response JSON
+  ---
+  duration_ms: 6.9984
+  type: 'test'
+  ...
+# Subtest: login no longer writes the bearer token to browser sessionStorage
+ok 7 - login no longer writes the bearer token to browser sessionStorage
+  ---
+  duration_ms: 2.4414
+  type: 'test'
+  ...
+# Subtest: user-provided logo remains in the supplied \#1e6864 hue
+ok 8 - user-provided logo remains in the supplied \#1e6864 hue
+  ---
+  duration_ms: 4.5065
+  type: 'test'
+  ...
+# Subtest: six localized UI notices; no candidate promotion
+ok 9 - six localized UI notices; no candidate promotion
+  ---
+  duration_ms: 3.9887
+  type: 'test'
+  ...
+# Subtest: observed markers, not guesses from words
+ok 10 - observed markers, not guesses from words
+  ---
+  duration_ms: 4.8704
+  type: 'test'
+  ...
+# Subtest: only explicitly configured loopback destination
+ok 11 - only explicitly configured loopback destination
+  ---
+  duration_ms: 0.9982
+  type: 'test'
+  ...
+# Subtest: local language switch validates exact dataset, graph, identity and language
+ok 12 - local language switch validates exact dataset, graph, identity and language
+  ---
+  duration_ms: 1.1532
+  type: 'test'
+  ...
+# Subtest: entry point uses actual distinct neighbors, not identifiers, and title when connected
+ok 13 - entry point uses actual distinct neighbors, not identifiers, and title when connected
+  ---
+  duration_ms: 5.737
+  type: 'test'
+  ...
+# Subtest: direct candidates preserve directions, provenance and authorization, deduplicate neighbors
+ok 14 - direct candidates preserve directions, provenance and authorization, deduplicate neighbors
+  ---
+  duration_ms: 5.386
+  type: 'test'
+  ...
+# Subtest: projection preserves native IDs, raw assertions, qualifiers and direction; no promotion
+ok 15 - projection preserves native IDs, raw assertions, qualifiers and direction; no promotion
+  ---
+  duration_ms: 48.2502
+  type: 'test'
+  ...
+# Subtest: mixed object types are separated in the derived registry only
+ok 16 - mixed object types are separated in the derived registry only
+  ---
+  duration_ms: 3.0645
+  type: 'test'
+  ...
+# Subtest: native direct term takes precedence; missing never invented
+ok 17 - native direct term takes precedence; missing never invented
+  ---
+  duration_ms: 12.3772
+  type: 'test'
+  ...
+# Subtest: rejects unverified profiles, wrong language and duplicates
+ok 18 - rejects unverified profiles, wrong language and duplicates
+  ---
+  duration_ms: 1.4894
+  type: 'test'
+  ...
+# Subtest: existing structural profiler and planner consume projection without a new explorer
+ok 19 - existing structural profiler and planner consume projection without a new explorer
+  ---
+  duration_ms: 68.9717
+  type: 'test'
+  ...
+# Subtest: missing terms and source references are presentation-only, stable and localized
+ok 20 - missing terms and source references are presentation-only, stable and localized
+  ---
+  duration_ms: 65.7688
+  type: 'test'
+  ...
+# Subtest: historical engine runs query, facets, entity detail and constellation on private projection
+ok 21 - historical engine runs query, facets, entity detail and constellation on private projection
+  ---
+  duration_ms: 368.7664
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:10.973Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"2725a450-379f-46d3-97ca-28ec1497cfa1","principalId":"denied","endpoint":"/api/kristals","status":403,"code":"ACCESS_DENIED","message":"Accès v11 non autorisé."}
+# {"timestamp":"2026-12-30T23:15:11.020Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"41e29a25-5e16-4d0d-97fb-ec26eb13dbef","principalId":"denied","endpoint":"/api/bootstrap","status":403,"code":"ACCESS_DENIED","message":"Accès v11 non autorisé."}
+# {"timestamp":"2026-12-30T23:15:11.036Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"565cdec5-c70d-4ce0-8021-302bc424650e","principalId":"denied","endpoint":"/api/c1/reference","status":403,"code":"ACCESS_DENIED","message":"Accès v11 non autorisé."}
+# {"timestamp":"2026-12-30T23:15:11.108Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"5ba68ff6-590a-43de-a40f-0f005233f5e4","principalId":"denied","endpoint":"/api/c1/reference-targets","status":403,"code":"ACCESS_DENIED","message":"Accès v11 non autorisé."}
+# {"timestamp":"2026-12-30T23:15:10.980Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"2725a450-379f-46d3-97ca-28ec1497cfa1","principalId":"denied","endpoint":"/api/kristals","status":403,"durationMs":9.12}
+# {"timestamp":"2026-12-30T23:15:11.021Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"41e29a25-5e16-4d0d-97fb-ec26eb13dbef","principalId":"denied","endpoint":"/api/bootstrap","status":403,"durationMs":1.63}
+# {"timestamp":"2026-12-30T23:15:11.037Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"565cdec5-c70d-4ce0-8021-302bc424650e","principalId":"denied","endpoint":"/api/c1/reference","status":403,"durationMs":1.74}
+# {"timestamp":"2026-12-30T23:15:11.108Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"5ba68ff6-590a-43de-a40f-0f005233f5e4","principalId":"denied","endpoint":"/api/c1/reference-targets","status":403,"durationMs":0.82}
+# {"timestamp":"2026-12-30T23:15:11.113Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: private mode denies LAN and unauthorized principals before reading sources
+ok 22 - private mode denies LAN and unauthorized principals before reading sources
+  ---
+  duration_ms: 1061.6337
+  type: 'test'
+  ...
+# Subtest: projection preserves native IDs, raw assertions, qualifiers and direction; no promotion
+ok 23 - projection preserves native IDs, raw assertions, qualifiers and direction; no promotion
+  ---
+  duration_ms: 9.1703
+  type: 'test'
+  ...
+# Subtest: mixed object types are separated in the derived registry only
+ok 24 - mixed object types are separated in the derived registry only
+  ---
+  duration_ms: 1.0532
+  type: 'test'
+  ...
+# Subtest: native direct term takes precedence; missing never invented
+ok 25 - native direct term takes precedence; missing never invented
+  ---
+  duration_ms: 0.9358
+  type: 'test'
+  ...
+# Subtest: rejects unverified profiles, wrong language and duplicates
+ok 26 - rejects unverified profiles, wrong language and duplicates
+  ---
+  duration_ms: 34.4118
+  type: 'test'
+  ...
+# Subtest: existing structural profiler and planner consume projection without a new explorer
+ok 27 - existing structural profiler and planner consume projection without a new explorer
+  ---
+  duration_ms: 29.9985
+  type: 'test'
+  ...
+# Subtest: missing terms and source references are presentation-only, stable and localized
+ok 28 - missing terms and source references are presentation-only, stable and localized
+  ---
+  duration_ms: 0.8528
+  type: 'test'
+  ...
+# Subtest: hover preview omits already visible center by identity, preserves real reverse evidence and other nodes
+ok 29 - hover preview omits already visible center by identity, preserves real reverse evidence and other nodes
+  ---
+  duration_ms: 3.3876
+  type: 'test'
+  ...
+# Subtest: declared fallback language remains visible even on truncated graph labels
+ok 30 - declared fallback language remains visible even on truncated graph labels
+  ---
+  duration_ms: 3.4795
+  type: 'test'
+  ...
+# Subtest: shared declared reference rather than local number or label; mapping statuses retained
+ok 31 - shared declared reference rather than local number or label; mapping statuses retained
+  ---
+  duration_ms: 94.5103
+  type: 'test'
+  ...
+# Subtest: reject missing, mismatched, ambiguous or non-admissible declared mappings
+ok 32 - reject missing, mismatched, ambiguous or non-admissible declared mappings
+  ---
+  duration_ms: 1.5225
+  type: 'test'
+  ...
+# Subtest: no mapping is not a fabricated reference; raw Q and promoted observations refused
+ok 33 - no mapping is not a fabricated reference; raw Q and promoted observations refused
+  ---
+  duration_ms: 0.4311
+  type: 'test'
+  ...
+# Subtest: bounded result explicitly reports truncation
+ok 34 - bounded result explicitly reports truncation
+  ---
+  duration_ms: 0.2985
+  type: 'test'
+  ...
+# Subtest: pinned declarations checked, locale and access enforced, source excluded, tampering refused
+ok 35 - pinned declarations checked, locale and access enforced, source excluded, tampering refused
+  ---
+  duration_ms: 170.0452
+  type: 'test'
+  ...
+# Subtest: MESH search covers whole inventory, exact matches first, stable pages, missing IDs only by explicit identity
+ok 36 - MESH search covers whole inventory, exact matches first, stable pages, missing IDs only by explicit identity
+  ---
+  duration_ms: 72.2035
+  type: 'test'
+  ...
+# Subtest: bounded historical projections preserve all raw assertions, directions, qualifiers and stable source and missing labels
+ok 37 - bounded historical projections preserve all raw assertions, directions, qualifiers and stable source and missing labels
+  ---
+  duration_ms: 13.7495
+  type: 'test'
+  ...
+# Subtest: isolated identities do not gain synthetic edges, invalid offsets and contexts refused
+ok 38 - isolated identities do not gain synthetic edges, invalid offsets and contexts refused
+  ---
+  duration_ms: 2.8792
+  type: 'test'
+  ...
+# Subtest: historical Engine renders all direct neighbors of each MESH window and retains detail evidence
+ok 39 - historical Engine renders all direct neighbors of each MESH window and retains detail evidence
+  ---
+  duration_ms: 42.6806
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:10.601Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"60b9154d-bef3-4fd4-b21e-3c94511aab5f","principalId":"local-user","endpoint":"/api/kristals","status":200,"durationMs":7.29}
+# {"timestamp":"2026-12-30T23:15:12.516Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"70cc8d32-7150-463c-9332-9518d5e82044","principalId":"local-user","endpoint":"/api/bootstrap","status":200,"durationMs":1851.09}
+# {"timestamp":"2026-12-30T23:15:12.573Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"64684c23-cb02-4de3-8a70-9baa9a8d596f","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":200,"durationMs":45.16}
+# {"timestamp":"2026-12-30T23:15:12.642Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"3bb7f652-658e-4f19-8afc-16e09a5f5f00","principalId":"local-user","endpoint":"/api/c1/reference","status":200,"durationMs":64.9}
+# {"timestamp":"2026-12-30T23:15:12.683Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"265434ea-756d-4f01-a182-7d304d8503fe","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":409,"durationMs":12.44}
+# {"timestamp":"2026-12-30T23:15:12.688Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"d52230c8-ed8c-4037-ae16-6e6bf93c0147","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":400,"durationMs":1.16}
+# {"timestamp":"2026-12-30T23:15:12.703Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"80a8e2a5-de40-4457-8c21-43c2eb89f81e","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":404,"durationMs":10.75}
+# {"timestamp":"2026-12-30T23:15:12.717Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"18823c77-f8a9-4d72-883a-2e1b644f9ed1","principalId":"local-user","endpoint":"/api/c1/mesh/search","status":200,"durationMs":9.62}
+# {"timestamp":"2026-12-30T23:15:12.839Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"89125f27-d65c-4550-b84a-cd3768c9416e","principalId":"local-user","endpoint":"/api/constellation","status":200,"durationMs":38.65}
+# {"timestamp":"2026-12-30T23:15:12.893Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"863debcc-c657-4e74-82c9-1a48cb0f2526","principalId":"local-user","endpoint":"/api/constellation","status":200,"durationMs":49.71}
+# {"timestamp":"2026-12-30T23:15:12.925Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"9184cc7a-d80c-45ff-9eef-01d17e9c12de","principalId":"local-user","endpoint":"/api/entity","status":200,"durationMs":25.46}
+# {"timestamp":"2026-12-30T23:15:12.681Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"265434ea-756d-4f01-a182-7d304d8503fe","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":409,"code":"C1_MESH_EXPLORER","message":"Contexte MESH périmé."}
+# {"timestamp":"2026-12-30T23:15:12.687Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"d52230c8-ed8c-4037-ae16-6e6bf93c0147","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":400,"code":"INVALID_QUERY","message":"Identité native requise."}
+# {"timestamp":"2026-12-30T23:15:12.701Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"80a8e2a5-de40-4457-8c21-43c2eb89f81e","principalId":"local-user","endpoint":"/api/c1/reference-targets","status":404,"code":"C1_REFERENCE_NAVIGATION","message":"Entité indisponible."}
+# {"timestamp":"2026-12-30T23:15:12.980Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"e620819b-5b30-4313-a12b-fa8e87fcb6a4","principalId":"local-user","endpoint":"/api/constellation","status":200,"durationMs":51.36}
+# {"timestamp":"2026-12-30T23:15:13.012Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"cef25d50-72c3-4533-9d16-f6804b4e0145","principalId":"local-user","endpoint":"/api/constellation","status":409,"durationMs":27.36}
+# {"timestamp":"2026-12-30T23:15:13.020Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"220479cd-b638-4567-876a-a8ad309db327","principalId":"local-user","endpoint":"/api/query","status":404,"durationMs":2.13}
+# {"timestamp":"2026-12-30T23:15:13.070Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"7162c7d1-41f1-4e32-8cb3-124cbea72ecc","principalId":"local-user","endpoint":"/api/constellation","status":400,"durationMs":45.09}
+# {"timestamp":"2026-12-30T23:15:13.073Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"15fa17c4-b3f7-401f-bed3-13e98aad1e8e","principalId":"local-user","endpoint":"/api/v11/view","status":422,"durationMs":0.93}
+# {"timestamp":"2026-12-30T23:15:13.222Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: MESH is selectable and uses bounded historical constellation endpoint, rejects stale context and full legacy query
+ok 40 - MESH is selectable and uses bounded historical constellation endpoint, rejects stale context and full legacy query
+  ---
+  duration_ms: 3327.2883
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:13.011Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"cef25d50-72c3-4533-9d16-f6804b4e0145","principalId":"local-user","endpoint":"/api/constellation","status":409,"code":"C1_MESH_EXPLORER","message":"Contexte MESH périmé."}
+# {"timestamp":"2026-12-30T23:15:13.018Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"220479cd-b638-4567-876a-a8ad309db327","principalId":"local-user","endpoint":"/api/query","status":404,"code":"NOT_FOUND","message":"MESH : fonctionnalité non disponible en lecture paginée."}
+# {"timestamp":"2026-12-30T23:15:13.069Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"7162c7d1-41f1-4e32-8cb3-124cbea72ecc","principalId":"local-user","endpoint":"/api/constellation","status":400,"code":"C1_MESH_EXPLORER","message":"Page MESH invalide."}
+# {"timestamp":"2026-12-30T23:15:13.073Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"15fa17c4-b3f7-401f-bed3-13e98aad1e8e","principalId":"local-user","endpoint":"/api/v11/view","status":422,"code":"V11_PAGED_REQUIRED","message":"MESH : utiliser la lecture paginée."}
+# Subtest: MESH search covers whole inventory, exact matches first, stable pages, missing IDs only by explicit identity
+ok 41 - MESH search covers whole inventory, exact matches first, stable pages, missing IDs only by explicit identity
+  ---
+  duration_ms: 8.0909
+  type: 'test'
+  ...
+# Subtest: bounded historical projections preserve all raw assertions, directions, qualifiers and stable source and missing labels
+ok 42 - bounded historical projections preserve all raw assertions, directions, qualifiers and stable source and missing labels
+  ---
+  duration_ms: 7.6552
+  type: 'test'
+  ...
+# Subtest: isolated identities do not gain synthetic edges, invalid offsets and contexts refused
+ok 43 - isolated identities do not gain synthetic edges, invalid offsets and contexts refused
+  ---
+  duration_ms: 5.8754
+  type: 'test'
+  ...
+# Subtest: page is bounded, reports full counts and leaves identity inventory intact
+ok 44 - page is bounded, reports full counts and leaves identity inventory intact
+  ---
+  duration_ms: 4.7051
+  type: 'test'
+  ...
+# Subtest: searches all entity rows by external term or KQ
+ok 45 - searches all entity rows by external term or KQ
+  ---
+  duration_ms: 2.3173
+  type: 'test'
+  ...
+# Subtest: neighborhood paginates without deleting source references, incoming assertions preserved
+ok 46 - neighborhood paginates without deleting source references, incoming assertions preserved
+  ---
+  duration_ms: 13.1848
+  type: 'test'
+  ...
+# Subtest: bad queries and hidden ids rejected
+ok 47 - bad queries and hidden ids rejected
+  ---
+  duration_ms: 1.0073
+  type: 'test'
+  ...
+# Subtest: large full-view refused and page routes retain local access control
+ok 48 - large full-view refused and page routes retain local access control
+  ---
+  duration_ms: 2.0826
+  type: 'test'
+  ...
+# Subtest: async validation cache reuses native view, keeps locale observations separate and refuses tampering
+ok 49 - async validation cache reuses native view, keeps locale observations separate and refuses tampering
+  ---
+  duration_ms: 973.063
+  type: 'test'
+  ...
+# Subtest: authorization, all pages, directional and predicate filters
+ok 50 - authorization, all pages, directional and predicate filters
+  ---
+  duration_ms: 6.497
+  type: 'test'
+  ...
+# Subtest: Engine validates private paged response and rejects inaccessible predicate
+ok 51 - Engine validates private paged response and rejects inaccessible predicate
+  ---
+  duration_ms: 3098.1783
+  type: 'test'
+  ...
+# Subtest: candidate display stays separate from native and assertions
+ok 52 - candidate display stays separate from native and assertions
+  ---
+  duration_ms: 2.7084
+  type: 'test'
+  ...
+# Subtest: reject changed graph, admission, wrong id or source, missing or inconsistent term
+ok 53 - reject changed graph, admission, wrong id or source, missing or inconsistent term
+  ---
+  duration_ms: 33.7846
+  type: 'test'
+  ...
+# Subtest: ambiguous observation remains missing
+ok 54 - ambiguous observation remains missing
+  ---
+  duration_ms: 0.7655
+  type: 'test'
+  ...
+# Subtest: all six UI languages have every key
+ok 55 - all six UI languages have every key
+  ---
+  duration_ms: 1.9866
+  type: 'test'
+  ...
+# Subtest: external selected term keeps source; does not mutate native identity
+ok 56 - external selected term keeps source; does not mutate native identity
+  ---
+  duration_ms: 2.5873
+  type: 'test'
+  ...
+# Subtest: fallback keeps language marker, missing identity is not invented
+ok 57 - fallback keeps language marker, missing identity is not invented
+  ---
+  duration_ms: 0.4024
+  type: 'test'
+  ...
+# Subtest: native term remains available when no external term selected
+ok 58 - native term remains available when no external term selected
+  ---
+  duration_ms: 0.2768
+  type: 'test'
+  ...
+# Subtest: R7 source is preserved rather than called Wikidata preferred
+ok 59 - R7 source is preserved rather than called Wikidata preferred
+  ---
+  duration_ms: 0.331
+  type: 'test'
+  ...
+# Subtest: search includes all matching entities and excludes properties
+ok 60 - search includes all matching entities and excludes properties
+  ---
+  duration_ms: 1.331
+  type: 'test'
+  ...
+# Subtest: neighbor edges are directed and exclude unrelated and literal edges without deleting assertions
+ok 61 - neighbor edges are directed and exclude unrelated and literal edges without deleting assertions
+  ---
+  duration_ms: 0.6493
+  type: 'test'
+  ...
+# Subtest: preview bounded independently of full assertion list
+ok 62 - preview bounded independently of full assertion list
+  ---
+  duration_ms: 0.4198
+  type: 'test'
+  ...
+# Subtest: native effective_locale is used for fallback even if the native view used another locale
+ok 63 - native effective_locale is used for fallback even if the native view used another locale
+  ---
+  duration_ms: 0.4083
+  type: 'test'
+  ...
+# Subtest: fiches normalisées limitées aux types éligibles, sans faits inférés
+ok 64 - fiches normalisées limitées aux types éligibles, sans faits inférés
+  ---
+  duration_ms: 10.6679
+  type: 'test'
+  ...
+# Subtest: portraits issus uniquement de chemins image locaux sûrs
+ok 65 - portraits issus uniquement de chemins image locaux sûrs
+  ---
+  duration_ms: 1.1524
+  type: 'test'
+  ...
+# Subtest: aperçu limité à 6 satellites et borné au viewport
+ok 66 - aperçu limité à 6 satellites et borné au viewport
+  ---
+  duration_ms: 9.4423
+  type: 'test'
+  ...
+# Subtest: protection contre les chemins encodés, protocoles et extensions exécutables
+ok 67 - protection contre les chemins encodés, protocoles et extensions exécutables
+  ---
+  duration_ms: 1.2119
+  type: 'test'
+  ...
+# Subtest: fiches typées sans valeurs fabriquées
+ok 68 - fiches typées sans valeurs fabriquées
+  ---
+  duration_ms: 0.5565
+  type: 'test'
+  ...
+# Subtest: prépositionnement du deuxième anneau évite les bulles existantes
+ok 69 - prépositionnement du deuxième anneau évite les bulles existantes
+  ---
+  duration_ms: 8.3572
+  type: 'test'
+  ...
+# Subtest: constellation ranks configured groups and enforces the 3-25 budget
+ok 70 - constellation ranks configured groups and enforces the 3-25 budget
+  ---
+  duration_ms: 316.6841
+  type: 'test'
+  ...
+# Subtest: qualifier navigation makes a theme a center without inventing an assertion
+ok 71 - qualifier navigation makes a theme a center without inventing an assertion
+  ---
+  duration_ms: 264.6439
+  type: 'test'
+  ...
+# Subtest: public 1.0 schemas are registered
+ok 72 - public 1.0 schemas are registered
+  ---
+  duration_ms: 2.8463
+  type: 'test'
+  ...
+# Subtest: controlled renderer registry validates as a public 1.0 contract
+ok 73 - controlled renderer registry validates as a public 1.0 contract
+  ---
+  duration_ms: 2.6369
+  type: 'test'
+  ...
+# Subtest: NavigationPlan 1.0 validates and remains explicitly derived
+ok 74 - NavigationPlan 1.0 validates and remains explicitly derived
+  ---
+  duration_ms: 53.1136
+  type: 'test'
+  ...
+# Subtest: navigationHints rejects executable or unknown renderer payloads
+ok 75 - navigationHints rejects executable or unknown renderer payloads
+  ---
+  duration_ms: 1.9081
+  type: 'test'
+  ...
+# Subtest: all specialized projection fixtures satisfy the strict 1.0 DTO contract
+ok 76 - all specialized projection fixtures satisfy the strict 1.0 DTO contract
+  ---
+  duration_ms: 102.4923
+  type: 'test'
+  ...
+# Subtest: projection DTO rejects family-shaped payloads missing renderer-required fields
+ok 77 - projection DTO rejects family-shaped payloads missing renderer-required fields
+  ---
+  duration_ms: 48.5606
+  type: 'test'
+  ...
+# Subtest: projection DTO validates internal item shapes, not only top-level arrays
+ok 78 - projection DTO validates internal item shapes, not only top-level arrays
+  ---
+  duration_ms: 14.1013
+  type: 'test'
+  ...
+# Subtest: projection DTO binds each projection family to its controlled renderer and recipe set
+ok 79 - projection DTO binds each projection family to its controlled renderer and recipe set
+  ---
+  duration_ms: 4.186
+  type: 'test'
+  ...
+# Subtest: projection DTO rejects raw upstream metadata and unknown top-level fields
+ok 80 - projection DTO rejects raw upstream metadata and unknown top-level fields
+  ---
+  duration_ms: 61.4194
+  type: 'test'
+  ...
+# Subtest: projection DTO enforces value-state semantics for public valuations and conditions
+ok 81 - projection DTO enforces value-state semantics for public valuations and conditions
+  ---
+  duration_ms: 42.3858
+  type: 'test'
+  ...
+# Subtest: state-flow action-context projection must retain the non-authority safety semantic
+ok 82 - state-flow action-context projection must retain the non-authority safety semantic
+  ---
+  duration_ms: 43.3099
+  type: 'test'
+  ...
+# Subtest: six locales, exact identities, fallback and typed representations not named
+ok 83 - six locales, exact identities, fallback and typed representations not named # SKIP
+  ---
+  duration_ms: 1.3827
+  type: 'test'
+  ...
+# Subtest: visual registries remain code-owned and loadable via the canonical project root
+ok 84 - visual registries remain code-owned and loadable via the canonical project root
+  ---
+  duration_ms: 3.5149
+  type: 'test'
+  ...
+# Subtest: Playwright readiness is anchored to current Explorer heading, not legacy copy
+ok 85 - Playwright readiness is anchored to current Explorer heading, not legacy copy
+  ---
+  duration_ms: 5.1651
+  type: 'test'
+  ...
+# Subtest: branded resource exists for both Astro entry points
+ok 86 - branded resource exists for both Astro entry points
+  ---
+  duration_ms: 83.2148
+  type: 'test'
+  ...
+# Subtest: keyboard and tree semantics remain explicit
+ok 87 - keyboard and tree semantics remain explicit
+  ---
+  duration_ms: 2.4067
+  type: 'test'
+  ...
+# Subtest: UI Explorer mock implements neutral collection discovery and scoped policy bootstrap
+ok 88 - UI Explorer mock implements neutral collection discovery and scoped policy bootstrap
+  ---
+  duration_ms: 0.8499
+  type: 'test'
+  ...
+# Subtest: Explorer refuses missing lenses and awaits a visibly updated policy in its UI regression tests
+ok 89 - Explorer refuses missing lenses and awaits a visibly updated policy in its UI regression tests
+  ---
+  duration_ms: 1.4901
+  type: 'test'
+  ...
+# Subtest: hosted Explorer advertises only reachable navigation routes
+ok 90 - hosted Explorer advertises only reachable navigation routes
+  ---
+  duration_ms: 1.8935
+  type: 'test'
+  ...
+# Subtest: stable context, result schema and reproducible order
+ok 91 - stable context, result schema and reproducible order
+  ---
+  duration_ms: 166.997
+  type: 'test'
+  ...
+# Subtest: pivot evaluates the complete selection, not its page
+ok 92 - pivot evaluates the complete selection, not its page
+  ---
+  duration_ms: 145.9093
+  type: 'test'
+  ...
+# Subtest: all criteria must belong to the same related author
+ok 93 - all criteria must belong to the same related author
+  ---
+  duration_ms: 198.2026
+  type: 'test'
+  ...
+# Subtest: policy applies before joins, facets, entity inspection and evidence
+ok 94 - policy applies before joins, facets, entity inspection and evidence
+  ---
+  duration_ms: 96.2728
+  type: 'test'
+  ...
+# Subtest: conflict pointers do not reveal assertions excluded by policy
+ok 95 - conflict pointers do not reveal assertions excluded by policy
+  ---
+  duration_ms: 96.9502
+  type: 'test'
+  ...
+# Subtest: none_of excludes a multivalued entity even when another value differs
+ok 96 - none_of excludes a multivalued entity even when another value differs
+  ---
+  duration_ms: 30.4669
+  type: 'test'
+  ...
+# Subtest: missing is absence in the visible view; unknown interval is not infinite
+ok 97 - missing is absence in the visible view; unknown interval is not infinite
+  ---
+  duration_ms: 36.6431
+  type: 'test'
+  ...
+# Subtest: facets remove their own filters, preserving other restrictions
+ok 98 - facets remove their own filters, preserving other restrictions
+  ---
+  duration_ms: 41.5557
+  type: 'test'
+  ...
+# Subtest: deduplication across multiple matching assertions
+ok 99 - deduplication across multiple matching assertions
+  ---
+  duration_ms: 85.2445
+  type: 'test'
+  ...
+# Subtest: pagination has no duplicates and cursor binds query, policy, size and access
+ok 100 - pagination has no duplicates and cursor binds query, policy, size and access
+  ---
+  duration_ms: 78.2831
+  type: 'test'
+  ...
+# Subtest: expired context is rejected rather than remapped
+ok 101 - expired context is rejected rather than remapped
+  ---
+  duration_ms: 43.3959
+  type: 'test'
+  ...
+# Subtest: ACL applies to catalogue, assertion targets, facets, evidence, and sources
+ok 102 - ACL applies to catalogue, assertion targets, facets, evidence, and sources
+  ---
+  duration_ms: 96.5541
+  type: 'test'
+  ...
+# Subtest: unsupported operators, domain mismatch, malformed dates and excessive depth fail closed
+ok 103 - unsupported operators, domain mismatch, malformed dates and excessive depth fail closed
+  ---
+  duration_ms: 167.105
+  type: 'test'
+  ...
+# Subtest: operation caps produce an error, never partial results or false absence
+ok 104 - operation caps produce an error, never partial results or false absence
+  ---
+  duration_ms: 86.2741
+  type: 'test'
+  ...
+# Subtest: pack semantic integrity rejects duplicate IDs and unknown targets
+ok 105 - pack semantic integrity rejects duplicate IDs and unknown targets
+  ---
+  duration_ms: 58.6914
+  type: 'test'
+  ...
+# Subtest: witnesses preserve statement identity, sources and derived rule
+ok 106 - witnesses preserve statement identity, sources and derived rule
+  ---
+  duration_ms: 70.4743
+  type: 'test'
+  ...
+# Subtest: Reader Policy cannot leak hidden-only entities through query, bootstrap or entity endpoint
+ok 107 - Reader Policy cannot leak hidden-only entities through query, bootstrap or entity endpoint
+  ---
+  duration_ms: 161.2987
+  type: 'test'
+  ...
+# Subtest: fleet preview requires explicit format, unique IDs, bounded safe attributes
+ok 108 - fleet preview requires explicit format, unique IDs, bounded safe attributes
+  ---
+  duration_ms: 4.4975
+  type: 'test'
+  ...
+# Subtest: principal filters entries before counts/facets; no unauthorized data leaks
+ok 109 - principal filters entries before counts/facets; no unauthorized data leaks
+  ---
+  duration_ms: 18.6447
+  type: 'test'
+  ...
+# Subtest: same slug and state_ref in local and hosted remain separate observations
+ok 110 - same slug and state_ref in local and hosted remain separate observations
+  ---
+  duration_ms: 0.7383
+  type: 'test'
+  ...
+# Subtest: failed hosted record stays unavailable, never reported ready or published
+ok 111 - failed hosted record stays unavailable, never reported ready or published
+  ---
+  duration_ms: 0.411
+  type: 'test'
+  ...
+# Subtest: file loader accepts only explicit regular 1 MiB bounded export, no symlinks
+ok 112 - file loader accepts only explicit regular 1 MiB bounded export, no symlinks
+  ---
+  duration_ms: 209.8633
+  type: 'test'
+  ...
+# Subtest: opt-in only on the local deployment profile, never on public or LAN
+ok 113 - opt-in only on the local deployment profile, never on public or LAN
+  ---
+  duration_ms: 1.0403
+  type: 'test'
+  ...
+# Subtest: 14 locales exactly match Spek and diK pinned code lists, including no and nn distinctly
+ok 114 - 14 locales exactly match Spek and diK pinned code lists, including no and nn distinctly
+  ---
+  duration_ms: 2.9565
+  type: 'test'
+  ...
+# Subtest: every locale has 52 editorial UI keys and language name
+ok 115 - every locale has 52 editorial UI keys and language name
+  ---
+  duration_ms: 1.3358
+  type: 'test'
+  ...
+# Subtest: invalid or malicious locale values fall back strictly to French
+ok 116 - invalid or malicious locale values fall back strictly to French
+  ---
+  duration_ms: 0.3888
+  type: 'test'
+  ...
+# Subtest: source labels use only supplied realizations and never translate IDs
+ok 117 - source labels use only supplied realizations and never translate IDs
+  ---
+  duration_ms: 0.4384
+  type: 'test'
+  ...
+# Subtest: UI text is independent from auth or reading policy (no semantic rewriting)
+ok 118 - UI text is independent from auth or reading policy (no semantic rewriting)
+  ---
+  duration_ms: 0.4795
+  type: 'test'
+  ...
+# Subtest: Explorer offers all 14 choices even before login and persists locale only
+ok 119 - Explorer offers all 14 choices even before login and persists locale only
+  ---
+  duration_ms: 2.9451
+  type: 'test'
+  ...
+# Subtest: Astrolabe, projections receive selected locale without touching the authorization
+ok 120 - Astrolabe, projections receive selected locale without touching the authorization
+  ---
+  duration_ms: 3.9145
+  type: 'test'
+  ...
+# Subtest: test fixtures resolve by fileURLToPath, never file URL pathname
+ok 121 - test fixtures resolve by fileURLToPath, never file URL pathname
+  ---
+  duration_ms: 1.7993
+  type: 'test'
+  ...
+# Subtest: French Playwright heading is validated through live i18n dictionary instead of a hard-coded Svelte literal
+ok 122 - French Playwright heading is validated through live i18n dictionary instead of a hard-coded Svelte literal
+  ---
+  duration_ms: 1.5114
+  type: 'test'
+  ...
+# Subtest: same 14 Spek/diK language codes; all V4 UI labels exist in every locale
+ok 123 - same 14 Spek/diK language codes; all V4 UI labels exist in every locale
+  ---
+  duration_ms: 9.8326
+  type: 'test'
+  ...
+# Subtest: French existing V3 labels unchanged; Spanish finishes missing controls
+ok 124 - French existing V3 labels unchanged; Spanish finishes missing controls
+  ---
+  duration_ms: 0.3894
+  type: 'test'
+  ...
+# Subtest: recipe presentation is translated only when its canonical known label is present
+ok 125 - recipe presentation is translated only when its canonical known label is present
+  ---
+  duration_ms: 0.4693
+  type: 'test'
+  ...
+# Subtest: status terms are presentation-only; unknown status is never fabricated
+ok 126 - status terms are presentation-only; unknown status is never fabricated
+  ---
+  duration_ms: 0.3115
+  type: 'test'
+  ...
+# Subtest: Explorer stays wired to locale, no principal ID or assertion-source rewrite
+ok 127 - Explorer stays wired to locale, no principal ID or assertion-source rewrite
+  ---
+  duration_ms: 1.923
+  type: 'test'
+  ...
+# Subtest: nested panel, Astrolabe, projection, constellation and query tree read the same UI locale
+ok 128 - nested panel, Astrolabe, projection, constellation and query tree read the same UI locale
+  ---
+  duration_ms: 6.161
+  type: 'test'
+  ...
+# Subtest: view label fix retains readable text in compact width, scrolling rather than hiding
+ok 129 - view label fix retains readable text in compact width, scrolling rather than hiding
+  ---
+  duration_ms: 1.894
+  type: 'test'
+  ...
+# Subtest: multilingual field controls retain explicit accessible labels and UI tests assert translated commands
+ok 130 - multilingual field controls retain explicit accessible labels and UI tests assert translated commands
+  ---
+  duration_ms: 222.7406
+  type: 'test'
+  ...
+# Subtest: SES import validates shape and preserves hypothesis, scope and raw upstream payload
+ok 131 - SES import validates shape and preserves hypothesis, scope and raw upstream payload
+  ---
+  duration_ms: 24.7324
+  type: 'test'
+  ...
+# Subtest: SES import rejects unmapped/qualified assertions and invalid hashes without partial export
+ok 132 - SES import rejects unmapped/qualified assertions and invalid hashes without partial export
+  ---
+  duration_ms: 22.5742
+  type: 'test'
+  ...
+# Subtest: real Parquet pack loads all assertions, hashes and native policies before query/facets
+ok 133 - real Parquet pack loads all assertions, hashes and native policies before query/facets
+  ---
+  duration_ms: 377.9722
+  type: 'test'
+  ...
+# Subtest: pack rejects wrong pins, unmapped predicates, missing columns, row budgets and forged attestations
+ok 134 - pack rejects wrong pins, unmapped predicates, missing columns, row budgets and forged attestations
+  ---
+  duration_ms: 139.566
+  type: 'test'
+  ...
+# Subtest: unmapped relations cannot turn missing_in_view into false knowledge
+ok 135 - unmapped relations cannot turn missing_in_view into false knowledge
+  ---
+  duration_ms: 145.9817
+  type: 'test'
+  ...
+# Subtest: native policy exclusions affect joins, sources and evidence consistently
+ok 136 - native policy exclusions affect joins, sources and evidence consistently
+  ---
+  duration_ms: 557.5641
+  type: 'test'
+  ...
+# Subtest: native policy integrity, certainty modes, custom labels and unsupported priority fail explicitly
+ok 137 - native policy integrity, certainty modes, custom labels and unsupported priority fail explicitly
+  ---
+  duration_ms: 168.0278
+  type: 'test'
+  ...
+# Subtest: HTTP Kristal reads every page and rejects truncated, repeated or identity-shifted projections
+ok 138 - HTTP Kristal reads every page and rejects truncated, repeated or identity-shifted projections
+  ---
+  duration_ms: 722.1015
+  type: 'test'
+  ...
+# Subtest: SA requests are schema-valid and preserve nested criteria, epistemic labels and source identity
+ok 139 - SA requests are schema-valid and preserve nested criteria, epistemic labels and source identity
+  ---
+  duration_ms: 53.1616
+  type: 'test'
+  ...
+# Subtest: SA response validation rejects lost obligations, false coverage, foreign runtime, sources and unassigned prose
+ok 140 - SA response validation rejects lost obligations, false coverage, foreign runtime, sources and unassigned prose
+  ---
+  duration_ms: 266.9293
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:15.403Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"0abda9b6-de83-4725-95d3-5ebca371c0b0","principalId":"local-user","endpoint":"/api/sa","status":200,"durationMs":46.53}
+# {"timestamp":"2026-12-30T23:15:15.424Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: full application API discovers SA profile, validates request, renders and exports without service
+ok 141 - full application API discovers SA profile, validates request, renders and exports without service
+  ---
+  duration_ms: 340.3551
+  type: 'test'
+  ...
+# Subtest: Ed25519 signatures and file bytes are checked; traversal and symlink escapes are refused
+ok 142 - Ed25519 signatures and file bytes are checked; traversal and symlink escapes are refused
+  ---
+  duration_ms: 424.4527
+  type: 'test'
+  ...
+# Subtest: real qualification orchestrator covers two policies and both families; no label or raw identifiers in report
+ok 143 - real qualification orchestrator covers two policies and both families; no label or raw identifiers in report
+  ---
+  duration_ms: 1335.7695
+  type: 'test'
+  ...
+# Subtest: hidden projected entity and false refusal both fail the campaign
+ok 144 - hidden projected entity and false refusal both fail the campaign
+  ---
+  duration_ms: 668.9581
+  type: 'test'
+  ...
+# Subtest: case budget cannot silently promote incomplete results
+ok 145 - case budget cannot silently promote incomplete results
+  ---
+  duration_ms: 299.7974
+  type: 'test'
+  ...
+# Subtest: real campaign refuses remote origins, implicit consent and non-read endpoints
+ok 146 - real campaign refuses remote origins, implicit consent and non-read endpoints
+  ---
+  duration_ms: 117.9366
+  type: 'test'
+  ...
+# Subtest: auto determinism, no cycles, route membership and exact segments
+ok 147 - auto determinism, no cycles, route membership and exact segments
+  ---
+  duration_ms: 85.685
+  type: 'test'
+  ...
+# Subtest: center identity preserved and links anchored through movement
+ok 148 - center identity preserved and links anchored through movement
+  ---
+  duration_ms: 4.6843
+  type: 'test'
+  ...
+# Subtest: group and qualifier targets retain semantic identity
+ok 149 - group and qualifier targets retain semantic identity
+  ---
+  duration_ms: 0.5285
+  type: 'test'
+  ...
+# Subtest: script refuses non-neighbor; capture uses explicit neutral fade
+ok 150 - script refuses non-neighbor; capture uses explicit neutral fade
+  ---
+  duration_ms: 3.9697
+  type: 'test'
+  ...
+# Subtest: reveal and holds and explicit duration
+ok 151 - reveal and holds and explicit duration
+  ---
+  duration_ms: 3.2208
+  type: 'test'
+  ...
+# Subtest: context and target mismatch fail; no hidden source resolution
+ok 152 - context and target mismatch fail; no hidden source resolution
+  ---
+  duration_ms: 1.1172
+  type: 'test'
+  ...
+# Subtest: cancel prevents further commits
+ok 153 - cancel prevents further commits
+  ---
+  duration_ms: 1.3944
+  type: 'test'
+  ...
+# Subtest: strict import rejects extra data and token fields
+ok 154 - strict import rejects extra data and token fields
+  ---
+  duration_ms: 0.6378
+  type: 'test'
+  ...
+# Subtest: all themes match documented catalog and preserve Bundle digest
+ok 155 - all themes match documented catalog and preserve Bundle digest
+  ---
+  duration_ms: 1464.2444
+  type: 'test'
+  ...
+# Subtest: reduced motion and fixed camera at seek boundaries
+ok 156 - reduced motion and fixed camera at seek boundaries
+  ---
+  duration_ms: 5.9545
+  type: 'test'
+  ...
+# Subtest: layouts recompiled for all ratios and bounds finite
+ok 157 - layouts recompiled for all ratios and bounds finite
+  ---
+  duration_ms: 4.3995
+  type: 'test'
+  ...
+# Subtest: safe SVG, no markup injection; autonomous SVG contains SMIL only
+ok 158 - safe SVG, no markup injection; autonomous SVG contains SMIL only
+  ---
+  duration_ms: 132.8494
+  type: 'test'
+  ...
+# Subtest: portable digest matches node crypto including Unicode
+ok 159 - portable digest matches node crypto including Unicode
+  ---
+  duration_ms: 206.6401
+  type: 'test'
+  ...
+# Subtest: projection normalization ignores unrelated evidence and rejects invalid kinds
+ok 160 - projection normalization ignores unrelated evidence and rejects invalid kinds
+  ---
+  duration_ms: 0.6673
+  type: 'test'
+  ...
+# Subtest: axial anticipation returns to origin; travel is straight and monotonic; camera stable
+ok 161 - axial anticipation returns to origin; travel is straight and monotonic; camera stable
+  ---
+  duration_ms: 386.3711
+  type: 'test'
+  ...
+# Subtest: custom theme strict allowlist, contrast and snapshot isolation
+ok 162 - custom theme strict allowlist, contrast and snapshot isolation
+  ---
+  duration_ms: 9.9542
+  type: 'test'
+  ...
+# Subtest: offline Bundle rejects extra fields, altered authority, missing neighbor, malformed timeline
+ok 163 - offline Bundle rejects extra fields, altered authority, missing neighbor, malformed timeline
+  ---
+  duration_ms: 7.5536
+  type: 'test'
+  ...
+# Subtest: score cannot be mutated during async projection resolution
+ok 164 - score cannot be mutated during async projection resolution
+  ---
+  duration_ms: 1.173
+  type: 'test'
+  ...
+# Subtest: isolated focus, duplicate neighbors, dense long Unicode labels, all aspect ratios
+ok 165 - isolated focus, duplicate neighbors, dense long Unicode labels, all aspect ratios
+  ---
+  duration_ms: 1228.9058
+  type: 'test'
+  ...
+# Subtest: neutral fade does not show outgoing links on the incoming half
+ok 166 - neutral fade does not show outgoing links on the incoming half
+  ---
+  duration_ms: 1.5918
+  type: 'test'
+  ...
+# Subtest: auto framing of square demo fits the stable safe area without animated camera
+ok 167 - auto framing of square demo fits the stable safe area without animated camera
+  ---
+  duration_ms: 99.5244
+  type: 'test'
+  ...
+# Subtest: isolated static focus still exports an explicit SMIL duration
+ok 168 - isolated static focus still exports an explicit SMIL duration
+  ---
+  duration_ms: 38.5183
+  type: 'test'
+  ...
+# Subtest: typed projections: all ten existing contract fixture families render deterministically, never authorize publication
+ok 169 - typed projections: all ten existing contract fixture families render deterministically, never authorize publication
+  ---
+  duration_ms: 910.8901
+  type: 'test'
+  ...
+# Subtest: reviewed hierarchy requires matching visible references; raw tree never encodes parenthood
+ok 170 - reviewed hierarchy requires matching visible references; raw tree never encodes parenthood
+  ---
+  duration_ms: 100.7675
+  type: 'test'
+  ...
+# Subtest: causal sign is rendered only from a concordant qualified edge, not from raw sign or cycle
+ok 171 - causal sign is rendered only from a concordant qualified edge, not from raw sign or cycle
+  ---
+  duration_ms: 151.4133
+  type: 'test'
+  ...
+# Subtest: convergence only groups actual shared targets; timelines use supplied dates; matrix keeps missing and complex values distinct
+ok 172 - convergence only groups actual shared targets; timelines use supplied dates; matrix keeps missing and complex values distinct
+  ---
+  duration_ms: 274.9019
+  type: 'test'
+  ...
+# Subtest: projection boundaries, budgets, escaped SVG and reduced motion
+ok 173 - projection boundaries, budgets, escaped SVG and reduced motion
+  ---
+  duration_ms: 147.2305
+  type: 'test'
+  ...
+# Subtest: bounded automatic correction preserves Bundle and saved theme; never promotes review
+ok 174 - bounded automatic correction preserves Bundle and saved theme; never promotes review
+  ---
+  duration_ms: 21.7372
+  type: 'test'
+  ...
+# Subtest: multi-Bundle batch creates independent private manifests and reports invalid inputs without claiming success
+ok 175 - multi-Bundle batch creates independent private manifests and reports invalid inputs without claiming success
+  ---
+  duration_ms: 3124.4306
+  type: 'test'
+  ...
+# Subtest: all Svelte Koreograph named imports match declared module exports
+ok 176 - all Svelte Koreograph named imports match declared module exports
+  ---
+  duration_ms: 98.5725
+  type: 'test'
+  ...
+# Subtest: specialized integration uses the storyboard, not the legacy Bundle player
+ok 177 - specialized integration uses the storyboard, not the legacy Bundle player
+  ---
+  duration_ms: 56.0685
+  type: 'test'
+  ...
+# Subtest: specialized cards reserve cross-browser multiline spacing without shrinking text
+ok 178 - specialized cards reserve cross-browser multiline spacing without shrinking text
+  ---
+  duration_ms: 18.4865
+  type: 'test'
+  ...
+# Subtest: orbital multiline labels and captions use cross-browser baseline spacing
+ok 179 - orbital multiline labels and captions use cross-browser baseline spacing
+  ---
+  duration_ms: 39.3159
+  type: 'test'
+  ...
+# Subtest: collection compatibility mode accepts field/role variants while strict v6 still rejects them
+ok 180 - collection compatibility mode accepts field/role variants while strict v6 still rejects them
+  ---
+  duration_ms: 54.0267
+  type: 'test'
+  ...
+# Subtest: collection adapter discovers both corpus and direct knowledge-base kristal_state layouts
+ok 181 - collection adapter discovers both corpus and direct knowledge-base kristal_state layouts
+  ---
+  duration_ms: 124.3007
+  type: 'test'
+  ...
+# Subtest: collection catalogue exposes readable Kristals and disables domains without a state
+ok 182 - collection catalogue exposes readable Kristals and disables domains without a state
+  ---
+  duration_ms: 185.7836
+  type: 'test'
+  ...
+# Subtest: v9 generic reader navigates declared members without inventing canonical authority
+ok 183 - v9 generic reader navigates declared members without inventing canonical authority
+  ---
+  duration_ms: 128.9713
+  type: 'test'
+  ...
+# Subtest: v9 derived graph keeps candidate identity as unvalidated edge with original evidence
+ok 184 - v9 derived graph keeps candidate identity as unvalidated edge with original evidence
+  ---
+  duration_ms: 118.4652
+  type: 'test'
+  ...
+# Subtest: modified canonical input causes derived read model to be refused
+ok 185 - modified canonical input causes derived read model to be refused
+  ---
+  duration_ms: 128.949
+  type: 'test'
+  ...
+# Subtest: discovery mismatch does not allow specializations and does not block generic read
+ok 186 - discovery mismatch does not allow specializations and does not block generic read
+  ---
+  duration_ms: 223.9702
+  type: 'test'
+  ...
+# Subtest: local reader refuses path traversal and nonlocal deployment
+ok 187 - local reader refuses path traversal and nonlocal deployment
+  ---
+  duration_ms: 26.9196
+  type: 'test'
+  ...
+# Subtest: v10 local reader prefers portable state export and refuses conflicting v9 build
+ok 188 - v10 local reader prefers portable state export and refuses conflicting v9 build
+  ---
+  duration_ms: 281.4394
+  type: 'test'
+  ...
+# Subtest: valid Discovery reader inventory opens without unbound status variables
+ok 189 - valid Discovery reader inventory opens without unbound status variables
+  ---
+  duration_ms: 415.1383
+  type: 'test'
+  ...
+# Subtest: local graph presentation opens meaningful kind before technical state, without changing epistemic status
+ok 190 - local graph presentation opens meaningful kind before technical state, without changing epistemic status
+  ---
+  duration_ms: 202.2199
+  type: 'test'
+  ...
+# Subtest: local graph presentation cannot invent kinds or relabel unknown predicates
+ok 191 - local graph presentation cannot invent kinds or relabel unknown predicates
+  ---
+  duration_ms: 338.9987
+  type: 'test'
+  ...
+# Subtest: graphs with more than ten source kinds keep all relations without violating domain cardinality
+ok 192 - graphs with more than ten source kinds keep all relations without violating domain cardinality
+  ---
+  duration_ms: 613.6389
+  type: 'test'
+  ...
+# Subtest: v10: collection index, byte digests and derived operational navigation
+ok 193 - v10: collection index, byte digests and derived operational navigation
+  ---
+  duration_ms: 475.8591
+  type: 'test'
+  ...
+# Subtest: v10: refuses tampered byte contents, no trust by filename
+ok 194 - v10: refuses tampered byte contents, no trust by filename
+  ---
+  duration_ms: 296.6428
+  type: 'test'
+  ...
+# Subtest: v10: refuses index digest mismatch
+ok 195 - v10: refuses index digest mismatch
+  ---
+  duration_ms: 146.6906
+  type: 'test'
+  ...
+# Subtest: v10: refuses unmanaged file or symlink
+ok 196 - v10: refuses unmanaged file or symlink
+  ---
+  duration_ms: 424.4767
+  type: 'test'
+  ...
+# Subtest: v10: refuses budget exhaustion and missing required files
+ok 197 - v10: refuses budget exhaustion and missing required files
+  ---
+  duration_ms: 528.5302
+  type: 'test'
+  ...
+# Subtest: v10: refuses manifest/index disagreement, even with file digests unchanged
+ok 198 - v10: refuses manifest/index disagreement, even with file digests unchanged
+  ---
+  duration_ms: 405.7903
+  type: 'test'
+  ...
+# Subtest: v10: rejects malicious relative paths in declared files
+ok 199 - v10: rejects malicious relative paths in declared files
+  ---
+  duration_ms: 302.2994
+  type: 'test'
+  ...
+# Subtest: real v11 envelope preserves KQ/KP/KA/KS references and locale fallback
+ok 200 - real v11 envelope preserves KQ/KP/KA/KS references and locale fallback
+  ---
+  duration_ms: 8.747
+  type: 'test'
+  ...
+# Subtest: v11 envelope rejects invented labels and external identity substitutions
+ok 201 - v11 envelope rejects invented labels and external identity substitutions
+  ---
+  duration_ms: 57.8853
+  type: 'test'
+  ...
+# Subtest: unavailable readers and hidden entities have non-revealing errors
+ok 202 - unavailable readers and hidden entities have non-revealing errors
+  ---
+  duration_ms: 2.5169
+  type: 'test'
+  ...
+# Subtest: reader refuses public/shared modes, unknown principals and disallowed locales
+ok 203 - reader refuses public/shared modes, unknown principals and disallowed locales
+  ---
+  duration_ms: 1.0069
+  type: 'test'
+  ...
+# Subtest: malformed config is rejected prior to any source read
+ok 204 - malformed config is rejected prior to any source read
+  ---
+  duration_ms: 53.8597
+  type: 'test'
+  ...
+# Subtest: real exact-pinned Framework + Integration Pack view is readable (when supplied)
+ok 205 - real exact-pinned Framework + Integration Pack view is readable (when supplied) # SKIP Set both KRISTAL_FRAMEWORK_ROOT and KRISTAL_INTEGRATION_PACK_ROOT
+  ---
+  duration_ms: 0.6452
+  type: 'test'
+  ...
+# Subtest: Kristal v6 structural metadata becomes navigation affordances
+ok 206 - Kristal v6 structural metadata becomes navigation affordances
+  ---
+  duration_ms: 16.5277
+  type: 'test'
+  ...
+# Subtest: planner exposes v6-aware generic recipes without domain branches
+ok 207 - planner exposes v6-aware generic recipes without domain branches
+  ---
+  duration_ms: 52.3826
+  type: 'test'
+  ...
+# Subtest: renderer catalog includes lineage, conflict, traceability and state recipes
+ok 208 - renderer catalog includes lineage, conflict, traceability and state recipes
+  ---
+  duration_ms: 0.6673
+  type: 'test'
+  ...
+# Subtest: unknown entity types receive a generic Lens without domain-specific defaults
+ok 209 - unknown entity types receive a generic Lens without domain-specific defaults
+  ---
+  duration_ms: 23.5115
+  type: 'test'
+  ...
+# Subtest: Manager candidate inventory is supported only through exact operator ACL and identity
+ok 210 - Manager candidate inventory is supported only through exact operator ACL and identity
+  ---
+  duration_ms: 5.4315
+  type: 'test'
+  ...
+# Subtest: Manager export fails closed for local paths, malformed claims, collision and duplicate grants
+ok 211 - Manager export fails closed for local paths, malformed claims, collision and duplicate grants
+  ---
+  duration_ms: 7.3492
+  type: 'test'
+  ...
+# Subtest: Raw Manager requires policy file, no implicit default access
+ok 212 - Raw Manager requires policy file, no implicit default access
+  ---
+  duration_ms: 80.2061
+  type: 'test'
+  ...
+# Subtest: Authoring Kit Discovery 3.3 becomes advisory sanitized local projection only
+ok 213 - Authoring Kit Discovery 3.3 becomes advisory sanitized local projection only
+  ---
+  duration_ms: 4.3037
+  type: 'test'
+  ...
+# Subtest: Discovery catalog read is explicit, bounded, and no symlink is followed
+ok 214 - Discovery catalog read is explicit, bounded, and no symlink is followed
+  ---
+  duration_ms: 16.2565
+  type: 'test'
+  ...
+# Subtest: My Kristals refuses non-loopback serving and all nonlocal profiles
+ok 215 - My Kristals refuses non-loopback serving and all nonlocal profiles
+  ---
+  duration_ms: 0.9388
+  type: 'test'
+  ...
+# Subtest: Manager alpha.14 operational report is sanitized, scoped and never elevates readiness
+ok 216 - Manager alpha.14 operational report is sanitized, scoped and never elevates readiness
+  ---
+  duration_ms: 1.0351
+  type: 'test'
+  ...
+# Subtest: Explicit local v10 reader is selectable but is not merged with Manager evidence
+ok 217 - Explicit local v10 reader is selectable but is not merged with Manager evidence
+  ---
+  duration_ms: 151.4443
+  type: 'test'
+  ...
+# Subtest: structural profiler detects temporal, network and provenance affordances without a domain preset
+ok 218 - structural profiler detects temporal, network and provenance affordances without a domain preset
+  ---
+  duration_ms: 45.1092
+  type: 'test'
+  ...
+# Subtest: navigation planner keeps stable generic views while adding structural opportunities
+ok 219 - navigation planner keeps stable generic views while adding structural opportunities
+  ---
+  duration_ms: 66.0824
+  type: 'test'
+  ...
+# Subtest: new structural families produce reusable recipes rather than domain-specific UIs
+ok 220 - new structural families produce reusable recipes rather than domain-specific UIs
+  ---
+  duration_ms: 162.0935
+  type: 'test'
+  ...
+# Subtest: declared navigation hints strengthen inference and customize reusable recipes
+ok 221 - declared navigation hints strengthen inference and customize reusable recipes
+  ---
+  duration_ms: 10.1027
+  type: 'test'
+  ...
+# Subtest: golden navigation: Math-like has expected positive and negative affordances
+ok 222 - golden navigation: Math-like has expected positive and negative affordances
+  ---
+  duration_ms: 167.4981
+  type: 'test'
+  ...
+# Subtest: golden navigation: HumanBody-like has expected positive and negative affordances
+ok 223 - golden navigation: HumanBody-like has expected positive and negative affordances
+  ---
+  duration_ms: 2.7596
+  type: 'test'
+  ...
+# Subtest: golden navigation: HistoryTech-like has expected positive and negative affordances
+ok 224 - golden navigation: HistoryTech-like has expected positive and negative affordances
+  ---
+  duration_ms: 0.9616
+  type: 'test'
+  ...
+# Subtest: golden navigation: ScolQc-like has expected positive and negative affordances
+ok 225 - golden navigation: ScolQc-like has expected positive and negative affordances
+  ---
+  duration_ms: 0.7945
+  type: 'test'
+  ...
+# Subtest: golden navigation: HospitalOps-like has expected positive and negative affordances
+ok 226 - golden navigation: HospitalOps-like has expected positive and negative affordances
+  ---
+  duration_ms: 1.0437
+  type: 'test'
+  ...
+# Subtest: golden navigation: Power-like has expected positive and negative affordances
+ok 227 - golden navigation: Power-like has expected positive and negative affordances
+  ---
+  duration_ms: 0.9586
+  type: 'test'
+  ...
+# Subtest: golden navigation: Catho-like has expected positive and negative affordances
+ok 228 - golden navigation: Catho-like has expected positive and negative affordances
+  ---
+  duration_ms: 1.0503
+  type: 'test'
+  ...
+# Subtest: golden navigation: Generic-minimal has expected positive and negative affordances
+ok 229 - golden navigation: Generic-minimal has expected positive and negative affordances
+  ---
+  duration_ms: 0.5692
+  type: 'test'
+  ...
+# Subtest: 1.0 hints can strengthen a reusable affordance without introducing renderer code
+ok 230 - 1.0 hints can strengthen a reusable affordance without introducing renderer code
+  ---
+  duration_ms: 1.1253
+  type: 'test'
+  ...
+# Subtest: policy-scoped profiler never exposes presentation hints to the planner
+ok 231 - policy-scoped profiler never exposes presentation hints to the planner
+  ---
+  duration_ms: 2.3244
+  type: 'test'
+  ...
+# Subtest: hidden-only structural relations cannot leak through navigation affordances
+ok 232 - hidden-only structural relations cannot leak through navigation affordances
+  ---
+  duration_ms: 33.4961
+  type: 'test'
+  ...
+# Subtest: policy-scoped navigation suppresses presentation hints that could reveal hidden structure
+ok 233 - policy-scoped navigation suppresses presentation hints that could reveal hidden structure
+  ---
+  duration_ms: 28.3085
+  type: 'test'
+  ...
+# Subtest: hidden entity identifiers validate exactly like unknown identifiers
+ok 234 - hidden entity identifiers validate exactly like unknown identifiers
+  ---
+  duration_ms: 2.0433
+  type: 'test'
+  ...
+# Subtest: bootstrap registry and Lens metadata are policy-scoped
+ok 235 - bootstrap registry and Lens metadata are policy-scoped
+  ---
+  duration_ms: 6.8054
+  type: 'test'
+  ...
+# Subtest: representative Math structure exposes proof and dependency navigation
+ok 236 - representative Math structure exposes proof and dependency navigation
+  ---
+  duration_ms: 22.3363
+  type: 'test'
+  ...
+# Subtest: representative HumanBody causal cycle exposes feedback navigation
+ok 237 - representative HumanBody causal cycle exposes feedback navigation
+  ---
+  duration_ms: 64.3135
+  type: 'test'
+  ...
+# Subtest: representative HistoryTech structure exposes chronology and lineage dependency
+ok 238 - representative HistoryTech structure exposes chronology and lineage dependency
+  ---
+  duration_ms: 1.0351
+  type: 'test'
+  ...
+# Subtest: representative ScolQc structure exposes conditional path navigation
+ok 239 - representative ScolQc structure exposes conditional path navigation
+  ---
+  duration_ms: 0.7736
+  type: 'test'
+  ...
+# Subtest: representative HospitalOps structure exposes workflow navigation
+ok 240 - representative HospitalOps structure exposes workflow navigation
+  ---
+  duration_ms: 0.9077
+  type: 'test'
+  ...
+# Subtest: representative Power structure exposes multidimensional comparison
+ok 241 - representative Power structure exposes multidimensional comparison
+  ---
+  duration_ms: 2.8195
+  type: 'test'
+  ...
+# Subtest: deep dependency DAG is profiled without recursive stack exhaustion
+ok 242 - deep dependency DAG is profiled without recursive stack exhaustion
+  ---
+  duration_ms: 199.8107
+  type: 'test'
+  ...
+# Subtest: a neutral catalogue lists direct local Kristals, and never preselects or reads one
+ok 243 - a neutral catalogue lists direct local Kristals, and never preselects or reads one
+  ---
+  duration_ms: 158.2269
+  type: 'test'
+  ...
+# Subtest: catalogue refuses nonlocal service and skips symlinks
+ok 244 - catalogue refuses nonlocal service and skips symlinks
+  ---
+  duration_ms: 112.4675
+  type: 'test'
+  ...
+# Subtest: neutral pack has no canonical statements or preselected Kristal
+ok 245 - neutral pack has no canonical statements or preselected Kristal
+  ---
+  duration_ms: 2.1337
+  type: 'test'
+  ...
+# Subtest: catalogue accepts the default private local session when profile env is absent
+ok 246 - catalogue accepts the default private local session when profile env is absent
+  ---
+  duration_ms: 122.8883
+  type: 'test'
+  ...
+# Subtest: catalogue refuses public-readonly mode and non-loopback local listener
+ok 247 - catalogue refuses public-readonly mode and non-loopback local listener
+  ---
+  duration_ms: 42.1372
+  type: 'test'
+  ...
+# Subtest: Konstellation exposes the reader on its own origin and never embeds a second catalog
+ok 248 - Konstellation exposes the reader on its own origin and never embeds a second catalog
+  ---
+  duration_ms: 11.116
+  type: 'test'
+  ...
+# Subtest: Light client uses only same-origin fetch and preserves SHA check for every pack
+ok 249 - Light client uses only same-origin fetch and preserves SHA check for every pack
+  ---
+  duration_ms: 2.6914
+  type: 'test'
+  ...
+# Subtest: one authoritative index, future public entries visible even without a Light reader
+ok 250 - one authoritative index, future public entries visible even without a Light reader
+  ---
+  duration_ms: 8.2914
+  type: 'test'
+  ...
+# Subtest: index digest, foreign entries and mismatched source surface are refused or ignored
+ok 251 - index digest, foreign entries and mismatched source surface are refused or ignored
+  ---
+  duration_ms: 1.724
+  type: 'test'
+  ...
+# Subtest: only the expected bundle SHA-256, size, slug and read-only shape are accepted
+ok 252 - only the expected bundle SHA-256, size, slug and read-only shape are accepted
+  ---
+  duration_ms: 0.8341
+  type: 'test'
+  ...
+# Subtest: provider fetches only fixed GitHub hosts, and serves verified same-origin catalog / bundle
+ok 253 - provider fetches only fixed GitHub hosts, and serves verified same-origin catalog / bundle
+  ---
+  duration_ms: 3.2548
+  type: 'test'
+  ...
+# Subtest: the navigation label is editorial in the 14 existing languages
+ok 254 - the navigation label is editorial in the 14 existing languages
+  ---
+  duration_ms: 0.5724
+  type: 'test'
+  ...
+# Subtest: static server serves both .js and .mjs with the JavaScript MIME type
+ok 255 - static server serves both .js and .mjs with the JavaScript MIME type
+  ---
+  duration_ms: 8.6288
+  type: 'test'
+  ...
+# Subtest: public Kristal reader imports local ES modules that exist in the static directory
+ok 256 - public Kristal reader imports local ES modules that exist in the static directory
+  ---
+  duration_ms: 6.1359
+  type: 'test'
+  ...
+# Subtest: audit distinguishes structural, visible graph and unavailable without probing inaccessible entries
+ok 257 - audit distinguishes structural, visible graph and unavailable without probing inaccessible entries
+  ---
+  duration_ms: 6.8125
+  type: 'test'
+  ...
+# Subtest: an out-of-view neighbor is a diagnostic, not positive evidence
+ok 258 - an out-of-view neighbor is a diagnostic, not positive evidence
+  ---
+  duration_ms: 1.2172
+  type: 'test'
+  ...
+# Subtest: only code-owned structural views are classified as technical
+ok 259 - only code-owned structural views are classified as technical
+  ---
+  duration_ms: 2.3379
+  type: 'test'
+  ...
+# Subtest: catalogue never calls inventory or unavailable readers available
+ok 260 - catalogue never calls inventory or unavailable readers available
+  ---
+  duration_ms: 1.6056
+  type: 'test'
+  ...
+# Subtest: ordinary search is title-only; expert filters are optional and never expand authorized input
+ok 261 - ordinary search is title-only; expert filters are optional and never expand authorized input
+  ---
+  duration_ms: 4.36
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:16.921Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"d35a3616-5288-4cc5-a810-23ac7a5a2c9f","principalId":null,"endpoint":"/v11","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:16.926Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"d35a3616-5288-4cc5-a810-23ac7a5a2c9f","principalId":null,"endpoint":"/v11","status":404,"durationMs":6.86}
+# {"timestamp":"2026-12-30T23:15:16.997Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"3ae28afc-6d8e-4011-ba4c-0d7e3a55faca","principalId":null,"endpoint":"/v11/","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:16.998Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"3ae28afc-6d8e-4011-ba4c-0d7e3a55faca","principalId":null,"endpoint":"/v11/","status":404,"durationMs":1.07}
+# {"timestamp":"2026-12-30T23:15:17.004Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"c5c33bc9-4b34-4301-8217-d8de7623b476","principalId":null,"endpoint":"/v11/index.html","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.005Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"c5c33bc9-4b34-4301-8217-d8de7623b476","principalId":null,"endpoint":"/v11/index.html","status":404,"durationMs":1.5}
+# {"timestamp":"2026-12-30T23:15:17.008Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"d44699c6-0634-4715-80b4-8a16e08d4cb6","principalId":null,"endpoint":"/v11//index.html","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.009Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"d44699c6-0634-4715-80b4-8a16e08d4cb6","principalId":null,"endpoint":"/v11//index.html","status":404,"durationMs":0.89}
+# {"timestamp":"2026-12-30T23:15:17.013Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"59222ec1-26c7-404a-a5fd-63a59d2851ab","principalId":null,"endpoint":"/%76%31%31","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.014Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"59222ec1-26c7-404a-a5fd-63a59d2851ab","principalId":null,"endpoint":"/%76%31%31","status":404,"durationMs":0.9}
+# {"timestamp":"2026-12-30T23:15:17.018Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"8ec3244a-c4d1-4e7b-bb85-4f7f0cf9b84a","principalId":null,"endpoint":"/%76%31%31/index.html","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.019Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"8ec3244a-c4d1-4e7b-bb85-4f7f0cf9b84a","principalId":null,"endpoint":"/%76%31%31/index.html","status":404,"durationMs":0.74}
+# {"timestamp":"2026-12-30T23:15:17.023Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"de6c7f45-02d7-45d3-b767-6d7f8bcf756a","principalId":null,"endpoint":"/","status":200,"durationMs":1.11}
+# {"timestamp":"2026-12-30T23:15:17.037Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"068c8a9a-17d5-4d7f-aae9-c01e880d17e5","principalId":null,"endpoint":"/api/bootstrap","status":401,"code":"ACCESS_DENIED","message":"Authentification requise."}
+# {"timestamp":"2026-12-30T23:15:17.038Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"068c8a9a-17d5-4d7f-aae9-c01e880d17e5","principalId":null,"endpoint":"/api/bootstrap","status":401,"durationMs":1.74}
+# {"timestamp":"2026-12-30T23:15:17.049Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"896faf8c-55b6-450c-aaee-d91c6c0c31d7","principalId":"legacy-token","endpoint":"/api/bootstrap","status":200,"durationMs":6.58}
+# {"timestamp":"2026-12-30T23:15:17.055Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: Render/shared keeps v11 local-only for every route spelling and exposes no nav capability
+ok 262 - Render/shared keeps v11 local-only for every route spelling and exposes no nav capability
+  ---
+  duration_ms: 414.4922
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:17.168Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"6461707b-54d2-4f99-9f4d-8f5dfa79333a","principalId":null,"endpoint":"/v11","status":200,"durationMs":0.79}
+# {"timestamp":"2026-12-30T23:15:17.198Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"d7804307-7ddb-459c-9a3d-be6681672040","principalId":null,"endpoint":"/v11/","status":200,"durationMs":0.56}
+# {"timestamp":"2026-12-30T23:15:17.213Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"f48a64b0-a9bd-4a19-97fb-4b79643d89b3","principalId":null,"endpoint":"/v11/index.html","status":200,"durationMs":0.92}
+# {"timestamp":"2026-12-30T23:15:17.223Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"beb2bca2-2177-4940-a5b6-3881c23c11d3","principalId":"local-user","endpoint":"/api/bootstrap","status":200,"durationMs":3.97}
+# {"timestamp":"2026-12-30T23:15:17.226Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: explicitly configured local reader resolves both Astro v11 URL variants
+ok 263 - explicitly configured local reader resolves both Astro v11 URL variants
+  ---
+  duration_ms: 169.4432
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:17.294Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"77c2bf4b-76ca-4a02-82cb-7b2896f7eb26","principalId":null,"endpoint":"/v11","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.294Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"77c2bf4b-76ca-4a02-82cb-7b2896f7eb26","principalId":null,"endpoint":"/v11","status":404,"durationMs":0.71}
+# {"timestamp":"2026-12-30T23:15:17.304Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"0e5673c9-ee0f-4a61-9f38-67db75a547fa","principalId":"local-user","endpoint":"/api/bootstrap","status":200,"durationMs":2.48}
+# {"timestamp":"2026-12-30T23:15:17.308Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: unconfigured local reader is never advertised or served
+ok 264 - unconfigured local reader is never advertised or served
+  ---
+  duration_ms: 90.7482
+  type: 'test'
+  ...
+# {"timestamp":"2026-12-30T23:15:17.369Z","level":"warn","event":"request_error","service":"konstellation","version":"1.0.0-rc.2","requestId":"63f4f4a4-5937-413f-aeb4-7b92a0d642b3","principalId":null,"endpoint":"/v11","status":404,"code":"NOT_FOUND","message":"Lecteur v11 disponible uniquement sur une instance locale configurée."}
+# {"timestamp":"2026-12-30T23:15:17.370Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"63f4f4a4-5937-413f-aeb4-7b92a0d642b3","principalId":null,"endpoint":"/v11","status":404,"durationMs":0.66}
+# {"timestamp":"2026-12-30T23:15:17.379Z","level":"info","event":"request_complete","service":"konstellation","version":"1.0.0-rc.2","requestId":"5952535e-ad09-43c6-a595-7d27307ee4ac","principalId":"local-user","endpoint":"/api/bootstrap","status":200,"durationMs":2.05}
+# {"timestamp":"2026-12-30T23:15:17.383Z","level":"info","event":"server_closed","service":"konstellation","version":"1.0.0-rc.2"}
+# Subtest: local-only reader refuses the page to principals absent from its allowlist
+ok 265 - local-only reader refuses the page to principals absent from its allowlist
+  ---
+  duration_ms: 67.8223
+  type: 'test'
+  ...
+# Subtest: shared/public profiles fail closed without authentication or explicit anonymous read-only
+ok 266 - shared/public profiles fail closed without authentication or explicit anonymous read-only
+  ---
+  duration_ms: 3.3821
+  type: 'test'
+  ...
+# Subtest: multi-principal token configuration preserves roles and scopes
+ok 267 - multi-principal token configuration preserves roles and scopes
+  ---
+  duration_ms: 2.1215
+  type: 'test'
+  ...
+# Subtest: legacy single token remains supported but is not required by the 1.0 contract
+ok 268 - legacy single token remains supported but is not required by the 1.0 contract
+  ---
+  duration_ms: 2.8514
+  type: 'test'
+  ...
+# Subtest: public profile emits a CSP without unsafe-inline
+ok 269 - public profile emits a CSP without unsafe-inline
+  ---
+  duration_ms: 0.4369
+  type: 'test'
+  ...
+# Subtest: local profile has an explicit local principal and admin scope
+ok 270 - local profile has an explicit local principal and admin scope
+  ---
+  duration_ms: 0.5158
+  type: 'test'
+  ...
+# Subtest: known Wikidata properties receive French labels without changing the source identifier
+ok 271 - known Wikidata properties receive French labels without changing the source identifier
+  ---
+  duration_ms: 2.4725
+  type: 'test'
+  ...
+# Subtest: Catho predicates use grounded, non-assertive source labels
+ok 272 - Catho predicates use grounded, non-assertive source labels
+  ---
+  duration_ms: 45.1387
+  type: 'test'
+  ...
+# Subtest: status codes and open-research hypothesis prefixes become readable without altering truth claims
+ok 273 - status codes and open-research hypothesis prefixes become readable without altering truth claims
+  ---
+  duration_ms: 1.2323
+  type: 'test'
+  ...
+# Subtest: Astrolabe matches word boundaries: aquin does not match Joaquín
+ok 274 - Astrolabe matches word boundaries: aquin does not match Joaquín
+  ---
+  duration_ms: 3.4816
+  type: 'test'
+  ...
+# Subtest: search diversity does not merge duplicate IDs and respects preferred category
+ok 275 - search diversity does not merge duplicate IDs and respects preferred category
+  ---
+  duration_ms: 19.8898
+  type: 'test'
+  ...
+# Subtest: default registry is empty and no semantic position can be inferred
+ok 276 - default registry is empty and no semantic position can be inferred
+  ---
+  duration_ms: 7.2652
+  type: 'test'
+  ...
+# Subtest: explicit 5-channel plan is stable, sourced, typed and never canonical
+ok 277 - explicit 5-channel plan is stable, sourced, typed and never canonical
+  ---
+  duration_ms: 3.5109
+  type: 'test'
+  ...
+# Subtest: an unrelated relation cannot trigger color or numeric encoding
+ok 278 - an unrelated relation cannot trigger color or numeric encoding
+  ---
+  duration_ms: 0.4611
+  type: 'test'
+  ...
+# Subtest: unknown semantic, missing unit or incompatible unit is refused
+ok 279 - unknown semantic, missing unit or incompatible unit is refused
+  ---
+  duration_ms: 0.7115
+  type: 'test'
+  ...
+# Subtest: category with unknown key, wrong unit, non-categorical or missing status never receives color
+ok 280 - category with unknown key, wrong unit, non-categorical or missing status never receives color
+  ---
+  duration_ms: 0.4382
+  type: 'test'
+  ...
+# Subtest: conflicting values, mixed valid/invalid and malformed duplicate valuations are never silently selected
+ok 281 - conflicting values, mixed valid/invalid and malformed duplicate valuations are never silently selected
+  ---
+  duration_ms: 0.3868
+  type: 'test'
+  ...
+# Subtest: equal-valued measurements retain distinct, ordered witnesses
+ok 282 - equal-valued measurements retain distinct, ordered witnesses
+  ---
+  duration_ms: 0.3975
+  type: 'test'
+  ...
+# Subtest: distances are never qualified when axes have different units or no paired rule
+ok 283 - distances are never qualified when axes have different units or no paired rule
+  ---
+  duration_ms: 0.821
+  type: 'test'
+  ...
+# Subtest: mismatching reviewed distance groups/scopes/units are rejected
+ok 284 - mismatching reviewed distance groups/scopes/units are rejected
+  ---
+  duration_ms: 1.48
+  type: 'test'
+  ...
+# Subtest: invalid mapping, unknown style, duplicate channel and fake permissions fail closed
+ok 285 - invalid mapping, unknown style, duplicate channel and fake permissions fail closed
+  ---
+  duration_ms: 1.0913
+  type: 'test'
+  ...
+# Subtest: non-finite ranges, negative size and bogus units are rejected before rendering
+ok 286 - non-finite ranges, negative size and bogus units are rejected before rendering
+  ---
+  duration_ms: 32.2959
+  type: 'test'
+  ...
+# Subtest: only visible, policy-filtered entity ids and assertion refs feed the compiler
+ok 287 - only visible, policy-filtered entity ids and assertion refs feed the compiler
+  ---
+  duration_ms: 1.6025
+  type: 'test'
+  ...
+# Subtest: prefix-qualified traceability entities preserve display id and canonical subject ref
+ok 288 - prefix-qualified traceability entities preserve display id and canonical subject ref
+  ---
+  duration_ms: 0.4307
+  type: 'test'
+  ...
+# Subtest: rows, timeline items, spatial points and record projections share the exact adapter
+ok 289 - rows, timeline items, spatial points and record projections share the exact adapter
+  ---
+  duration_ms: 1.3819
+  type: 'test'
+  ...
+# Subtest: over-budget entities and assertions fail closed with explicit incomplete status
+ok 290 - over-budget entities and assertions fail closed with explicit incomplete status
+  ---
+  duration_ms: 1.0443
+  type: 'test'
+  ...
+# Subtest: non-authoritative plan cannot be enabled by arbitrary per-Kristal metadata
+ok 291 - non-authoritative plan cannot be enabled by arbitrary per-Kristal metadata
+  ---
+  duration_ms: 0.3585
+  type: 'test'
+  ...
+# Subtest: reviewed attributes may not mix unrelated scopes in one meaningful picture
+ok 292 - reviewed attributes may not mix unrelated scopes in one meaningful picture
+  ---
+  duration_ms: 0.548
+  type: 'test'
+  ...
+# Subtest: pins are strict, duplicate, unknown and traversal entries fail closed
+ok 293 - pins are strict, duplicate, unknown and traversal entries fail closed
+  ---
+  duration_ms: 3.6687
+  type: 'test'
+  ...
+# Subtest: two passes inventory real shape, queue and clearly nonsemantic diagnostics
+ok 294 - two passes inventory real shape, queue and clearly nonsemantic diagnostics
+  ---
+  duration_ms: 272.9645
+  type: 'test'
+  ...
+# Subtest: source mismatch does not emit any fake assertion or diagram
+ok 295 - source mismatch does not emit any fake assertion or diagram
+  ---
+  duration_ms: 113.7883
+  type: 'test'
+  ...
+# Subtest: explicit symlink input and output inside repository or collection are rejected
+ok 296 - explicit symlink input and output inside repository or collection are rejected
+  ---
+  duration_ms: 100.9705
+  type: 'test'
+  ...
+# Subtest: diagnostic SVG escapes predicate names and has a finite bound
+ok 297 - diagnostic SVG escapes predicate names and has a finite bound
+  ---
+  duration_ms: 0.6037
+  type: 'test'
+  ...
+# Subtest: max only processes bounded subset, never claims unprocessed entries covered
+ok 298 - max only processes bounded subset, never claims unprocessed entries covered
+  ---
+  duration_ms: 96.2526
+  type: 'test'
+  ...
+# Subtest: no semantic qualification or approval can be derived from a relation name alone
+ok 299 - no semantic qualification or approval can be derived from a relation name alone
+  ---
+  duration_ms: 117.2691
+  type: 'test'
+  ...
+# Subtest: default K5 qualification registry is empty
+ok 300 - default K5 qualification registry is empty
+  ---
+  duration_ms: 4.6124
+  type: 'test'
+  ...
+# Subtest: source and policy pins required, no auto approval by visible predicate name
+ok 301 - source and policy pins required, no auto approval by visible predicate name
+  ---
+  duration_ms: 1.0139
+  type: 'test'
+  ...
+# Subtest: reviewed real zoology relation resolves child -> parent into parent -> child with witnesses
+ok 302 - reviewed real zoology relation resolves child -> parent into parent -> child with witnesses
+  ---
+  duration_ms: 0.8246
+  type: 'test'
+  ...
+# Subtest: stable on shuffled input, and correct partial-view warning
+ok 303 - stable on shuffled input, and correct partial-view warning
+  ---
+  duration_ms: 0.4944
+  type: 'test'
+  ...
+# Subtest: hidden sample witness or forged edge does not authorize hierarchy
+ok 304 - hidden sample witness or forged edge does not authorize hierarchy
+  ---
+  duration_ms: 0.2878
+  type: 'test'
+  ...
+# Subtest: unknown relation cannot be read as family tree
+ok 305 - unknown relation cannot be read as family tree
+  ---
+  duration_ms: 0.2958
+  type: 'test'
+  ...
+# Subtest: multiple parents are rejected, not drawn as one-parent tree
+ok 306 - multiple parents are rejected, not drawn as one-parent tree
+  ---
+  duration_ms: 0.5341
+  type: 'test'
+  ...
+# Subtest: directed cycles are rejected
+ok 307 - directed cycles are rejected
+  ---
+  duration_ms: 0.3272
+  type: 'test'
+  ...
+# Subtest: self-parent edge is explicitly unfulfilled
+ok 308 - self-parent edge is explicitly unfulfilled
+  ---
+  duration_ms: 0.4386
+  type: 'test'
+  ...
+# Subtest: malformed or ambiguously approved review is rejected
+ok 309 - malformed or ambiguously approved review is rejected
+  ---
+  duration_ms: 1.717
+  type: 'test'
+  ...
+# Subtest: audit v6 sees real scalar capability but never promotes any rule
+ok 310 - audit v6 sees real scalar capability but never promotes any rule
+  ---
+  duration_ms: 2.0218
+  type: 'test'
+  ...
+# Subtest: invalid native report source is not accepted
+ok 311 - invalid native report source is not accepted
+  ---
+  duration_ms: 0.9931
+  type: 'test'
+  ...
+# Subtest: K9 default visualization is neutral, never approved for publication
+ok 312 - K9 default visualization is neutral, never approved for publication
+  ---
+  duration_ms: 21.5417
+  type: 'test'
+  ...
+# Subtest: reviewed hierarchy witnesses are checked against the already visible state
+ok 313 - reviewed hierarchy witnesses are checked against the already visible state
+  ---
+  duration_ms: 1.9255
+  type: 'test'
+  ...
+# Subtest: hidden or substituted assertion refuses the entire semantic audit
+ok 314 - hidden or substituted assertion refuses the entire semantic audit
+  ---
+  duration_ms: 0.3574
+  type: 'test'
+  ...
+# Subtest: reviewed attribute value requires exact source assertion, entity and relation
+ok 315 - reviewed attribute value requires exact source assertion, entity and relation
+  ---
+  duration_ms: 0.7868
+  type: 'test'
+  ...
+# Subtest: visible entity shape has no invented assertion witness
+ok 316 - visible entity shape has no invented assertion witness
+  ---
+  duration_ms: 0.445
+  type: 'test'
+  ...
+# Subtest: causal relation requires source-to-target matching actual visible witness
+ok 317 - causal relation requires source-to-target matching actual visible witness
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: non-source conflict rendering edge is not counted as semantic source proof
+ok 318 - non-source conflict rendering edge is not counted as semantic source proof
+  ---
+  duration_ms: 0.2522
+  type: 'test'
+  ...
+# Subtest: explicit conflictsWith survives only when both assertion witnesses remain visible
+ok 319 - explicit conflictsWith survives only when both assertion witnesses remain visible
+  ---
+  duration_ms: 4.2804
+  type: 'test'
+  ...
+# Subtest: truncation is explicit and never implies a complete view
+ok 320 - truncation is explicit and never implies a complete view
+  ---
+  duration_ms: 0.5812
+  type: 'test'
+  ...
+# Subtest: mixed valid and invalid encoding fails closed rather than keeping a positive badge
+ok 321 - mixed valid and invalid encoding fails closed rather than keeping a positive badge
+  ---
+  duration_ms: 0.5842
+  type: 'test'
+  ...
+# Subtest: K9 contract and shared renderer expose audit without changing legacy data views
+ok 322 - K9 contract and shared renderer expose audit without changing legacy data views
+  ---
+  duration_ms: 6.2843
+  type: 'test'
+  ...
+# Subtest: K8 does not activate any hierarchy from the live empty registry
+ok 323 - K8 does not activate any hierarchy from the live empty registry
+  ---
+  duration_ms: 2.6846
+  type: 'test'
+  ...
+# Subtest: K8 comparison UI only exists after reviewed K5 hierarchy is supplied
+ok 324 - K8 comparison UI only exists after reviewed K5 hierarchy is supplied
+  ---
+  duration_ms: 32.8578
+  type: 'test'
+  ...
+# Subtest: synthetic reviewed fixture returns a noncanonical witnessed relation
+ok 325 - synthetic reviewed fixture returns a noncanonical witnessed relation
+  ---
+  duration_ms: 2.7658
+  type: 'test'
+  ...
+# Subtest: mismatched reader policy or dataset hash never activates K8 comparison
+ok 326 - mismatched reader policy or dataset hash never activates K8 comparison
+  ---
+  duration_ms: 0.8304
+  type: 'test'
+  ...
+# Subtest: invisible sample assertion prevents reviewed view
+ok 327 - invisible sample assertion prevents reviewed view
+  ---
+  duration_ms: 0.6959
+  type: 'test'
+  ...
+# Subtest: raw edges and unknown relation labels cannot authorize hierarchy
+ok 328 - raw edges and unknown relation labels cannot authorize hierarchy
+  ---
+  duration_ms: 0.4185
+  type: 'test'
+  ...
+# Subtest: baseline config fails closed: no relation is declared semantically qualified
+ok 329 - baseline config fails closed: no relation is declared semantically qualified
+  ---
+  duration_ms: 26.294
+  type: 'test'
+  ...
+# Subtest: a reviewed conflict yields two stable, explained sides and explicit witnesses
+ok 330 - a reviewed conflict yields two stable, explained sides and explicit witnesses
+  ---
+  duration_ms: 1.8967
+  type: 'test'
+  ...
+# Subtest: a triangle of opposition is not forced onto a deceptive binary axis
+ok 331 - a triangle of opposition is not forced onto a deceptive binary axis
+  ---
+  duration_ms: 0.5852
+  type: 'test'
+  ...
+# Subtest: unreviewed labels, duplicate/missing relation and nodes are never semantic
+ok 332 - unreviewed labels, duplicate/missing relation and nodes are never semantic
+  ---
+  duration_ms: 0.3643
+  type: 'test'
+  ...
+# Subtest: disconnected conflict components are not merged into one semantic coordinate system
+ok 333 - disconnected conflict components are not merged into one semantic coordinate system
+  ---
+  duration_ms: 0.6553
+  type: 'test'
+  ...
+# Subtest: causal influence and signs are qualified by exact rule, not label
+ok 334 - causal influence and signs are qualified by exact rule, not label
+  ---
+  duration_ms: 0.493
+  type: 'test'
+  ...
+# Subtest: traceability explicit conflictsWith uses visible assertion refs, never inferred labels
+ok 335 - traceability explicit conflictsWith uses visible assertion refs, never inferred labels
+  ---
+  duration_ms: 0.7028
+  type: 'test'
+  ...
+# Subtest: hidden assertion or forged type blocks conflict derived geometry
+ok 336 - hidden assertion or forged type blocks conflict derived geometry
+  ---
+  duration_ms: 0.3212
+  type: 'test'
+  ...
+# Subtest: visual registry rejects ambiguous IDs, duplicate rules, fake authorization, and unqualified signs
+ok 337 - visual registry rejects ambiguous IDs, duplicate rules, fake authorization, and unqualified signs
+  ---
+  duration_ms: 0.8646
+  type: 'test'
+  ...
+1..337
+# tests 337
+# suites 0
+# pass 335
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 12429.8812
