@@ -26,11 +26,21 @@ The preserved owner-kit guide documents a **two-stage, operator-confirmed** path
 
 The documented owner script resides under `C:\mycode\Orgo\Orgo\validation\konnaxion-orgo-ik\run-e2e.ps1`. kOADiag calls that existing owner script; it does **not** reimplement Orgo/Konnaxion business semantics. Optional E2E requires PowerShell 7.5+ and Docker CLI. No new `.ps1` script is supplied by this documentation.
 
+### Dedicated Fakeplant port
+
+When Orgo principal already uses 21111, prepare the existing isolated Fakeplant stack with the C0 service `orgo-ik-fakeplant-api` on loopback 21117 and Konnaxion on loopback 21131. In **Validation → Interaction Kernel E2E**, select **21117** before attestation, preflight and execution. Ordinary campaign preflight continues to check the default 21111 profile.
+
+The alternate preflight requires dedicated Orgo API and worker database targets in `orgo_test`, and dedicated Django and Celery targets in `konnaxion_e2e` for both the default database and the Worlds data plane. The Konnaxion database must have no host publication and share its service network with both Konnaxion containers. Orgo test services must publish their expected host ports only on loopback. Django and Celery must both use the 21117 Orgo test route, including validation by the transport loaded in Celery. The Orgo worker return route remains 21131. The attestation expires after one hour and applies to the selected World and test port. Switching the test port requires a corresponding attestation.
+
 ## Interpreting the result
 
-The E2E summary is sanitized: return code, script digest, PASS marker and optional hashed observation identifiers, not raw terminal output or secrets. An owner kit PASS addresses its stated scenarios only; cross-repository trust-chain validation, other modes and general maturity certification remain independent work.
+The E2E summary retains the exit code, script digest, PASS marker and optional hashed observation identifiers. New reports distinguish `ABSENTES` when the output contained no observation line from `REFUSEES` when an emitted observation failed format, identity or timestamp validation. Raw terminal output stays out of the summary and new local E2E reports are ignored by Git. An owner kit PASS addresses its stated scenarios only; cross-repository trust-chain validation, other modes and general maturity certification remain independent work.
 
 See preserved [`GUIDE-E2E-V570.md`](../../GUIDE-E2E-V570.md) for the exact version-specific original procedure and its safeguards.
+
+### Dated Fakeplant evidence
+
+On 30 December 2026, guarded run `20261230T191401Z-d98d1d` recorded exit code 0 and the owner-kit `PASS` marker for `fp-electromecanique-informatique`, on Orgo test `21117` and Konnaxion test `21131`. Orgo principal kept serving on `21111`. The private summary recorded the detailed observations as `ABSENTES`. The available evidence establishes the result of the isolated kit for that run. It does not supply the missing observations or qualify the wider deployment.
 
 ## Historical C0 host-port evidence (24 November 2026)
 

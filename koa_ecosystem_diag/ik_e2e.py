@@ -27,6 +27,10 @@ OFFICIAL_SCRIPT = Path('Orgo/Orgo/validation/konnaxion-orgo-ik/run-e2e.ps1')
 ORGO_DIR = Path('Orgo/Orgo')
 KONNAXION_DIR = Path('Konnaxion/Konnaxion')
 KX_ENV = KONNAXION_DIR / 'backend/.envs/.local/.django'
+DEFAULT_ORGO_TEST_PORT = 21111
+ALTERNATE_ORGO_TEST_PORT = 21117
+ORGO_TEST_PORTS = (DEFAULT_ORGO_TEST_PORT, ALTERNATE_ORGO_TEST_PORT)
+ALTERNATE_ORGO_SERVICE_ID = 'orgo-ik-fakeplant-api'
 ORGO_ROUTE = 'http://host.docker.internal:21111/api/v3/ik/interactions'
 KX_ROUTE = 'http://host.docker.internal:21131/api/integrations/ik/konnaxion/interactions/'
 ORGO_CONTAINERS = ('orgo-ik-test-api-1', 'orgo-ik-test-worker-1', 'orgo-test-postgres')
@@ -97,9 +101,30 @@ def _bound(row, port, published):
                for item in bindings)
 
 
-def _db_matches(env, host, name):
+def _published_ports(row):
+    return [(port, binding) for port, bindings in
+            row.get('NetworkSettings', {}).get('Ports', {}).items()
+            for binding in (bindings or [])]
+
+
+def _only_loopback_binding(row, port, published):
+    return _bound(row, port, published) and len(_published_ports(row)) == 1
+
+
+def _shared_konnaxion_test_network(django, worker, db):
+    def networks(row):
+        return row.get('NetworkSettings', {}).get('Networks', {})
+
+    db_networks = {item.get('NetworkID') for item in networks(db).values()
+                   if 'kx-e2e-postgres' in (item.get('Aliases') or []) and item.get('NetworkID')}
+    return bool(db_networks
+                & {item.get('NetworkID') for item in networks(django).values()}
+                & {item.get('NetworkID') for item in networks(worker).values()})
+
+
+def _db_matches(env, host, name, *, key='DATABASE_URL'):
     try:
-        url = urlsplit(env.get('DATABASE_URL', ''))
+        url = urlsplit(env.get(key, ''))
         return (url.scheme in ('postgres', 'postgresql') and url.hostname == host
                 and url.port in (None, 5432) and url.path == '/' + name)
     except ValueError:
@@ -114,7 +139,7 @@ def _uuid(value):
 
 
 def _authenticated_orgo_token(port, token, organization):
-    if port != 21111 or not re.fullmatch(r'[A-Za-z0-9_-]{32,128}', token):
+    if port not in ORGO_TEST_PORTS or not re.fullmatch(r'[A-Za-z0-9_-]{32,128}', token):
         return False
     required = {'signals:read', 'signals:write', 'workflows:execute', 'work:read',
                 'work:write', 'integrations:read', 'integrations:write'}
@@ -156,20 +181,33 @@ def runtime_checks(root: Path, docker, ports, *, call=None) -> list[dict]:
     api, worker, django_env, celery_env, pg_orgo, pg_kx = map(
         _container_env, (orgo_api, orgo_worker, django, celery, orgo_db, kx_db)
     )
-    orgo_ready = bool(orgo_api and orgo_worker and orgo_db and ports.get('orgo-api') and
-                      _bound(orgo_api, 4000, ports['orgo-api']))
+    orgo_port = ports.get('orgo-api')
+    alternate = orgo_port == ALTERNATE_ORGO_TEST_PORT
+    port_binding = _only_loopback_binding if alternate else _bound
+    orgo_ready = bool(orgo_api and orgo_worker and orgo_db and orgo_port in ORGO_TEST_PORTS and
+                      port_binding(orgo_api, 4000, orgo_port))
     kx_ready = bool(django and celery and kx_db and ports.get('konnaxion-api') and
-                    _bound(django, 8000, ports['konnaxion-api']))
+                    port_binding(django, 8000, ports['konnaxion-api']))
     check('docker_orgo', orgo_ready, 'Projet isolé orgo-ik-test et PostgreSQL de test détectés',
           'API ou worker orgo-ik-test, PostgreSQL de test ou publication C0 indisponible')
     check('docker_konnaxion', kx_ready, 'Django, Celery et PostgreSQL E2E détectés',
           'Django, Celery, PostgreSQL E2E ou publication C0 indisponible')
-    check('bases_docker', all(_db_matches(env, 'host.docker.internal', 'orgo_test') for env in (api, worker))
-          and all(_db_matches(env, 'kx-e2e-postgres', 'konnaxion_e2e') for env in (django_env, celery_env))
-          and _bound(orgo_db, 5432, 5432)
-          and pg_orgo.get('POSTGRES_DB') == 'orgo_test' and pg_kx.get('POSTGRES_DB') == 'konnaxion_e2e',
+    isolated_databases = (
+        all(_db_matches(env, 'host.docker.internal', 'orgo_test') for env in (api, worker))
+        and all(_db_matches(env, 'kx-e2e-postgres', 'konnaxion_e2e') for env in (django_env, celery_env))
+        and port_binding(orgo_db, 5432, 5432)
+        and pg_orgo.get('POSTGRES_DB') == 'orgo_test'
+        and pg_kx.get('POSTGRES_DB') == 'konnaxion_e2e'
+    )
+    if alternate:
+        isolated_databases = (isolated_databases and not _published_ports(kx_db)
+                             and _shared_konnaxion_test_network(django, celery, kx_db)
+                             and all(_db_matches(env, 'kx-e2e-postgres', 'konnaxion_e2e',
+                                                 key='KONNAXION_WORLDS_DATABASE_URL')
+                                     for env in (django_env, celery_env)))
+    check('bases_docker', isolated_databases,
           'Cibles Docker conformes : orgo_test et konnaxion_e2e',
-          'Cibles PostgreSQL isolées non confirmées')
+          'Cibles ou réseau PostgreSQL isolés non confirmés')
 
     try:
         local = _read_kx_env(root / KX_ENV)
@@ -184,9 +222,9 @@ def runtime_checks(root: Path, docker, ports, *, call=None) -> list[dict]:
     check('env_konnaxion', env_matches,
           'Jeton local et organisation chargés dans Django et Celery',
           'Jeton ou organisation de .django absent ou différent dans Django ou Celery')
-    check('jeton_orgo', orgo_ready and env_matches and
+    check('jeton_orgo', orgo_ready and env_matches and (not alternate or isolated_databases) and
           _db_matches(api, 'host.docker.internal', 'orgo_test') and
-          _authenticated_orgo_token(ports['orgo-api'], token, org_id),
+          _authenticated_orgo_token(orgo_port, token, org_id),
           'Jeton machine accepté par Orgo avec le périmètre IK requis',
           'Jeton machine, organisation ou droits IK non confirmés par Orgo')
     check('workflow_orgo', api.get('KONNAXION_DECISION_WORKFLOW_CODE') == 'konnaxion_decision_v1'
@@ -203,10 +241,15 @@ def runtime_checks(root: Path, docker, ports, *, call=None) -> list[dict]:
           'Retour restreint à l’organisation de test',
           'Organisation autorisée absente ou différente dans .django ou Django')
 
-    route_ok = local.get('IK_ORGO_INTERACTIONS_URL') == ORGO_ROUTE and all(
-        env.get('IK_ORGO_INTERACTIONS_URL') == ORGO_ROUTE and env.get('KX_IK_DOCKER_E2E') == '1'
+    effective_route = f'http://host.docker.internal:{orgo_port}/api/v3/ik/interactions'
+    # The Compose test override can leave the shared dotenv on the default route.
+    # The official kit reads the token and organization from this file; delivery
+    # uses the effective route in Django and Celery, which must both match.
+    configured_routes = {ORGO_ROUTE, effective_route} if alternate else {ORGO_ROUTE}
+    route_ok = orgo_port in ORGO_TEST_PORTS and local.get('IK_ORGO_INTERACTIONS_URL') in configured_routes and all(
+        env.get('IK_ORGO_INTERACTIONS_URL') == effective_route and env.get('KX_IK_DOCKER_E2E') == '1'
         for env in kx_services)
-    if route_ok and kx_ready:
+    if route_ok and kx_ready and (not alternate or isolated_databases):
         probe = ('from django.conf import settings; '
                  'from konnaxion.integrations.interaction_kernel.transport import _validated_target_url as valid; '
                  'url = settings.IK_ORGO_INTERACTIONS_URL; '
@@ -215,22 +258,35 @@ def runtime_checks(root: Path, docker, ports, *, call=None) -> list[dict]:
             route_ok = _docker(docker, ['exec', KX_CONTAINERS[1], 'python', 'manage.py', 'shell', '-c', probe], root, call).returncode == 0
         except (OSError, subprocess.TimeoutExpired):
             route_ok = False
-    check('route_konnaxion_vers_orgo', route_ok and kx_ready,
-          'Route C0 acceptée par le filtre chargé dans le conteneur Celery',
-          'Route C0 absente, différente ou refusée par le filtre Konnaxion')
+    check('route_konnaxion_vers_orgo', route_ok and kx_ready and (not alternate or isolated_databases),
+          'Route de test acceptée par le filtre chargé dans le conteneur Celery',
+          'Route de test absente, différente ou refusée par le filtre Konnaxion')
     return checks
 
 
-def _ports(root: Path) -> dict:
+def _ports(root: Path, *, orgo_test_port: int = DEFAULT_ORGO_TEST_PORT) -> dict:
     _, registry = c0.read_registry(root)
     values = {row['id']: row['port'] for row in registry['services']}
-    return {'orgo-api': values['orgo-api'], 'konnaxion-api': values['konnaxion-api']}
+    expected = {'orgo-api': values['orgo-api'], 'konnaxion-api': values['konnaxion-api']}
+    if orgo_test_port == DEFAULT_ORGO_TEST_PORT:
+        return expected
+    alternate = next((row for row in registry['services'] if row['id'] == ALTERNATE_ORGO_SERVICE_ID), {})
+    if (orgo_test_port != ALTERNATE_ORGO_TEST_PORT
+            or expected != {'orgo-api': DEFAULT_ORGO_TEST_PORT, 'konnaxion-api': 21131}
+            or alternate.get('owner') != 'orgo'
+            or alternate.get('port') != orgo_test_port):
+        raise ValueError('Port alternatif Orgo incompatible avec le registre C0')
+    expected['orgo-api'] = orgo_test_port
+    return expected
 
 
-def attest_isolated_test_environment(tool: Path, world_key: str, phrase: str) -> Path:
+def attest_isolated_test_environment(tool: Path, world_key: str, phrase: str, *,
+                                      orgo_test_port: int = DEFAULT_ORGO_TEST_PORT) -> Path:
     """Write a one-hour user attestation. This is not a database audit."""
     if phrase != ISOLATION_PHRASE or not WORLD_RE.fullmatch(world_key):
         raise PermissionError('Attestation volontaire des bases de test nécessaire')
+    if type(orgo_test_port) is not int or orgo_test_port not in ORGO_TEST_PORTS:
+        raise ValueError('Port de test Orgo non pris en charge')
     tool = Path(tool).resolve()
     if not tool.is_dir():
         raise ValueError('Dossier kOADiag manquant')
@@ -250,7 +306,7 @@ def attest_isolated_test_environment(tool: Path, world_key: str, phrase: str) ->
             raise ValueError('Attestation préexistante non reconnue')
     data = {'schema':'koa.diag.ik.test-authorization.v1', 'environment':'isolated-test',
             'orgo_isolated_test_db':True, 'konnaxion_isolated_test_db':True,
-            'allowed_world_keys':[world_key],
+            'allowed_world_keys':[world_key], 'orgo_test_port':orgo_test_port,
             'expires_utc':(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat(),
             'notice':'Déclaration utilisateur uniquement ; aucune preuve indépendante d’isolement.'}
     with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=tool,
@@ -265,7 +321,7 @@ def attest_isolated_test_environment(tool: Path, world_key: str, phrase: str) ->
     return destination
 
 
-def test_authorization(tool: Path, world_key: str) -> dict:
+def test_authorization(tool: Path, world_key: str, *, orgo_test_port: int = DEFAULT_ORGO_TEST_PORT) -> dict:
     """A user-controlled marker is a declaration, NOT independent DB isolation proof."""
     path = Path(tool) / TEST_AUTH_NAME
     default = {'status': 'BLOCKED', 'reason': 'Attestation locale de bases isolées absente ou expirée'}
@@ -279,6 +335,9 @@ def test_authorization(tool: Path, world_key: str) -> dict:
             return default
         if data.get('orgo_isolated_test_db') is not True or data.get('konnaxion_isolated_test_db') is not True:
             return default
+        recorded_port = data.get('orgo_test_port', DEFAULT_ORGO_TEST_PORT)
+        if type(recorded_port) is not int or recorded_port != orgo_test_port or recorded_port not in ORGO_TEST_PORTS:
+            return {'status': 'BLOCKED', 'reason': 'Port Orgo différent de celui de l’attestation'}
         worlds = data.get('allowed_world_keys')
         if not isinstance(worlds, list) or world_key not in worlds or not WORLD_RE.fullmatch(world_key):
             return {'status': 'BLOCKED', 'reason': 'World de test non autorisé dans la déclaration'}
@@ -295,20 +354,24 @@ def test_authorization(tool: Path, world_key: str) -> dict:
 
 
 def preflight(root: Path, tool: Path, *, world_key: str = '', docker_call=None,
-              http_check=None, docker_path=None, ps_path=None) -> dict:
+              http_check=None, docker_path=None, ps_path=None,
+              orgo_test_port: int = DEFAULT_ORGO_TEST_PORT) -> dict:
     root = Path(root).resolve()
     tool = Path(tool).resolve()
     checks = []
     def item(name, status, detail):
         checks.append({'id': name, 'status': status, 'detail': detail})
     try:
-        ports = _ports(root)
+        if type(orgo_test_port) is not int or orgo_test_port not in ORGO_TEST_PORTS:
+            raise ValueError('Port de test Orgo non pris en charge')
+        ports = _ports(root, orgo_test_port=orgo_test_port)
     except (OSError, ValueError, KeyError, TypeError):
         ports = {}
-    if ports.get('orgo-api') == 21111 and ports.get('konnaxion-api') == 21131:
-        item('registre_c0', 'PASS', 'API Orgo et Konnaxion affectées aux ports C0 dédiés')
+    if ports.get('orgo-api') == orgo_test_port and ports.get('konnaxion-api') == 21131:
+        item('registre_c0', 'PASS', 'Ports de test Orgo et Konnaxion compatibles avec le registre C0')
     else:
         item('registre_c0', 'BLOCKED', 'Registre C0 absent ou attributions inattendues')
+        ports = {}
     kit = root / OFFICIAL_SCRIPT
     if kit.is_file() and not kit.is_symlink():
         item('kit_officiel', 'PASS', 'Script du dépôt Orgo présent (aucune copie de logique métier)')
@@ -323,7 +386,7 @@ def preflight(root: Path, tool: Path, *, world_key: str = '', docker_call=None,
     if not pwsh:
         item('pwsh', 'BLOCKED', 'PowerShell 7 requis')
     checks.extend(runtime_checks(root, docker, ports, call=docker_call))
-    auth = test_authorization(tool, world_key)
+    auth = test_authorization(tool, world_key, orgo_test_port=orgo_test_port)
     item('autorisation_donnees', 'PASS' if auth['status'] == 'ATTESTED' else 'BLOCKED', auth['reason'])
     blockers = [c['id'] for c in checks if c['status'] != 'PASS']
     return {'schema': SCHEMA, 'type': 'preflight', 'checked_at_utc': datetime.now(timezone.utc).isoformat(),
@@ -334,15 +397,20 @@ def preflight(root: Path, tool: Path, *, world_key: str = '', docker_call=None,
 
 
 def run_e2e(root: Path, tool: Path, *, world_key: str, confirmation: str,
-            progress=None, preflight_func=None, run=None) -> dict:
+            progress=None, preflight_func=None, run=None,
+            orgo_test_port: int = DEFAULT_ORGO_TEST_PORT) -> dict:
     """Explicitly requested action only. Never invoked by validate() or import."""
     if confirmation != CONFIRM_PHRASE or not WORLD_RE.fullmatch(world_key):
         raise PermissionError('Confirmation E2E explicite ou World de test manquant')
+    if type(orgo_test_port) is not int or orgo_test_port not in ORGO_TEST_PORTS:
+        raise PermissionError('Port de test Orgo non pris en charge')
     root = Path(root).resolve()
     tool = Path(tool).resolve()
-    status = (preflight_func or preflight)(root, tool, world_key=world_key)
+    status = (preflight_func or preflight)(root, tool, world_key=world_key, orgo_test_port=orgo_test_port)
     if status['result'] != 'READY_FOR_EXPLICIT_CONFIRMATION':
         raise PermissionError('Prévalidation bloquante : ' + ', '.join(status['blocking_checks']))
+    if status['ports']['orgo-api'] != orgo_test_port:
+        raise PermissionError('Port Orgo différent de celui du précontrôle')
     kit = root/OFFICIAL_SCRIPT
     if not kit.is_file() or kit.is_symlink():
         raise PermissionError('Kit officiel absent')
@@ -366,10 +434,11 @@ def run_e2e(root: Path, tool: Path, *, world_key: str, confirmation: str,
         lines = [x.strip() for x in p.stdout.splitlines()]
         success = p.returncode == 0 and PASS in lines
         observations = {'status': 'ABSENTES'}
-        try:
-            observations = _observations(lines)
-        except (ValueError, OverflowError):
-            pass
+        if any(line.startswith(OBS_PREFIX) for line in lines):
+            try:
+                observations = _observations(lines)
+            except (ValueError, OverflowError):
+                observations = {'status': 'REFUSEES', 'reason': 'INVALID_OWNER_OBSERVATION'}
         result = {'schema': SCHEMA, 'type': 'transaction', 'world_key': world_key,
                   'started_at_utc': started, 'completed_at_utc': datetime.now(timezone.utc).isoformat(),
                   'verdict': 'PASS' if success else 'FAIL', 'exit_code': p.returncode,
@@ -384,6 +453,7 @@ def run_e2e(root: Path, tool: Path, *, world_key: str, confirmation: str,
                   'observations': {'status':'ABSENTES'},
                   'details': 'Le test officiel a dépassé le délai ou le processus est inaccessible'}
     result['source'] = 'koadiag'
+    result['orgo_test_port'] = orgo_test_port
     return _save_report(tool, result)
 
 

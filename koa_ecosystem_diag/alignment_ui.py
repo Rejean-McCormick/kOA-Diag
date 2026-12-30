@@ -62,7 +62,7 @@ class AlignmentView(ttk.Frame):
         filters = ttk.Frame(self); filters.pack(fill='x', padx=12, pady=6)
         ttk.Label(filters, text='Recherche').pack(side='left')
         ttk.Entry(filters, textvariable=self.query, width=30).pack(side='left', padx=6)
-        ttk.Combobox(filters, textvariable=self.scope, values=('Tous','C0','COMPANION'), state='readonly', width=13).pack(side='left')
+        ttk.Combobox(filters, textvariable=self.scope, values=('Tous','C0','COMPANION','Navigation'), state='readonly', width=13).pack(side='left')
         ttk.Combobox(filters,textvariable=self.filter_status,values=('Tous','MISALIGNED','BLOCKED','REVALIDATE','UNKNOWN','CANDIDATE','IMPACT','CHANGED'),state='readonly',width=16).pack(side='left',padx=6)
         self.filter_status.trace_add('write',lambda *_:self.render())
         ttk.Label(self,textvariable=self.summary,wraplength=1200).pack(anchor='w',padx=12)
@@ -235,15 +235,34 @@ class AlignmentView(ttk.Frame):
                     if len(packages)==1 and packages[0]: version=packages[0]+' (pkg)'
                     elif packages: version=f'{len(packages)} packages'
                 self.tree.insert('' if row is parent else parent['id'], 'end', iid=row['id'], text=rid.split('/')[-1] if row is parent else row['id'].split('::')[-1], open=bool(self.query.get()), tags=(tag,), values=(row['repo_id'].split('/')[-1],row['id'].split('::')[-1] if '::' in row['id'] else '(dépôt)', row['scope'],version, (local.get('revision') or '—')[:12], 'Inconnue','Inconnue','Inconnue','Inconnue',dirty,coverage,label,'Modifié' if changed else 'Dirty' if dirty=='DIRTY' else '—','Potentiel' if impacted else '—'))
+        if self.scope.get() in ('Tous', 'Navigation') and self.filter_status.get() in ('Tous', 'UNKNOWN'):
+            for record in self.result[1].get('navigation_checkouts', []):
+                rid = record['catalogue_id']
+                if self.query.get().casefold() not in rid.casefold():
+                    continue
+                owner = record['owner']
+                present = record['present']
+                self.tree.insert('', 'end', iid='navigation:' + rid, text=owner,
+                                 tags=('UNKNOWN' if present else 'MISSING',),
+                                 values=(owner, '(présence locale)', 'Navigation',
+                                         'Inconnue', '—', 'Inconnue', 'Inconnue', 'Inconnue', 'Inconnue',
+                                         'UNKNOWN', 'PARTIAL' if present else 'MISSING',
+                                         'Non évalué', '—', '—'))
 
     def show_details(self, _=None):
         selected=self.tree.selection()
         if not selected or not self.result: return
         rid=selected[0].split('::')[0]
-        record=next((r for r in self.result[1]['repositories'] if r['repo_id']==rid),None)
+        supplementary = rid.startswith('navigation:')
+        if supplementary:
+            rid = rid.removeprefix('navigation:')
+            record = next((r for r in self.result[1].get('navigation_checkouts', [])
+                           if r['catalogue_id'] == rid), None)
+        else:
+            record=next((r for r in self.result[1]['repositories'] if r['repo_id']==rid),None)
         if record is None: return
         import json
-        if self.analysis:
+        if self.analysis and not supplementary:
             deps,report,extra=self.analysis
             byid={r['edge_id']:r for r in report['results']}
             relevant=[e for e in deps['edges'] if e['consumer'].split('::')[0]==rid or e['provider'].split('::')[0]==rid]

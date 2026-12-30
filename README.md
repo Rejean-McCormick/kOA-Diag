@@ -18,6 +18,8 @@ pyw -3 .\Diagnostic-kOA-Digital-Ecosystem.pyw
 
 The Overview displays the latest verified archive for the selected root, if present. It does not scan current files or restore qualification. For manual-only operation, use Settings: disable observe at startup, set interval to 0 and disable proof watch; in Synchronization disable automatic scheduling. Private transfer authorization is independent.
 
+- For Kor, Akor, Wormhole, Workflow or OrKestra, open the [native validation guide](docs/en/CAMPAIGNS.md) and review the [current native plan](koa_ecosystem_diag/references/native-validations.v1.json) from the selected ecosystem root.
+- For an authorized isolated Fakeplant transaction, open **Validation → Interaction Kernel E2E** and follow the [dedicated port and attestation guide](docs/en/PORTS_E2E.md#dedicated-fakeplant-port).
 - [Daily desktop workflow and navigation](docs/en/USER_GUIDE.md)
 - [Installation and configuration](docs/en/INSTALLATION.md)
 - [Alignment, contract discovery and owner review](docs/en/ALIGNMENT_CONTRACTS.md)
@@ -42,7 +44,7 @@ Keep local settings, private reports, source bytes, owner traces, credentials an
 
 The active documentation is English. French UI labels are retained in parentheses where useful; this is not a localization change. Dated guides, historical proof and legacy release notes remain unchanged. See [source map](docs/en/LEGACY_SOURCES.md) for provenance and known limitations.
 
-A19 adds manual [E2E scenario planning](docs/en/E2E_CAMPAIGNS.md) and a direct shortcut to the existing guarded IK owner kit. This is a planning and launcher integration increment only: no independent runtime witness, no green qualification, and no A19 Audit transfer.
+The A19 increment added manual [E2E scenario planning](docs/en/E2E_CAMPAIGNS.md) and a shortcut to the guarded IK owner kit. The separate [30 December 2026 owner-kit run](docs/en/PORTS_E2E.md#dated-fakeplant-evidence) recorded a PASS for the isolated scenario. Its result is scoped to that run and does not change A19 qualification or Audit transfer rules.
 
 <!-- koa-public-audit-links:begin -->
 **Public audit / Audit public** — [Validations / Validation dashboard](https://rejean-mccormick.github.io/kOA-Graph/index.html#validations) · [Dernier audit / Latest audit](https://rejean-mccormick.github.io/kOA-Graph/audits/latest/)

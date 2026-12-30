@@ -16,8 +16,9 @@ Default to local/manual, read-only consultation. Never infer permission to run a
 | Refresh versions and impacts | Alignement → Observer | Inspect identity, all observed package versions, Git state and potential impacts. Compare an appropriate archived reference. |
 | Review a changed contract | Contrats → catalogue or discovery | Inspect the owner reference, exact bytes and affected consumers. A candidate or matching hash is not adoption. |
 | See what prevents qualification | Qualification → Évaluer les entrées locales | Read Flux, Dépendances, Contrats, Versions, Impacts potentiels and Couverture; a blank A17 campaign is allowed. |
-| Run a needed native test | Validation or Alignement → Tests natifs ciblés… | Review the existing native test plan, prerequisites and authorization; record actual execution, exit status and limitations. |
+| Run a needed native test | Aligner les dépôts → Tests natifs ciblés… | Review the [current native plan](../../koa_ecosystem_diag/references/native-validations.v1.json), [prerequisites](../en/CAMPAIGNS.md) and authorization. Record actual execution, exit status and limitations. |
 | Plan a real E2E | Campagnes E2E → Préparer le plan local | Use the dated A18 context; inspect the existing official IK launcher without running it implicitly. |
+| Run the authorized Fakeplant E2E | Validation → Interaction Kernel E2E | Follow the [dedicated profile and attestations](../en/PORTS_E2E.md#dedicated-fakeplant-port). Select Orgo test `21117` beside the principal `21111`. Konnaxion test uses `21131`. |
 | Share a diagnostic with an AI | Export the selected private report, then Exporter ZIP… | Open folder/file, copy path or share only the intended report ZIP. Review its contents for sensitive data. |
 | Send a dated readiness view to Audit | Qualification → Transférer à Audit… | Explicit private authorization and confirmation; verify the acknowledgement and the private HTML page. |
 

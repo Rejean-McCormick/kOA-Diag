@@ -102,11 +102,11 @@ def _tcp_open(port: int, timeout: float) -> tuple[bool, str]:
         return False, type(exc).__name__
 
 
-def _http_probe(port: int, timeout: float) -> dict:
+def _http_probe(port: int, timeout: float, *, host: str = 'localhost', method: str = 'GET') -> dict:
     connection = http.client.HTTPConnection('127.0.0.1', port, timeout=timeout)
     try:
-        connection.request('GET', '/', headers={
-            'Host': f'localhost:{port}',
+        connection.request(method, '/', headers={
+            'Host': f'{host}:{port}',
             'User-Agent': 'kOADiag-C0/1.0 (local-read-only-check)',
             'Accept': 'text/html,application/json,*/*',
             'Connection': 'close',
@@ -121,8 +121,13 @@ def _http_probe(port: int, timeout: float) -> dict:
                 title = re.sub(r'\s+', ' ', match.group(1).decode('utf-8', 'replace')).strip()[:160]
         # Retain only safe metadata, never response bodies, cookies or auth headers.
         identity = (response.getheader('X-KOA-Service-Id') or '').strip()[:120]
-        return {'http_code': response.status, 'content_type': content_type,
-                'title': title, 'declared_service_id': identity}
+        result = {'http_code': response.status, 'content_type': content_type,
+                  'title': title, 'declared_service_id': identity}
+        if method == 'HEAD':
+            fingerprint = response.getheader('X-kOA-Wormhole', '').strip().lower()
+            if re.fullmatch(r'[0-9a-f]{64}', fingerprint):
+                result['wormhole_sha256'] = fingerprint
+        return result
     except (OSError, http.client.HTTPException, TimeoutError) as exc:
         return {'http_code': None, 'http_error': type(exc).__name__}
     finally:

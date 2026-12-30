@@ -55,6 +55,40 @@ class InventoryTest(unittest.TestCase):
             self.assertEqual(p['source']['sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
         self.assertIsNone(inv['components'][0]['positions']['local'])
 
+    def test_navigation_presence_keeps_orkestra_out_of_git_and_contract_scope(self):
+        from koa_ecosystem_diag import version_inventory as mod
+        workflow = r'C:\mycode\kOA_Digital_Ecosystem\kOA-Workflow'
+        orkestra = r'C:\mycode\kOA_Digital_Ecosystem\OrKestra'
+        data = {
+            'format': 'koa.additional-repository-inventory.v1',
+            'repositories': [
+                {'github_repo': 'Rejean-McCormick/kOA-Workflow', 'scope': 'PUBLIC',
+                 'remote_lookup_status': 'VERIFIED_PUBLIC', 'local_root': workflow},
+                {'github_repo': 'Rejean-McCormick/kOA-Wormhole', 'scope': 'PUBLIC',
+                 'remote_lookup_status': 'VERIFIED_PUBLIC', 'local_root': workflow},
+                {'github_repo': 'Rejean-McCormick/Kor', 'scope': 'PUBLIC',
+                 'status': 'github_verified_local_origin_unverified', 'local_root': r'C:\mycode\Kor\kor'},
+            ],
+            'unselected_local_snapshot_observations': [
+                {'id': 'LocalSnapshot/OrKestra', 'scope': 'UNKNOWN', 'local_root': orkestra,
+                 'code_capture_authority': False, 'git_operation_authority': False,
+                 'publication_authority': False, 'qualification_authority': False},
+            ],
+        }
+        for directory in ('kOA-Workflow', 'OrKestra'):
+            (self.root/'kOA_Digital_Ecosystem'/directory).mkdir(parents=True)
+        (self.reg/mod.ADDITIONAL_REGISTRY).write_text(json.dumps(data), encoding='utf-8')
+        with patch.object(mod, '_git', wraps=mod._git) as read_git:
+            inventory, details = self.scan()
+        self.assertEqual(details['registry_count'], 2)
+        self.assertEqual({row['repo_id'] for row in inventory['components']}, {'demo/sample', 'demo/tool'})
+        observations = {row['owner']: row for row in details['navigation_checkouts']}
+        self.assertEqual(set(observations), {'kOA-Workflow', 'OrKestra', 'Kor'})
+        self.assertTrue(observations['OrKestra']['present'])
+        self.assertEqual(observations['Kor']['qualification'], 'NOT_EVALUATED')
+        self.assertEqual(observations['OrKestra']['catalogue_id'], 'LocalSnapshot/OrKestra')
+        self.assertNotIn(self.root/'kOA_Digital_Ecosystem'/'OrKestra', [call.args[1] for call in read_git.call_args_list])
+
     def test_git_dirty_tracking_and_detached(self):
         self.setup_git(); head=self.git('rev-parse','HEAD'); self.git('update-ref','refs/remotes/origin/main',head)
         self.git('config','branch.main.remote','origin'); self.git('config','branch.main.merge','refs/heads/main')

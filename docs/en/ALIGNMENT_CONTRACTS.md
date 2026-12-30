@@ -6,6 +6,8 @@ Inventory records repositories and package positions (local, remote, published, 
 
 A1–A5 provide inventory, analysis, impacts, matrices and historical comparisons. A6–A7 provide private audit projections, proof requests, assessments and generic mandates. A8 adds explicit schedules, proof watch, targeted native commands. A9–A10 add local private synchronization and broader discovery. A11–A12 add contract reference checks and bounded discovery; A13–A14 change navigation, not authority.
 
+The **Navigation** filter shows kOA-Wormhole, kOA-Workflow, OrKestra and Kor as supplemental presence observations. Their exact identities and expected paths come from C0's additional inventory. The registered version shown in the detail is a catalogue observation. OrKestra uses its local-snapshot identity. Akor is already in the canonical repository list. These observations leave the canonical inventory count, Git reading scope, contract discovery and qualification review scope intact.
+
 ## C0 authority
 
 C0's `docs/inventory/contract-registry.v1.json` is the central catalogue, not a copy of every authoritative schema. IK owns internal cross-product protocols; Daat owns external integration protocols, mapping and admission. Daat is also an internal IK participant. Domain/platform owners retain their contracts. A Kristal lock is an upstream pin, not IK semantic authority. A11’s initial 33 entries were observed as 47 exact reference files and 20 matching copies in the operator’s December 2, 2026 run; these counts are dated, not constants or proof of compatibility.

@@ -2,6 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
+import hashlib
 import json
 from koa_ecosystem_diag import native_validations as native, ecosystem_campaign as campaign
 
@@ -144,7 +145,7 @@ class NativeValidationTests(TestCase):
         self.assertIn('--maxfail=10',native.lookup('native-gf-wordbench')['args'])
 
     def test_konstellation_fixed_node_commands_and_profiles(self):
-        rows=[r for r in native.registry()['entries'] if r['kind']=='node']
+        rows=[r for r in native.registry()['entries'] if r['kind']=='node' and r['owner']=='Konstellation']
         self.assertEqual(len(rows),6)
         for row in rows:
             self.assertEqual(row['args'],native.NODE_COMMANDS[row['id']])
@@ -153,6 +154,96 @@ class NativeValidationTests(TestCase):
             data=native.registry(); next(r for r in data['entries'] if r['kind']=='node')['args']=['-e','evil()']
             file=Path(temp)/'registry.json';file.write_text(json.dumps(data))
             with patch.object(native,'REGISTRY',file),self.assertRaises(ValueError):native.registry()
+
+    def test_navigation_checks_are_in_reviewed_campaign_plans(self):
+        tool=Path(__file__).resolve().parents[1]
+        owner_steps = {'native-wormhole-tests', 'native-workflow-tests', 'native-orkestra-tests'}
+        for mode in ('developpement', 'intermediaire', 'approfondie'):
+            self.assertTrue(owner_steps <= {step.id for step in campaign.plan(tool, mode)})
+        self.assertNotIn(native.WORMHOLE_HTTP_ID, {step.id for step in campaign.plan(tool, 'developpement')})
+        self.assertIn(native.WORMHOLE_HTTP_ID, {step.id for step in campaign.plan(tool, 'intermediaire')})
+        with TemporaryDirectory() as temp:
+            data = native.registry()
+            next(row for row in data['entries'] if row['id']=='native-workflow-tests')['args'] = ['-e','arbitrary()']
+            path = Path(temp) / 'native.json'
+            path.write_text(json.dumps(data), encoding='utf-8')
+            with patch.object(native, 'REGISTRY', path), self.assertRaises(ValueError):
+                native.registry()
+
+    def test_wormhole_http_reports_missing_or_stale_artifact(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            relative = native.NAVIGATION_CHECKOUTS['kOA-Wormhole'][1]
+            base = root/relative
+            base.mkdir(parents=True)
+            content = b'<html>local version</html>'
+            (base/native.WORMHOLE_HTML).write_bytes(content)
+            fingerprint = hashlib.sha256(content).hexdigest()
+            record = {'owner': 'kOA-Wormhole', 'relative_root': relative, 'present': True}
+            with patch.object(native, 'navigation_checkouts', return_value=[record]), \
+                 patch.object(native, '_http_probe') as probe, patch.object(native.subprocess, 'Popen') as subprocess:
+                for code, digest, verdict in ((None, None, 'BLOCKED'), (404, None, 'FAIL'),
+                                              (200, None, 'WARN'), (200, '0'*64, 'WARN'),
+                                              (200, fingerprint, 'PASS')):
+                    probe.return_value = {'http_code': code, 'wormhole_sha256': digest}
+                    report = native.run(root, root, native.WORMHOLE_HTTP_ID, 'intermediaire', lambda _: None)
+                    self.assertEqual(report['verdict'], verdict)
+                probe.assert_called_with(47653, 2, host='127.0.0.1', method='HEAD')
+                subprocess.assert_not_called()
+            with patch.object(native, 'navigation_checkouts', return_value=[]), patch.object(native, '_http_probe') as probe:
+                report = native.run(root, root, native.WORMHOLE_HTTP_ID, 'intermediaire', lambda _: None)
+                self.assertEqual(report['verdict'], 'BLOCKED')
+                probe.assert_not_called()
+
+    def test_kor_orgo_probe_requires_positive_owner_readiness_payload(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            record = {'owner': 'Kor', 'present': True}
+            base = root / native.NAVIGATION_CHECKOUTS['Kor'][1]
+            base.mkdir(parents=True)
+            (base / 'koali.integration.json').touch()
+            with patch.object(native, 'navigation_checkouts', return_value=[record]), \
+                 patch.object(native.http.client, 'HTTPConnection') as connection:
+                response = connection.return_value.getresponse.return_value
+                for code, status, ready, verdict in (
+                    (200, 'ready', True, 'PASS'), (200, 'ready', False, 'FAIL'),
+                    (200, 'ready', 'true', 'FAIL'), (503, 'unavailable', False, 'FAIL'),
+                    (404, 'missing', False, 'BLOCKED'),
+                ):
+                    with self.subTest(code=code, ready=ready):
+                        response.status = code
+                        response.read.return_value = json.dumps({'status': status, 'orgo_ready': ready}).encode()
+                        result = native.run(root, root, native.KOR_ORGO_ID, 'intermediaire', lambda _: None)
+                        self.assertEqual(result['verdict'], verdict)
+                connection.assert_called_with('127.0.0.1', 8305, timeout=3)
+                connection.return_value.request.assert_called_with(
+                    'GET', '/health/orgo', headers={'Accept': 'application/json', 'Connection': 'close'}
+                )
+
+    def test_akor_review_is_planned_and_requires_canonical_registration(self):
+        owner_plan = {step.id for step in campaign.plan(Path(__file__).resolve().parents[1], 'intermediaire')}
+        self.assertTrue({'native-akor-tests', 'native-akor-tandem-review', native.KOR_ORGO_ID} <= owner_plan)
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            base = root / native.AKOR_ROOT
+            base.mkdir(parents=True)
+            (base / 'run_akor.py').touch()
+            with patch.object(native, '_read_c0_registry', return_value=([], [])), \
+                 patch.object(native.subprocess, 'Popen') as process:
+                result = native.run(root, root, 'native-akor-tandem-review', 'intermediaire', lambda _: None)
+                self.assertEqual(result['verdict'], 'BLOCKED')
+                process.assert_not_called()
+
+    def test_kor_contract_counts_confirm_only_the_owners_local_checks(self):
+        row = native.lookup(native.KOR_CONTRACTS_ID)
+        out = {'counts': {}, 'marker': False}
+        native._parse(row, 'Canonical IK/owner conformance: BLOCKED (canonical sources not supplied)', out)
+        self.assertEqual(native._interpret(row, 0, out)['verdict'], 'PARTIAL')
+        native._parse(row, '22 schemas meta-validated; 14 payloads: positive, empty, unknown-field and required-field checks PASS', out)
+        result = native._interpret(row, 0, out)
+        self.assertEqual(result['verdict'], 'PASS')
+        self.assertEqual(result['counts'], {'schemas': 22, 'payloads': 14})
+        self.assertIn('canonique non évaluée', result['detail'])
 
     def test_node_tap_json_and_build_results(self):
         row=native.lookup('native-konstellation-koreograph');out={'counts':{}}

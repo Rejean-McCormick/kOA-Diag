@@ -13,7 +13,7 @@ The English names below describe the current French UI. The left navigation is p
 | Owner evidence (Preuves propriétaires) | Register trusted A16 campaigns, pin owner keys, import signed returns, inspect/review and refresh the separate evidence matrix. |
 | AI mandates (Mandats IA) | Direct access to the A16 priority queue after discovery; export one mandate or a selected/all owner campaign ZIP. |
 | E2E campaigns (Campagnes E2E) | Prepare the local plan; open the existing guarded IK launcher on explicit request. |
-| Validation | Choose a campaign, inspect plan, explicitly run/stop and inspect per-step evidence. |
+| Validation | Open the ecosystem validation view for quick inspection or the [guarded Interaction Kernel E2E tab](PORTS_E2E.md#dedicated-fakeplant-port). In a campaign, inspect the [native plan](CAMPAIGNS.md), explicitly run or stop it, and inspect per-step evidence. |
 | Contract matrices (Matrices contractuelles) | Inspect declared contract roles, filter by family, version and search. |
 | Alignment history (Historique alignement) | Browse archived inventory and comparison/baseline functions. |
 | Validation history (Historique validation) | Browse campaign results separately. |

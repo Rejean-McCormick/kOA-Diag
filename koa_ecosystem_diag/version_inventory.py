@@ -24,6 +24,13 @@ from .ik_diag_core import relative_repo_path
 from .revisions import COMMIT, checkout_revision
 
 REGISTRY = Path('kOA_Digital_Ecosystem/kOA_Digital_Ecosystem/docs/inventory')
+ADDITIONAL_REGISTRY = 'additional-repositories.v1.json'
+NAVIGATION_CHECKOUTS = {
+    'kOA-Wormhole': ('Rejean-McCormick/kOA-Wormhole', 'kOA_Digital_Ecosystem/kOA-Wormhole'),
+    'kOA-Workflow': ('Rejean-McCormick/kOA-Workflow', 'kOA_Digital_Ecosystem/kOA-Workflow'),
+    'OrKestra': ('LocalSnapshot/OrKestra', 'kOA_Digital_Ecosystem/OrKestra'),
+    'Kor': ('Rejean-McCormick/Kor', 'Kor/kor'),
+}
 LIMIT = 600_000
 MAX_DIRS = 500
 MAX_DEPTH = 4
@@ -82,6 +89,58 @@ def _read(root, path, limit=LIMIT):
 def _source(kind, locator, raw=None):
     return {'kind': kind, 'locator': locator, 'sha256': hashlib.sha256(raw).hexdigest() if raw is not None else None,
             'observed_at': _now()}
+
+
+def navigation_checkouts(root, registry=None):
+    """Read selected supplemental C0 rows without scanning their sources or Git."""
+    root = Path(root).resolve()
+    folder = Path(registry).absolute() if registry is not None else root / REGISTRY
+    try:
+        raw = _read(root, folder / ADDITIONAL_REGISTRY)
+        doc = json.loads(raw.decode('utf-8-sig'))
+        if not isinstance(doc, dict) or doc.get('format') != 'koa.additional-repository-inventory.v1':
+            return []
+    except (OSError, ValueError):
+        return []
+
+    records = []
+    for owner, (rid, expected_path) in NAVIGATION_CHECKOUTS.items():
+        snapshot = owner == 'OrKestra'
+        section = 'unselected_local_snapshot_observations' if snapshot else 'repositories'
+        field = 'id' if snapshot else 'github_repo'
+        items = doc.get(section)
+        rows = [row for row in items if isinstance(row, dict) and row.get(field) == rid] if isinstance(items, list) else []
+        if len(rows) != 1:
+            continue
+        row = rows[0]
+        if snapshot:
+            eligible = (row.get('github_repo') is None and row.get('scope') == 'UNKNOWN'
+                        and all(row.get(key) is False for key in
+                                ('code_capture_authority', 'git_operation_authority',
+                                 'publication_authority', 'qualification_authority')))
+        else:
+            public_identity = row.get('remote_lookup_status') == 'VERIFIED_PUBLIC' or (
+                owner == 'Kor' and row.get('status') == 'github_verified_local_origin_unverified'
+            )
+            eligible = (row.get('scope') == 'PUBLIC' and public_identity
+                        and row.get('selectable') is not False and row.get('lifecycle') != 'retired')
+        if not eligible:
+            continue
+        try:
+            rel = relative_repo_path(row.get('local_root'))
+            if rel.as_posix() != expected_path:
+                continue
+            present = _safe(root, root / rel).is_dir()
+        except (OSError, ValueError):
+            continue
+        version = row.get('observed_version')
+        records.append({
+            'owner': owner, 'catalogue_id': rid, 'relative_root': expected_path,
+            'present': present, 'scope': 'LOCAL_SNAPSHOT' if snapshot else 'C0_ADDITIONAL',
+            'registered_version': version[:160] if isinstance(version, str) else None,
+            'qualification': 'NOT_EVALUATED',
+        })
+    return records
 
 
 def _registry(root, registry):
@@ -345,6 +404,9 @@ def observe(root, *, registry=None, stop=None, notify=None, progress=None):
                  'mode': 'OBSERVATION', 'sources': sources, 'components': []}
     details = {'format': 'koa.alignment.observation-details.v1', 'run_id': run_id,
                'registry_count': len(entries), 'repositories': [], 'qualification': 'NOT_EVALUATED'}
+    navigation = navigation_checkouts(root, folder)
+    if navigation:
+        details['navigation_checkouts'] = navigation
     for index, (rid, scope, rel) in enumerate(entries):
         _check(stop)
         if notify:

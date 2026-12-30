@@ -33,31 +33,39 @@ class IkE2ETests(unittest.TestCase):
     token = 'secret-not-for-the-report-' + 'a' * 32
 
     def _check(self, root, tool, *, orgo_route=None, probe_status=0,
-               kx_db='konnaxion_e2e', allowed_org=None, token_valid=True):
-        def row(name, env, binding=None):
+               kx_db='konnaxion_e2e', allowed_org=None, token_valid=True,
+               orgo_test_port=21111, alternate_route_port=None, shared_db_network=True, published_kx_db=False,
+               kx_world_db='konnaxion_e2e'):
+        def row(name, env, binding=None, networks=None):
             return {'Name': '/' + name, 'State': {'Running': True},
                     'Config': {'Env': [f'{key}={value}' for key, value in env.items()]},
-                    'NetworkSettings': {'Ports': binding or {}}}
+                    'NetworkSettings': {'Ports': binding or {}, 'Networks': networks or {}}}
 
         def bound(internal, published):
             return {f'{internal}/tcp': [{'HostIp': '127.0.0.1', 'HostPort': str(published)}]}
 
         orgo_db = 'postgresql://user:never-share@host.docker.internal:5432/orgo_test'
         kx_env = {'DATABASE_URL': f'postgresql://user:never-share@kx-e2e-postgres:5432/{kx_db}',
+                  'KONNAXION_WORLDS_DATABASE_URL': f'postgresql://user:never-share@kx-e2e-postgres:5432/{kx_world_db}',
                   'IK_ORGO_TOKEN': self.token, 'IK_ORGO_TARGET_ORGANIZATION': self.org_id,
-                  'IK_ORGO_INTERACTIONS_URL': ik.ORGO_ROUTE, 'KX_IK_DOCKER_E2E': '1',
+                  'IK_ORGO_INTERACTIONS_URL': f'http://host.docker.internal:{alternate_route_port or orgo_test_port}/api/v3/ik/interactions',
+                  'KX_IK_DOCKER_E2E': '1',
                   'IK_ORGO_INBOUND_TOKEN': 'never-share-inbound',
                   'IK_ORGO_ALLOWED_ORGANIZATION': self.org_id if allowed_org is None else allowed_org}
+        kx_network = {'backend': {'NetworkID': 'backend-id'}}
+        db_network = {'backend': {'NetworkID': 'backend-id' if shared_db_network else 'other-id',
+                                  'Aliases': ['kx-e2e-postgres']}}
         rows = [
             row(ik.ORGO_CONTAINERS[0], {'DATABASE_URL': orgo_db, 'KONNAXION_DECISION_LABEL': '1.11',
                                        'KONNAXION_DECISION_WORKFLOW_CODE': 'konnaxion_decision_v1'},
-                bound(4000, 21111)),
+                bound(4000, orgo_test_port)),
             row(ik.ORGO_CONTAINERS[1], {'DATABASE_URL': orgo_db, 'KONNAXION_IK_TOKEN': 'never-share-inbound',
                                        'KONNAXION_IK_URL': orgo_route or ik.KX_ROUTE}),
             row(ik.ORGO_CONTAINERS[2], {'POSTGRES_DB': 'orgo_test'}, bound(5432, 5432)),
-            row(ik.KX_CONTAINERS[0], kx_env, bound(8000, 21131)),
-            row(ik.KX_CONTAINERS[1], kx_env),
-            row(ik.KX_CONTAINERS[2], {'POSTGRES_DB': 'konnaxion_e2e'}),
+            row(ik.KX_CONTAINERS[0], kx_env, bound(8000, 21131), kx_network),
+            row(ik.KX_CONTAINERS[1], kx_env, networks=kx_network),
+            row(ik.KX_CONTAINERS[2], {'POSTGRES_DB': 'konnaxion_e2e'},
+                bound(5432, 15433) if published_kx_db else None, db_network),
         ]
 
         def runner(cmd, **kwargs):
@@ -66,11 +74,41 @@ class IkE2ETests(unittest.TestCase):
             self.assertEqual(cmd[1:4], ['exec', ik.KX_CONTAINERS[1], 'python'])
             return Mock(returncode=probe_status, stdout='never-share-celery')
 
-        with patch.object(ik, '_ports', return_value={'orgo-api': 21111, 'konnaxion-api': 21131}), \
+        with patch.object(ik, '_ports', return_value={'orgo-api': orgo_test_port, 'konnaxion-api': 21131}), \
              patch.object(ik, '_authenticated_orgo_token', return_value=token_valid):
             return ik.preflight(root, tool, world_key='koadiag-test', docker_path='docker', ps_path='pwsh',
                                 http_check=lambda port, path: {'status': 'PASS', 'http_code': 200},
-                                docker_call=runner)
+                                docker_call=runner, orgo_test_port=orgo_test_port)
+
+    def test_alternate_profile_requires_port_specific_attestation_and_isolation(self):
+        port = ik.ALTERNATE_ORGO_TEST_PORT
+        with TemporaryDirectory() as d:
+            root=Path(d); tool=root/'tool'; tool.mkdir(); self._setup(root,tool)
+            legacy = self._check(root, tool, orgo_test_port=port)
+            self.assertEqual(legacy['blocking_checks'], ['autorisation_donnees'])
+            ik.attest_isolated_test_environment(tool, 'koadiag-test', ik.ISOLATION_PHRASE, orgo_test_port=port)
+            self.assertEqual(ik.test_authorization(tool, 'koadiag-test')['status'], 'BLOCKED')
+            self.assertEqual(self._check(root, tool, orgo_test_port=port)['result'], 'READY_FOR_EXPLICIT_CONFIRMATION')
+            self.assertIn('bases_docker', self._check(root, tool, orgo_test_port=port,
+                                                     published_kx_db=True)['blocking_checks'])
+            self.assertIn('bases_docker', self._check(root, tool, orgo_test_port=port,
+                                                     shared_db_network=False)['blocking_checks'])
+            self.assertIn('bases_docker', self._check(root, tool, orgo_test_port=port,
+                                                     kx_world_db='normal_worlds')['blocking_checks'])
+            self.assertIn('route_konnaxion_vers_orgo', self._check(
+                root, tool, orgo_test_port=port, alternate_route_port=21111)['blocking_checks'])
+
+    def test_alternate_port_must_be_assigned_to_the_exact_orgo_test_service(self):
+        port = ik.ALTERNATE_ORGO_TEST_PORT
+        registry = {
+            'services': [{'id': 'orgo-api', 'port': 21111}, {'id': 'konnaxion-api', 'port': 21131},
+                         {'id': ik.ALTERNATE_ORGO_SERVICE_ID, 'port': port, 'owner': 'orgo'}],
+        }
+        with patch.object(ik.c0, 'read_registry', return_value=(None, registry)):
+            self.assertEqual(ik._ports(Path('.'), orgo_test_port=port)['orgo-api'], port)
+            registry['services'][-1]['id'] = 'unrelated-service'
+            with self.assertRaises(ValueError):
+                ik._ports(Path('.'), orgo_test_port=port)
 
     def test_attestation_requires_own_confirmation_and_expires(self):
         with TemporaryDirectory() as d:
@@ -184,12 +222,53 @@ class IkE2ETests(unittest.TestCase):
                 result=ik.run_e2e(root,tool,world_key='koadiag-test',confirmation='TEST E2E',
                                   preflight_func=lambda *a,**k:pf,run=run)
             self.assertEqual(result['verdict'],'PASS')
+            self.assertEqual(result['observations'], {'status': 'ABSENTES'})
             self.assertNotIn('real-secret',json.dumps(result))
             txt=Path(result['report_path']).read_text(encoding='utf-8')
             self.assertNotIn('real-secret',txt)
             cmd=run.call_args.args[0]
             self.assertIn('http://127.0.0.1:21111',cmd)
             self.assertIn('-WorldKey',cmd)
+
+    def test_invalid_owner_observations_are_rejected_without_recording_payload(self):
+        with TemporaryDirectory() as d:
+            root=Path(d); tool=root/'tool'; tool.mkdir(); self._setup(root,tool)
+            pf={'result':'READY_FOR_EXPLICIT_CONFIRMATION','ports':{'orgo-api':21111}}
+            record = {'correlation_id': 'decision:1', 'decision_status': 'accepted',
+                      'impact_status': 'succeeded', 'private': 'never-share'}
+            for hop in ('decision', 'impact'):
+                record[hop + '_id'] = self.org_id
+                for phase in ('sent', 'received', 'response'):
+                    record[f'{hop}_{phase}'] = '2026-11-25T21:00:00Z'
+            record['impact_received'] = '2026-11-25T21:00:01Z'
+            stdout = ik.OBS_PREFIX + json.dumps(record) + '\n' + ik.PASS + '\n'
+            run = Mock(return_value=Mock(returncode=0, stdout=stdout))
+            with patch.object(ik.shutil,'which',return_value='pwsh'):
+                result = ik.run_e2e(root, tool, world_key='koadiag-test', confirmation=ik.CONFIRM_PHRASE,
+                                    preflight_func=lambda *args, **kwargs: pf, run=run)
+            self.assertEqual(result['verdict'], 'PASS')
+            self.assertEqual(result['observations'], {'status': 'REFUSEES', 'reason': 'INVALID_OWNER_OBSERVATION'})
+            self.assertNotIn('never-share', Path(result['report_path']).read_text(encoding='utf-8'))
+
+    def test_official_kit_receives_the_preflighted_alternate_test_port(self):
+        port = ik.ALTERNATE_ORGO_TEST_PORT
+        with TemporaryDirectory() as d:
+            root = Path(d); tool = root/'tool'; tool.mkdir(); self._setup(root, tool, auth=False)
+            preflight = Mock(return_value={'result': 'READY_FOR_EXPLICIT_CONFIRMATION',
+                                           'ports': {'orgo-api': port}})
+            run = Mock(return_value=Mock(returncode=0, stdout=ik.PASS+'\n'))
+            with patch.object(ik.shutil, 'which', return_value='pwsh'):
+                result = ik.run_e2e(root, tool, world_key='koadiag-test', confirmation=ik.CONFIRM_PHRASE,
+                                    orgo_test_port=port, preflight_func=preflight, run=run)
+                self.assertEqual(result['orgo_test_port'], port)
+                self.assertIn(f'http://127.0.0.1:{port}', run.call_args.args[0])
+                preflight.assert_called_once_with(root.resolve(), tool.resolve(),
+                                                  world_key='koadiag-test', orgo_test_port=port)
+                run.reset_mock()
+                with self.assertRaises(PermissionError):
+                    ik.run_e2e(root, tool, world_key='koadiag-test', confirmation=ik.CONFIRM_PHRASE,
+                               preflight_func=preflight, run=run)
+                run.assert_not_called()
 
     def test_no_pass_marker_even_zero_exit_is_not_success(self):
         with TemporaryDirectory() as d:

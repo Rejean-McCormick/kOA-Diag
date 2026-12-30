@@ -6,6 +6,8 @@ and must be reviewed before sharing. The campaign supervisor owns timeouts.
 from __future__ import annotations
 from collections import deque
 from datetime import datetime, timezone
+import hashlib
+import http.client
 import json
 import os
 from pathlib import Path
@@ -15,8 +17,32 @@ import subprocess
 import sys
 import time
 
+from .port_diagnostics import _http_probe
+from .version_inventory import NAVIGATION_CHECKOUTS, navigation_checkouts
+from .version_inventory import REGISTRY as C0_REGISTRY
+from .version_inventory import _registry as _read_c0_registry
+
 REGISTRY = Path(__file__).parent / 'references/native-validations.v1.json'
-NODE_COMMANDS = {'native-konstellation-koreograph': ['--test', '--test-reporter=tap', 'tests/koreograph.test.mjs'], 'native-konstellation-tests': ['--test', '--test-reporter=tap', 'tests/*.test.mjs'], 'native-konstellation-security': ['scripts/check-frontend-security.mjs'], 'native-konstellation-svelte': ['scripts/check-svelte-structure.mjs'], 'native-konstellation-docs': ['scripts/check-docs.mjs'], 'native-konstellation-build': ['node_modules/astro/astro.js', 'build']}
+NODE_COMMANDS = {
+    'native-konstellation-koreograph': ['--test', '--test-reporter=tap', 'tests/koreograph.test.mjs'],
+    'native-konstellation-tests': ['--test', '--test-reporter=tap', 'tests/*.test.mjs'],
+    'native-konstellation-security': ['scripts/check-frontend-security.mjs'],
+    'native-konstellation-svelte': ['scripts/check-svelte-structure.mjs'],
+    'native-konstellation-docs': ['scripts/check-docs.mjs'],
+    'native-konstellation-build': ['node_modules/astro/astro.js', 'build'],
+    'native-wormhole-tests': ['--test', '--test-reporter=tap', 'masks/catalog.test.js',
+                              'masks/visibility.test.js', 'wayfinder.test.js', 'journeys.test.js'],
+    'native-workflow-tests': ['--test', '--test-reporter=tap', 'tests/*.test.js'],
+}
+NAVIGATION_NODE_OWNERS = {'native-wormhole-tests': 'kOA-Wormhole', 'native-workflow-tests': 'kOA-Workflow'}
+WORMHOLE_HTTP_ID = 'native-wormhole-http'
+WORMHOLE_PORT = 47653
+WORMHOLE_HTML = 'kOA-Wormhole-v2.html'
+KOR_ORGO_ID = 'native-kor-orgo'
+KOR_CONTRACTS_ID = 'native-kor-contracts'
+KOR_PORT = 8305
+KOR_ORGO_PATH = '/health/orgo'
+AKOR_ROOT = 'Ekole/Akor/Akor'
 MODES = {'developpement', 'documentaire', 'intermediaire', 'approfondie'}
 # Deliberate command surfaces; not a hash lock and no arbitrary shell commands.
 SOURCE_PROBE = r'''
@@ -55,10 +81,23 @@ def registry():
         key=row['id']; kind=row['kind']; owner=row['owner']
         if not re.fullmatch(r'native-[a-z0-9-]+',key) or key in ids:raise ValueError('Identifiant natif invalide.')
         ids.add(key)
-        if owner not in data['roots'] or kind not in {'unittest','pytest','script','sources','pending','node'} or not set(row['modes'])<=MODES or not 0<row['timeout']<=1800 or row['after']:
+        if owner not in data['roots'] or kind not in {'unittest','pytest','script','sources','pending','node','wormhole-http','kor-orgo'} or not set(row['modes'])<=MODES or not 0<row['timeout']<=1800 or row['after']:
             raise ValueError('Profil natif invalide.')
-        if kind=='node' and (owner!='Konstellation' or key not in NODE_COMMANDS or row['args']!=NODE_COMMANDS[key] or data['roots'][owner]!='Konstellation/Konstellation'):
-            raise ValueError('Commande Node hors allowlist.')
+        if owner in NAVIGATION_CHECKOUTS and data['roots'][owner] != NAVIGATION_CHECKOUTS[owner][1]:
+            raise ValueError('Répertoire de navigation différent du catalogue C0.')
+        if owner == 'Akor' and data['roots'][owner] != AKOR_ROOT:
+            raise ValueError('Répertoire Akor différent du catalogue C0.')
+        if kind == 'node':
+            expected_owner = NAVIGATION_NODE_OWNERS.get(key, 'Konstellation')
+            if (owner != expected_owner or row['args'] != NODE_COMMANDS.get(key)
+                    or owner == 'Konstellation' and data['roots'][owner] != 'Konstellation/Konstellation'):
+                raise ValueError('Commande Node hors allowlist.')
+        if kind == 'wormhole-http' and (key, owner, row['required'], row['args']) != (
+                WORMHOLE_HTTP_ID, 'kOA-Wormhole', WORMHOLE_HTML, []):
+            raise ValueError('Sonde Wormhole hors allowlist.')
+        if kind == 'kor-orgo' and (key, owner, row['required'], row['args']) != (
+                KOR_ORGO_ID, 'Kor', 'koali.integration.json', []):
+            raise ValueError('Sonde Kor–Orgo hors allowlist.')
         # Only documented Python test entrypoints, scripts and the fixed source probe.
         args=row['args']
         if kind=='unittest' and args[:3]!=['-m','unittest','discover']:raise ValueError('Commande unittest invalide.')
@@ -79,12 +118,69 @@ def describe(root,step_id):
     if row['kind']=='pending':return row['reason']
     if row.get('requires_gf'):return 'Tests GF réels, opt-in KOA_DIAG_REAL_GF=1 et chemins GF/RGL explicites. '+str(Path(root)/registry()['roots'][row['owner']])
     base=Path(root)/registry()['roots'][row['owner']]
-    if row['kind']=='node':return str(base)+'\n'+subprocess.list2cmdline(['node',*row['args']])+'\nNode local >=24.15; sans installation ni publication.'
+    if row['kind'] == 'wormhole-http':
+        return f'HEAD http://127.0.0.1:{WORMHOLE_PORT}/\nVérifie l’empreinte déclarée du HTML face au dépôt C0.'
+    if row['kind'] == 'kor-orgo':
+        return f'GET http://127.0.0.1:{KOR_PORT}{KOR_ORGO_PATH}\nVérifie la liaison Orgo en lecture seule.'
+    if row['kind']=='node':
+        minimum = '24.0' if row['owner'] in NAVIGATION_CHECKOUTS else '24.15'
+        return str(base)+'\n'+subprocess.list2cmdline(['node',*row['args']])+f'\nNode local >={minimum}; sans installation ni publication.'
     args=row['args'] if row['kind']!='sources' else ['<adaptateur Sources/Catalog/Registry>']
     return str(base)+'\n'+subprocess.list2cmdline([sys.executable,'-B','-s',*args])+'\nCode local courant, sans verrouillage de version ni publication. Sortie locale à relire avant partage.'
 
 
 def _result(verdict,detail,**extra):return dict(verdict=verdict,detail=detail,source='execution',**extra)
+
+
+def _probe_wormhole(path):
+    if not path.is_file():
+        return _result('BLOCKED', 'HTML Wormhole local absent.')
+    response = _http_probe(WORMHOLE_PORT, 2, host='127.0.0.1', method='HEAD')
+    code = response['http_code']
+    observed = {'port': WORMHOLE_PORT, 'http_code': code}
+    if code is None:
+        return _result('BLOCKED', 'Wormhole HTTP est indisponible sur le port local.', observed=observed)
+    if code != 200:
+        return _result('FAIL', 'La racine HTTP de Wormhole ne répond pas 200.', observed=observed)
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(65536), b''):
+            digest.update(chunk)
+    checkout = digest.hexdigest()
+    served = response.get('wormhole_sha256')
+    observed.update(checkout_sha256=checkout, served_sha256=served)
+    if served is None:
+        return _result('WARN', 'HTTP 200; empreinte Wormhole non déclarée.', observed=observed)
+    if served != checkout:
+        return _result('WARN', 'HTTP 200; le HTML servi diffère de celui du dépôt.', observed=observed)
+    return _result('PASS', 'HTTP 200; empreinte déclarée identique au HTML du dépôt.', observed=observed)
+
+
+def _probe_kor_orgo(contract):
+    if not contract.is_file():
+        return _result('BLOCKED', 'Contrat Koali propriétaire de Kor absent.')
+    observed = {'port': KOR_PORT}
+    connection = http.client.HTTPConnection('127.0.0.1', KOR_PORT, timeout=3)
+    try:
+        connection.request('GET', KOR_ORGO_PATH, headers={'Accept': 'application/json', 'Connection': 'close'})
+        response = connection.getresponse()
+        observed['http_code'] = response.status
+        if response.status == 404:
+            return _result('BLOCKED', 'La version Kor en cours ne propose pas la sonde Orgo.', observed=observed)
+        raw = response.read(4097)
+        payload = json.loads(raw) if len(raw) <= 4096 else None
+    except (OSError, http.client.HTTPException):
+        return _result('BLOCKED', 'La sonde HTTP Kor est indisponible sur le port local.')
+    except (UnicodeError, ValueError):
+        return _result('FAIL', 'Réponse JSON Kor–Orgo invalide.', observed=observed)
+    finally:
+        connection.close()
+    if not isinstance(payload, dict) or type(payload.get('orgo_ready')) is not bool:
+        return _result('FAIL', 'État Orgo absent ou invalide dans la réponse de Kor.', observed=observed)
+    observed['orgo_ready'] = payload['orgo_ready']
+    if response.status != 200 or payload.get('status') != 'ready' or not payload['orgo_ready']:
+        return _result('FAIL', 'Kor ne confirme pas une liaison Orgo authentifiée.', observed=observed)
+    return _result('PASS', 'Lecture authentifiée Kor–Orgo confirmée par la sonde propriétaire.', observed=observed)
 
 
 def _interpret(row,code,out):
@@ -130,12 +226,21 @@ def _interpret(row,code,out):
         if not isinstance(d,dict):return _result('PARTIAL','Résolution non confirmée.',exit_code=code)
         good=(d['catalog_sources']==d['catalog_reported_sources'] and d['language_domains_present'] and not d['missing_sources'])
         return _result('PASS' if good else 'WARN','Résolution du catalogue courant; aucun total historique imposé.',exit_code=code,observed=d,counts={'sources':d['catalog_sources'],'languages':d['language_count'],'missing':len(d['missing_sources'])})
+    if row.get('id') == KOR_CONTRACTS_ID and out['marker']:
+        return _result('PASS', 'Contrats locaux et fixtures validés; conformité IK canonique non évaluée.',
+                       exit_code=code, counts=out['counts'])
     return _result('PASS' if out['marker'] else 'PARTIAL','Validation propriétaire terminée.' if out['marker'] else 'Succès non confirmé dans la sortie.',exit_code=code,counts=out['counts'])
 
 
 def _parse(row,line,out):
     counts=out['counts']; kind=row['kind']
     if row.get('marker') and line.startswith(row['marker']):out['marker']=True
+    if row.get('id') == KOR_CONTRACTS_ID:
+        match = re.fullmatch(r'([1-9]\d*) schemas meta-validated; ([1-9]\d*) payloads: '
+                             r'positive, empty, unknown-field and required-field checks PASS', line)
+        if match:
+            counts.update(schemas=int(match[1]), payloads=int(match[2]))
+            out['marker'] = True
     if 'No module named pytest' in line or 'No module named unittest' in line:out['missing_dependency']=True
     package=row.get('import_package')
     if package and re.search(r"ModuleNotFoundError: No module named ['\"]"+re.escape(package)+r"['\"]\s*$",line):
@@ -176,8 +281,22 @@ def run(root,folder,step_id,mode,activity):
     if row is None or mode not in row['modes']:return _result('BLOCKED','Commande hors profil.')
     python=None; node=None; start=datetime.now(timezone.utc).isoformat(); out={'counts':{},'marker':False,'ok':False,'failed':False}; command=[]
     folder=Path(folder); log=folder/(step_id+'.log'); base=Path(root)/reg['roots'][row['owner']]
+    registration = None
     try:
-        if row['kind']=='pending':result=_result('BLOCKED',row['reason'])
+        if row['owner'] == 'Akor':
+            local_root = Path(root).resolve()
+            entries, _ = _read_c0_registry(local_root, local_root / C0_REGISTRY)
+            if ('Rejean-McCormick/Akor', 'C0', Path(AKOR_ROOT)) not in entries:
+                raise ValueError('Répertoire propriétaire ou inscription C0 d’Akor absent.')
+        if row['owner'] in NAVIGATION_CHECKOUTS:
+            registration = next((item for item in navigation_checkouts(root) if item['owner'] == row['owner']), None)
+            if not registration or not registration['present']:
+                raise ValueError('Répertoire propriétaire ou inscription de navigation C0 absent.')
+        if row['kind']=='wormhole-http':
+            result = _probe_wormhole(_safe(_safe(root, reg['roots'][row['owner']]), row['required']))
+        elif row['kind'] == 'kor-orgo':
+            result = _probe_kor_orgo(_safe(_safe(root, reg['roots'][row['owner']]), row['required']))
+        elif row['kind']=='pending':result=_result('BLOCKED',row['reason'])
         elif row.get('requires_gf') and (os.environ.get('KOA_DIAG_REAL_GF')!='1' or not Path(os.environ.get('GF_WORDBENCH_TEST_GF_EXE','')).is_file() or not os.environ.get('GF_WORDBENCH_TEST_RGL_ROOT') or not Path(os.environ['GF_WORDBENCH_TEST_RGL_ROOT']).is_dir()):
             result=_result('BLOCKED','Tests GF réels : opt-in explicite et chemins locaux GF/RGL requis.')
         else:
@@ -202,11 +321,14 @@ def run(root,folder,step_id,mode,activity):
                 if not node:raise ValueError('Répertoire ou exécutable Node absent.')
                 version=subprocess.run([node,'--version'],cwd=base,env=env,capture_output=True,text=True,timeout=5,check=False,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
                 match=re.fullmatch(r'v(\d+)\.(\d+)\.(\d+)\s*',version.stdout)
-                if version.returncode or not match or tuple(map(int,match.groups()))<(24,15,0):raise ValueError('Répertoire Node >=24.15 requis.')
-                if not _safe(base,'package.json').is_file():raise ValueError('Répertoire package.json absent.')
+                minimum = (24, 0, 0) if row['owner'] in NAVIGATION_CHECKOUTS else (24, 15, 0)
+                if version.returncode or not match or tuple(map(int,match.groups())) < minimum:
+                    raise ValueError(f'Répertoire Node >={minimum[0]}.{minimum[1]} requis.')
+                if row['owner'] != 'kOA-Wormhole' and not _safe(base,'package.json').is_file():
+                    raise ValueError('Répertoire package.json absent.')
                 args=list(args)
-                if args[-1]=='tests/*.test.mjs':
-                    paths=sorted(_safe(base,'tests').glob('*.test.mjs'))
+                if args[-1] in ('tests/*.test.mjs', 'tests/*.test.js'):
+                    paths=sorted(_safe(base,'tests').glob(Path(args[-1]).name))
                     if not paths:raise ValueError('Suite Node absente.')
                     args[-1:]=[str(_safe(base,p.relative_to(base))) for p in paths]
                 if row['id']=='native-konstellation-build' and not required.is_file():raise ValueError('Répertoire Astro absent.')
@@ -229,6 +351,8 @@ def run(root,folder,step_id,mode,activity):
         result=_result('BLOCKED',str(exc) if type(exc) is ValueError and str(exc).startswith(('Répertoire','Suite','Chemin','Lien')) else f'Préconditions ou sortie non confirmées ({type(exc).__name__}).')
     path=folder/(step_id+'.json')
     report={'schema':'koa.diag.native-validation-evidence/2','step_id':step_id,'owner':row['owner'],'mode':mode,'started_at_utc':start,'ended_at_utc':datetime.now(timezone.utc).isoformat(),'cwd':str(base),'python_executable':python,'node_executable':node,'arguments':row['args'] if row['kind']!='sources' else ['source-probe'],'result':result,'local_log':str(log) if log.is_file() else None}
+    if registration:
+        report['navigation_registration'] = registration
     path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return dict(result,report={'path':str(path)},local_log=str(log) if log.is_file() else None)
 

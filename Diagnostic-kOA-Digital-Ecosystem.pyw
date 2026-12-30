@@ -744,6 +744,13 @@ class App(tk.Tk):
         self.ik_run_btn.pack(side='left',padx=5)
         self.button(row,'DERNIER RÉSULTAT',self.hub_ik_history,bg=BRAND_SOFT,fg=INK).pack(side='right',padx=5)
         self.button(row,'IMPORTER UNE SORTIE',self.hub_ik_import,bg=BRAND_SOFT,fg=INK).pack(side='right',padx=5)
+        profile_row=tk.Frame(pane,bg='#fff');profile_row.pack(fill='x',pady=(0,8))
+        self.label(profile_row,'Port de l’API Orgo isolée :',bg='#fff').pack(side='left')
+        self.ik_orgo_test_port=tk.StringVar(value=str(ik_e2e.DEFAULT_ORGO_TEST_PORT))
+        ttk.Combobox(profile_row,textvariable=self.ik_orgo_test_port,values=ik_e2e.ORGO_TEST_PORTS,
+                     state='readonly',width=7).pack(side='left',padx=8)
+        self.label(profile_row,'21117 permet de conserver Orgo principal sur 21111.',
+                   bg='#fff',fg=MUTED).pack(side='left')
         self.ik_text=tk.Text(pane,wrap='word',font=('Consolas',10),bg='#f3f9f8',fg=INK,
                              padx=12,pady=12,relief='flat')
         self.ik_text.pack(fill='both',expand=True)
@@ -762,6 +769,7 @@ class App(tk.Tk):
         if self.workspace.running or self.hub_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une opération est déjà en cours.');return
         world=self.ik_world.get().strip()
+        orgo_test_port=int(self.ik_orgo_test_port.get())
         root_text=self.rootvar.get().strip()
         if not root_text or not Path(root_text).expanduser().is_dir():
             messagebox.showerror('Interaction Kernel','Racine des dépôts invalide.');return
@@ -770,7 +778,7 @@ class App(tk.Tk):
         self.hub_set_text(self.ik_text,'Précontrôle IK en cours (sans écriture ni démarrage de service)…')
         def worker():
             try:
-                result=ik_e2e.preflight(root,HERE,world_key=world)
+                result=ik_e2e.preflight(root,HERE,world_key=world,orgo_test_port=orgo_test_port)
                 self.q.put(('ik_preflight_done',result))
             except Exception as exc:
                 self.q.put(('ik_error',type(exc).__name__))
@@ -807,10 +815,11 @@ class App(tk.Tk):
 
     def hub_ik_attest(self):
         world=self.ik_world.get().strip()
+        orgo_test_port=int(self.ik_orgo_test_port.get())
         if not ik_e2e.WORLD_RE.fullmatch(world):
             messagebox.showerror('Attestation','Indique d’abord un World de test exact.');return
         if not messagebox.askyesno('Déclaration d’isolement',
-            'Les DEUX bases de données Orgo et Konnaxion sont-elles réellement isolées de toute donnée de travail ou de production ?\n\n'
+            f'Les bases du World {world} (API Orgo sur {orgo_test_port}) sont-elles réellement isolées de toute donnée de travail ou de production ?\n\n'
             'Cette action ne vérifie PAS l’isolement : tu assumes la responsabilité de la déclaration. '
             'Elle expirera dans une heure. Aucun test ne sera lancé maintenant.'):
             return
@@ -818,7 +827,7 @@ class App(tk.Tk):
             'Pour attester l’isolement, saisis exactement BASES DE TEST ISOLEES :',parent=self)
         if typed != ik_e2e.ISOLATION_PHRASE:return
         try:
-            path=ik_e2e.attest_isolated_test_environment(HERE,world,typed)
+            path=ik_e2e.attest_isolated_test_environment(HERE,world,typed,orgo_test_port=orgo_test_port)
             self.hub_set_text(self.ik_text,'Attestation temporaire créée : '+str(path)+
                 '\nAucune validation indépendante des bases. Précontrôle IK obligatoire avant tout E2E.')
         except (OSError,ValueError,PermissionError) as exc:
@@ -830,10 +839,11 @@ class App(tk.Tk):
         if self.workspace.running or self.hub_running or self.ports_running or self.reboot_running or self.ik_busy or self.running:
             messagebox.showwarning('Interaction Kernel','Une autre opération est en cours.');return
         world=self.ik_world.get().strip()
+        orgo_test_port=int(self.ik_orgo_test_port.get())
         if not ik_e2e.WORLD_RE.fullmatch(world):
             messagebox.showerror('World de test','Indique une clé World valide et explicite.');return
         if not messagebox.askyesno('ATTENTION — test transactionnel',
-            'Ce test officiel crée des données dans Orgo et Konnaxion.\n\n'
+            f'Ce test officiel crée des données dans Orgo ({orgo_test_port}) et Konnaxion pour le World {world}.\n\n'
             'As-tu vérifié que les DEUX bases sont isolées et réservées aux tests, et que la déclaration locale est valide ?\n\n'
             'Aucun environnement de production ne doit être utilisé.'):
             return
@@ -850,6 +860,7 @@ class App(tk.Tk):
             try:
                 result=ik_e2e.run_e2e(root,HERE,
                     world_key=world,confirmation=typed,
+                    orgo_test_port=orgo_test_port,
                     progress=lambda line:self.q.put(('ik_progress',line)))
                 self.q.put(('ik_run_done',result))
             except (OSError,ValueError,PermissionError) as exc:

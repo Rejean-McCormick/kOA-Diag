@@ -1,5 +1,17 @@
 # Change log — current reading layer
 
+## Unreleased — Kor and Akor diagnostic coverage
+
+- Observe the exact C0 supplemental registration for Kor and include the owner contract and service tests in manual plans.
+- Check authenticated read-only Kor–Orgo availability through the owner loopback probe. Include the Akor offline owner suite from the canonical C0 checkout.
+
+## Unreleased — navigation validation and a dedicated Fakeplant port
+
+- Add C0-based local presence observations and native checks for kOA-Wormhole, kOA-Workflow and OrKestra. Keep supplementary observations out of contract discovery and Git inventories.
+- Compare the installed Wormhole loopback endpoint's declared HTML fingerprint with the checkout. Preserve offline development checks when the launcher is stopped.
+- Allow the separate guarded Fakeplant workflow to select the C0 test service on port 21117. Bind attestations to the test port and check exclusive API bindings, the dedicated databases and the effective Docker routes before passing the test API to the owner kit.
+- Emit campaign plans as portable JSON on Windows consoles.
+
 ## Unreleased — active inventory lifecycle
 
 - Exclude explicitly retired catalogue rows from active cross-repository obligations while keeping historical references and missing active repositories visible.

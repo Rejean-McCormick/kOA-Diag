@@ -749,7 +749,7 @@ def cli(argv=None):
         root = Path(args.root).resolve()
         entries = [dict(asdict(step), action=describe(tool, root, args.mode, step.id))
                    for step in plan(tool, args.mode)]
-        print(json.dumps(entries, ensure_ascii=False, indent=2))
+        print(json.dumps(entries, ensure_ascii=True, indent=2))
         return 0
     cancel = Event()
     previous = signal.signal(signal.SIGINT, lambda *_: cancel.set())
