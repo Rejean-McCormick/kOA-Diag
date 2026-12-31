@@ -34,6 +34,8 @@ def hop_status(item, response_required, policy, clock, prior_end=None):
         return 'TENTATIVES_AMBIGUES', None
     if item.get('status') != 'PAIRE_OBSERVEE':
         return item.get('status', 'RECEPTION_MANQUANTE'), None
+    if item.get('mode_conflict'):
+        return 'TRANSACTION_REUTILISEE_ENTRE_MODES', None
     if not item.get('independent_sources'):
         return 'SOURCES_NON_INDEPENDANTES', None
     if response_required and not item.get('response_ok'):

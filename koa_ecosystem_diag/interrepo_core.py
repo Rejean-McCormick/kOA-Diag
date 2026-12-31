@@ -618,8 +618,7 @@ def _load_exchanges(root, paths, allowed, stop=None, *, linux_root=None, policy=
         if row['mode'] in ('autonome', 'integre'):
             modes[row['hash'], row['journey_hash']].add(row['mode'])
     for row in out:
-        if len(modes[row['hash'], row['journey_hash']]) > 1:
-            row['status'] = 'TRANSACTION_REUTILISEE_ENTRE_MODES'
+        row['mode_conflict'] = len(modes[row['hash'], row['journey_hash']]) > 1
     return out, findings
 
 
