@@ -1,6 +1,6 @@
 {
   "schema": "koa.ecosystem-boundary-registry/v1",
-  "updated_at": "2026-12-31T22:27:36+00:00",
+  "updated_at": "2026-12-31T23:00:22+00:00",
   "relations": [
     {
       "boundary_key": "61589c3f4c66289e005c",
@@ -76,18 +76,18 @@
       "source_repo": "Daat",
       "target_repo": "Kristal-Framework",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/Kristal-Framework",
-      "comment": "A19.2: external integration deferred; previous mandatory review preserved in backup.",
+      "comment": "La connexion externe Da’at est inactive selon le périmètre du 12 décembre. Conserver la référence historique v6.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-03T19:32:17+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/knowledge-projection-contract-set.json",
@@ -95,7 +95,8 @@
       ],
       "qualification_basis": "DOCUMENTARY_EXPECTATION_ONLY",
       "runtime_proven": false,
-      "audit_identity_scope": "target_repo"
+      "audit_identity_scope": "target_repo",
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "21fde8aab3c3cd23934c",
@@ -177,23 +178,24 @@
       "source_repo": "diK",
       "target_repo": "Kristal-Framework",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Chemin diK↔Framework v11 encore PROPOSED; divergence de pins alpha/draft.",
+      "comment": "FRAMEWORK-PIN.md documente un verrou de code et de schémas locaux, hors échange de services.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "e9d8735f9a232a98d9bd",
@@ -206,12 +208,12 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Coordination diK–Kristalizer PROPOSED/BLOCKED, sans compatibilité versionnée.",
+      "comment": "Intégration candidate diK et Kristalizer. Accord bilatéral de version et transfert à vérifier.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
       ],
@@ -223,23 +225,24 @@
       "source_repo": "diK",
       "target_repo": "SemantiK-Architect",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Handoff lexical vers SemantiK candidat, non qualifié.",
+      "comment": "Export linguistique candidat sans admission, selon docs/SENTIENT_LINGUISTIC_INTEGRATION.md.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "4d27ea2851d632d11a07",
@@ -351,18 +354,18 @@
       "source_repo": "EncyKlopedia",
       "target_repo": "Daat",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "IK",
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/Daat",
-      "comment": "A19.2: external integration deferred; previous mandatory review preserved in backup.",
+      "comment": "La connexion Da’at est inactive. Le transfert EncyK intégré à Skope vers Médiathèque remplace ce passage historique.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-03T19:32:17+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/knowledge-projection-contract-set.json",
@@ -370,7 +373,8 @@
       ],
       "qualification_basis": "DOCUMENTARY_EXPECTATION_ONLY",
       "runtime_proven": false,
-      "audit_identity_scope": "target_repo"
+      "audit_identity_scope": "target_repo",
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "6373df042e9603e48e90",
@@ -396,24 +400,25 @@
       "source_repo": "EncyKlopedia",
       "target_repo": "Mediatheque",
       "contract": "encyk.source-evidence-handoff/2.0.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : EncyK v2 émet, mais l'adaptateur et les reçus de Médiathèque ne sont pas qualifiés (C6).",
+      "comment": "Identité corrigée. Le producteur de encyk.source-evidence-handoff/2.0.0 est EncyK intégré dans Skope, transfert local vérifié vers Médiathèque.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/orchestration-c0/README.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "9ae0b1879dcf5ef7f6ad",
@@ -477,23 +482,24 @@
       "source_repo": "kOA-Linux-Koali",
       "target_repo": "UCKK",
       "contract": "publish_to_uckk",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "PACKAGE",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : UCKK logique, publication plateforme spécifiée mais propriétaire du récepteur distant non localisable dans l'inventaire.",
+      "comment": "Le verrou integrations/uckk/source.lock.json interdit l’activation. Contrat local conservé, destination externe non admise.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "65ad3d18ddf91368a154",
@@ -678,13 +684,13 @@
       "source_repo": "Konnaxion",
       "target_repo": "kOA-Linux-Koali",
       "contract": "knowledge.distribution.request/1.0.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "IK",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Distribution à confirmer. Le destinataire koa-linux déclare runtime-pack-activation et le contrat exige runtime-pack-distribution. Voir IK reference-capabilities.json.",
+      "comment": "Profil non admis pour le destinataire actuel. La référence IK attribue l’activation à koa-linux, pas runtime-pack-distribution.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
@@ -693,9 +699,9 @@
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
       "runtime_proven": false,
-      "previous_review_status": "UNREVIEWED",
-      "reviewed_at": "2026-12-31T22:27:36+00:00",
-      "review_authority": "Revue technique du périmètre actif du 31 décembre 2026"
+      "previous_review_status": "DEFERRED",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services"
     },
     {
       "boundary_key": "81c3c856a512edc66284",
@@ -876,13 +882,13 @@
       "source_repo": "Konstellation",
       "target_repo": "Spek",
       "contract": "konstellation ResultSet 0.2",
-      "review_status": "UNREVIEWED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : ResultSet vers Spek seulement documenté dans graphe, pas de statut d'acceptation confirmé.",
+      "comment": "Import local de ResultSet 0.2 vérifié avec deux assertions et une source. Le lecteur Spek refuse les altérations. Hors transaction de services.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
@@ -890,7 +896,10 @@
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "previous_review_status": "UNREVIEWED"
     },
     {
       "boundary_key": "34fae96c5dcadd8d0d49",
@@ -960,7 +969,7 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Indice statique Kontexte→Orgo, aucune obligation explicite dans la carte de contrats.",
+      "comment": "Test réel sur PGlite isolé. Quatre lectures, deux transitions, deux reçus, rejeu sans doublon et quatre refus. Le contrat d’échange et les observations bilatérales pour chaque mode restent à établir.",
       "last_qualification": "INDICES_STATIQUES",
       "observed": true,
       "event_channel": "",
@@ -968,56 +977,60 @@
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2026-12-31T22:56:48+00:00"
     },
     {
       "boundary_key": "b418d002016ef3973aef",
       "source_repo": "Kristal-Authoring-Kit",
       "target_repo": "Kristal-Manager",
       "contract": "kristal.github-read-surface/1.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Authoring Kit→Manager: contrats read/sync connus, gate intégré encore pending.",
+      "comment": "Projection par fichiers Kit → Manager. Le passage local des 27 fichiers est vérifié par publication_stage. Hors transaction de services.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/orchestration-c0/README.md",
         "docs/2-Technical-Reference/40-integration/kristal-v10-alignment/contracts-and-versions.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "c99cf20c2d17aa314b1e",
       "source_repo": "Kristal-Framework",
       "target_repo": "Ekole",
       "contract": "kristal.learning-surface",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Kristal→Ékole seulement candidat, aucun parcours v9/v10 E2E qualifié.",
+      "comment": "Inventaire historique en lecture seule. Surface pédagogique candidate, sans admission v9/v10 documentée.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "5c69c6802f72c6991f2a",
@@ -1030,12 +1043,12 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/kOA-Linux-Koali",
-      "comment": "Référence /docs : Runtime Pack→Linux défini, admission dépend d'un profil et d'un Release Set pinned.",
+      "comment": "La référence v5 du Framework et le profil Linux 1.0.0 diffèrent. Le manifeste brut est refusé. Le paquet, son admission et les reçus restent à vérifier.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/status/current.md"
@@ -1049,24 +1062,25 @@
       "source_repo": "Kristal-Framework",
       "target_repo": "Konstellation",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Projection Konstellation: requalification v10/publiée encore ouverte.",
+      "comment": "Référence de format. Le fournisseur de la fédération consultée par Konstellation est Manager, voir docs/CURRENT_NATIVE_ML6.md.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/kristal-v10-alignment/contracts-and-versions.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "ab9e5b7e3b62ee88d038",
@@ -1142,25 +1156,26 @@
       "source_repo": "Kristal-Manager",
       "target_repo": "Konstellation-Light",
       "contract": "kristal.github-collection-index/1.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Consommation index dans Konstellation Light: démonstration seule, rebuild cross-repo manquant.",
+      "comment": "Lecture locale de la collection privée par Light. Index et empreintes vérifiés. Hors transaction de services.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/orchestration-c0/README.md",
         "docs/2-Technical-Reference/40-integration/kristal-v10-alignment/contracts-and-versions.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "a3afa53e563907b0621b",
@@ -1258,23 +1273,24 @@
       "source_repo": "Kristalizer",
       "target_repo": "Kristal-Framework",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Kristalizer↔Framework v11 nécessite alignement Kit/Framework avant intégration.",
+      "comment": "Précontrôle local des 13 empreintes du Kit, décrit dans BRANCH02_FINAL_SYSTEM_HANDOFF.md.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "f9332599ea163c25d620",
@@ -1330,24 +1346,25 @@
       "source_repo": "Mediatheque",
       "target_repo": "kOA-Linux-Koali",
       "contract": "kOA-Linux UCKK publication package/receipt",
-      "review_status": "APPROVED",
-      "required": false,
+      "review_status": "REJECTED",
+      "required": null,
       "protocol": "PACKAGE",
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/kOA-Linux-Koali",
-      "comment": "Référence /docs : Publication locale Médiathèque→plateforme Linux UCKK explicitement spécifiée, conditionnelle à la publication.",
+      "comment": "Le contrat UCKK désigne le composant koa_mediatheque interne à koa-linux, avec destination UCKK. Voir docs/contracts/integrations/uckk-publication.integration.json.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
       "qualification_basis": "DOCUMENTARY_EXPECTATION_ONLY",
       "runtime_proven": false,
-      "audit_identity_scope": "target_repo"
+      "audit_identity_scope": "target_repo",
+      "previous_review_status": "APPROVED"
     },
     {
       "boundary_key": "aae6f2b0b2c90037fbf2",
@@ -1456,13 +1473,13 @@
       "source_repo": "Orgo",
       "target_repo": "kOA-Linux-Koali",
       "contract": "knowledge.distribution.request/1.0.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "IK",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Distribution à confirmer. Le destinataire koa-linux déclare runtime-pack-activation et le contrat exige runtime-pack-distribution. Voir IK reference-capabilities.json.",
+      "comment": "Profil non admis pour le destinataire actuel. La référence IK attribue l’activation à koa-linux, pas runtime-pack-distribution.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
@@ -1471,9 +1488,9 @@
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
       "runtime_proven": false,
-      "previous_review_status": "UNREVIEWED",
-      "reviewed_at": "2026-12-31T22:27:36+00:00",
-      "review_authority": "Revue technique du périmètre actif du 31 décembre 2026"
+      "previous_review_status": "DEFERRED",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services"
     },
     {
       "boundary_key": "d7d6c912844a9b43825e",
@@ -1536,7 +1553,7 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : knowledge.distribution.request sur Orgo→Konnaxion n'est pas l'impact.publish qualifié.",
+      "comment": "Le profil de distribution est épinglé. Le gestionnaire actif, le mandat et les reçus restent à établir.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
@@ -1544,7 +1561,9 @@
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2026-12-31T22:56:48+00:00"
     },
     {
       "boundary_key": "96759d58a0de8b23d726",
@@ -1557,12 +1576,12 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : operational.reconsideration.recommend visible comme profil, mais hors des deux échanges qualifiés.",
+      "comment": "Profil de recommandation adopté. Émission et réception dédiées à confirmer indépendamment du parcours Fakeplant.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/orgo-konnaxion/index.md"
@@ -1638,7 +1657,7 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Orgo-Worlds→Orgo observé statiquement; obligation d'intégration à établir.",
+      "comment": "Le service Worlds répond aux vérifications de périmètre du scénario Orgo sur PGlite. Les sept contrôles passent. Le mode intégré et les deux exports corrélés sont à établir.",
       "last_qualification": "INDICES_STATIQUES",
       "observed": true,
       "event_channel": "",
@@ -1646,7 +1665,9 @@
         "docs/2-Technical-Reference/10-system/authority-map.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2026-12-31T22:56:48+00:00"
     },
     {
       "boundary_key": "833fd0179de54df16e2e",
@@ -1682,12 +1703,12 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/SemantiK_Runtime_Orchestrator",
-      "comment": "Référence /docs : Architect→Runtime Orchestrator est une frontière de gouvernance explicite, activée selon le release flow.",
+      "comment": "Deux candidats SemantiK, 9 cas réussis. La preuve revient à l’orchestrateur après appel de la CLI Architect. Le mode intégré distinct reste à établir.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/status/current.md",
         "docs/2-Technical-Reference/10-system/authority-map.md"
@@ -1758,72 +1779,75 @@
       "source_repo": "Skope",
       "target_repo": "EncyKlopedia",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Skope→EncyK acquisition depuis export revu est candidat non intégré.",
+      "comment": "Le moteur EncyK intégré à Skope est distinct du dépôt EncyKlopedia. Intake interne, voir Skope README.md.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "9b25b16b1b549933c01f",
       "source_repo": "Skope",
       "target_repo": "EncyKlopedia",
       "contract": "skope.reviewed-working-export",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Contrat reviewed-working-export de Skope non qualifié côté EncyK.",
+      "comment": "Export revu candidat. Le flux observé est le contrat encyk.skope-pull/1.0 interne à Skope.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "341dc55061f08fc0fc24",
       "source_repo": "Skope",
       "target_repo": "Kristalizer",
       "contract": "",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Référence /docs : Skope→Kristalizer reste un chemin d'identités candidates non qualifié.",
+      "comment": "Lecture locale de JSONL via source_access, six essais natifs. La source reste non authentifiée. Hors transaction de services.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-11-11T14:45:36+00:00",
-      "review_authority": "docs/kOA Digital Ecosystem (autorisé par l’utilisateur)",
+      "reviewed_at": "2026-12-31T22:56:48+00:00",
+      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md",
         "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
       ],
       "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "27cbe823688bc731db75",

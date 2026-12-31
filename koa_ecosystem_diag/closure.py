@@ -84,6 +84,17 @@ def assess(summary, validation, inventory_alignment=None):
     optional_unproven = {row['id'] for row in cases if row['kind'] == 'frontiere'
                          and row.get('details', {}).get('review_status') == 'APPROVED'
                          and not row['required'] and row['verdict'] != 'PASS'}
+    open_links = {}
+    for row in cases:
+        if row['kind'] != 'frontiere' or row['id'] not in unresolved_reviews | deferred | optional_unproven:
+            continue
+        details = row.get('details', {})
+        link = open_links.setdefault(row['id'], {
+            'source': row.get('source'), 'target': row.get('target'), 'contract': row.get('contract'),
+            'review_status': details.get('review_status'), 'comment': details.get('decision_comment', ''),
+            'modes': {},
+        })
+        link['modes'][row['mode']] = row['status']
     required_levels = set(summary.get('required_levels', []))
     level_errors = [{'id': row['id'], 'verdict': row['verdict']} for row in summary['levels']
                     if row['verdict'] in TERMINAL_ERRORS or
@@ -113,6 +124,7 @@ def assess(summary, validation, inventory_alignment=None):
         'remaining': blockers, 'level_errors': level_errors,
         'human_review_pending': sorted(unresolved_reviews), 'deferred_reviews': sorted(deferred),
         'optional_unproven': sorted(optional_unproven),
+        'open_links': open_links,
         'certification': 'DECISION_HUMAINE',
     }
 
@@ -138,6 +150,13 @@ def write_report(directory, report):
         if gaps.get('omitted_examples'):
             lines.append(f"  Autres fichiers hors limite ou illisibles · {gaps['omitted_examples']}")
         lines.extend(f"  {action}" for action in row.get('next_actions', []))
+    if report.get('open_links'):
+        lines += ['', 'Liaisons à examiner']
+        for link in report['open_links'].values():
+            lines.append(f"- {link['source']} → {link['target']} · {link['review_status']} · {link['contract'] or 'Contrat à préciser'}")
+            lines.append('  ' + ' · '.join(f"{mode} {status}" for mode, status in link['modes'].items()))
+            if link['comment']:
+                lines.append('  ' + link['comment'])
     alignment = report.get('inventory_alignment', {})
     for key, label in (('diag_only', 'Diag seulement'), ('audit_only', 'Audit seulement')):
         if alignment.get(key):

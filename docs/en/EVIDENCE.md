@@ -61,11 +61,21 @@ Unresolved calls, missing event counterparts, divergent relations and incomplete
 journeys still affect the verdict. The closure report lists unreviewed, deferred
 and approved but unproven boundaries separately. Each blocks final review.
 
+The [profile review](../../qualification-docs/schema-profiles.json) identifies
+three separate LevelUpDiag producers, two byte-equivalent schema copies and a
+diagnostic archive. N03 checks the complete set of normalized JSON digests.
+Any change to the set reopens the review. The active Kristal v6 and GitHub
+read-surface variants still require separate owner-level reconciliation.
+
 The registry review retains the two required IK directions. The December 12
 operator statement in C0 identifies Daat connections as inactive. Historical
 profiles, local tooling and explicit exclusions remain traceable in the
-registry. Previous decisions are preserved in Git history. The three optional
-platform and language boundaries still require independent per-mode evidence.
+registry. Previous decisions are preserved in Git history. The UCKK publication
+contract names a component inside kOA-Linux and an external destination. The
+independent Mediatheque repository is a different participant. Local file
+handoffs have their own evidence. The remaining platform and language boundaries
+still require independent per-mode evidence. The private closure report lists
+the outstanding decisions, their reasons and the results by mode.
 
 Run the existing `run validation-integrale` command on an authorized local
 tree. Read the original run folder printed by that command. Check the local

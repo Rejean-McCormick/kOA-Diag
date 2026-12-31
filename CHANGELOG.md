@@ -1,5 +1,13 @@
 # Change log — current reading layer
 
+## Unreleased — Owner profiles and local interfaces
+
+- Reconcile the LevelUpDiag summary variants by exact owner, file, digest and
+  copy relationship. Reopen review when the observed set changes.
+- List every outstanding link with its decision, per-mode result and review
+  comment in the private closure report. Record the updated local scope after
+  checking file handoffs and the owner-specific service definitions.
+
 ## Unreleased — Integral campaign review
 
 - Keep scope notes separate from technical warnings. Require complete collection

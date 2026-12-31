@@ -4,6 +4,9 @@ The December 31 passive review refreshes documentary pins and uses the
 engineering supplement described in [Evidence](../en/EVIDENCE.md).
 Read the current registry and closure report for outstanding decisions and
 optional proofs. The two required IK directions retain their separate modes.
+Follow the exact LevelUpDiag producer profiles during summary review. The
+closure report lists the outstanding links and per-mode status. File handoffs
+and owner simulations retain their individual evidence scopes.
 
 Current operational policy: [manual pilot runbook](OPERATIONS.md). A19 and A19.2 are Windows-installed; two Daat obligations were explicitly deferred in the local review, leaving the required IK roundtrip directions. No new runtime code is needed for closure. Signed owner returns are specialist work, not a daily prerequisite; formal proof gates are unchanged. Prior source/status paragraphs are historical. Do not pursue A20 without an actual operational need.
 

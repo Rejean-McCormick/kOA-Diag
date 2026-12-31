@@ -251,6 +251,30 @@ def n02(cfg,report,ctx):
         _emit(report,'topology.registry.unavailable','PARTIAL','governance','Registre de revue non disponible')
 
 
+def _reviewed_schema_profiles(tool, identifier, version, rows):
+    """Match the complete reviewed set, never a directory or identifier alone."""
+    path = Path(tool) / 'qualification-docs' / 'schema-profiles.json'
+    if not path.is_file():
+        return None
+    data = read_json(path)
+    if (identifier, version) != (data['identifier'], data['version']):
+        return None
+    files = data['files']
+    def identity(row):
+        return row['repo'], row['file'], row['digest']
+    if sorted(map(identity, rows)) != sorted(map(identity, files)):
+        return None
+    owners = {row['repo']: row['digest'] for row in files if row['kind'] == 'owner'}
+    if not owners or len(owners) != sum(row['kind'] == 'owner' for row in files):
+        return None
+    for row in files:
+        if row['kind'] == 'copy' and owners.get(row['repo']) != row['digest']:
+            return None
+        if row['kind'] not in ('owner', 'copy', 'archive'):
+            return None
+    return files
+
+
 def n03(cfg,report,ctx):
     x=_snapshot(cfg,ctx)
     contracts=x['ik_contracts'];schemas=x['schemas'];present={r['repo'] for r in x['repositories'] if r['exists']}
@@ -274,14 +298,26 @@ def n03(cfg,report,ctx):
         elif row['status'] in ('SCHEMA_ID_MULTIPLE_DIGESTS_REVIEW','DERIVE_SCHEMA_CANONIQUE'):
             key = (row.get('id'), row.get('version'))
             schema_groups.setdefault(key, []).append({k: row[k] for k in ('repo','file','digest')})
-    schema_review = sum(len(rows) for rows in schema_groups.values())
+    schema_review = 0
+    unresolved_groups = 0
+    profiled_files = 0
     for i, ((identifier, version), rows) in enumerate(schema_groups.items(), 1):
+        profiles = _reviewed_schema_profiles(cfg['_tool'], identifier, version, rows)
+        if profiles:
+            profiled_files += len(profiles)
+            _emit(report,'contracts.schema.profiles.'+str(i),'PASS','schema',
+                  f"{identifier} — profils propriétaires distincts, copies et archive identifiées",
+                  {'id':identifier,'version':version,'files':profiles})
+            continue
+        schema_review += len(rows)
+        unresolved_groups += 1
         variants = len({row['digest'] for row in rows})
         _emit(report,'contracts.schema.review.'+str(i),'WARN','schema',
               f"{identifier} — {len(rows)} fichiers, {variants} empreintes à rapprocher",
               {'id':identifier,'version':version,'files':rows},
               'Qualifier le propriétaire, la version et le lock attendu avant de parler d’incompatibilité.')
-    report.metrics['schema_review_groups']=len(schema_groups)
+    report.metrics['schema_review_groups']=unresolved_groups
+    report.metrics['profiled_schema_files']=profiled_files
     report.metrics.update(ik_contracts=len(contracts),schemas=len(schemas),issues=bad,schema_review=schema_review)
     if not bad and not schema_review:_emit(report,'contracts.no-drift','PASS','contract','Aucune anomalie dans les contrats analysés')
     if not ik_present:_emit(report,'contracts.ik.repository.absent','WARN','contract','Propriétaire Interaction Kernel non localisé : preuves IK incomplètes')

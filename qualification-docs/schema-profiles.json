@@ -1,0 +1,42 @@
+{
+  "identifier": "levelupdiag.campaign-summary.v2",
+  "version": "",
+  "files": [
+    {
+      "repo": "Konnaxion",
+      "file": "_BUG_HARVEST_REVIEW/LevelUpDiag/schemas/campaign-summary.schema.json",
+      "digest": "1b6c720b5edfb66deafea819b590669ea7734a9a8e598480946f213103ba9e1b",
+      "kind": "archive"
+    },
+    {
+      "repo": "LevelUpDiag-kOA-Linux",
+      "file": "schemas/campaign-summary.schema.json",
+      "digest": "4c6b03d0ca85131abbf258cd244a92258bf1f2f0e0dc2a8de29f38cb54566249",
+      "kind": "owner"
+    },
+    {
+      "repo": "LevelUpDiag-Orgo",
+      "file": "schemas/campaign-summary.schema.json",
+      "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+      "kind": "owner"
+    },
+    {
+      "repo": "LevelUpDiag-Orgo",
+      "file": "tools/tandem_tour7/payload/schemas/campaign-summary.schema.json",
+      "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+      "kind": "copy"
+    },
+    {
+      "repo": "LevelUpDiag-Orgo",
+      "file": "tools/tandem_tour7_v2/payload/schemas/campaign-summary.schema.json",
+      "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+      "kind": "copy"
+    },
+    {
+      "repo": "LevelUpDiag_SemantiK-Architect",
+      "file": "schemas/campaign-summary.schema.json",
+      "digest": "35ce6a6650846b368627dcb7156fe088a95800bef9bdd968575661a8430c0dc9",
+      "kind": "owner"
+    }
+  ]
+}

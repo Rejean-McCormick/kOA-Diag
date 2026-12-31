@@ -29,6 +29,7 @@ class ClosureTests(unittest.TestCase):
             result = assess(summary,dict(validation,cases=validation['cases']+[extra]))
             self.assertEqual(result['status'], 'VALIDATIONS_RESTANTES')
             self.assertEqual(result[field], ['other'])
+            self.assertEqual(result['open_links']['other']['modes'], {'autonome':'PARCOURS_CORROBORE'})
 
     def test_historical_boundary_uses_exact_validated_contract(self):
         row = {'boundary_key': 'ab', 'source_repo': 'A', 'target_repo': 'B',

@@ -17,6 +17,23 @@ from koa_ecosystem_diag.api_links import check_links
 
 
 class JourneyAndBoundaryTests(unittest.TestCase):
+    def test_schema_profile_review_reopens_when_a_copy_changes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            review=root/'qualification-docs/schema-profiles.json'
+            profiles=[{'repo':'A','file':'a.json','digest':'a'*64,'kind':'owner'},
+                      {'repo':'A','file':'copy.json','digest':'a'*64,'kind':'copy'},
+                      {'repo':'B','file':'b.json','digest':'b'*64,'kind':'owner'}]
+            write_json(review,{'identifier':'summary','version':'2','files':profiles})
+            rows=[dict(r) for r in profiles]
+            self.assertEqual(checks._reviewed_schema_profiles(root,'summary','2',rows),profiles)
+            self.assertIsNone(checks._reviewed_schema_profiles(root,'summary','2',rows[:-1]))
+            self.assertIsNone(checks._reviewed_schema_profiles(root,'summary','2',rows+[dict(rows[0])]))
+            rows[1]['digest']='c'*64
+            self.assertIsNone(checks._reviewed_schema_profiles(root,'summary','2',rows))
+            write_json(review,{'identifier':'summary','version':'2','files':rows})
+            self.assertIsNone(checks._reviewed_schema_profiles(root,'summary','2',rows))
+
     def test_scope_notes_leave_real_warnings_intact(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
