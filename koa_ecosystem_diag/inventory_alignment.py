@@ -6,6 +6,7 @@ live registry. A fresh local file can be supplied by the operator later.
 """
 from __future__ import annotations
 import json
+from hashlib import sha256
 from pathlib import Path
 
 LOCAL_NAME = 'koa-ecosystem-diag.audit-inventory.local.json'
@@ -40,8 +41,26 @@ def compare(tool: Path, audit_root: Path | None = None) -> dict:
     with diag.open(encoding='utf-8-sig') as f:d=json.load(f)
     with audit.open(encoding='utf-8-sig') as f:a=json.load(f)
     ours=_repo_ids(d);other=_repo_ids(a)
-    return {'source':source, 'diag_count':len(ours),'audit_count':len(other),
+    result = {'source':source, 'diag_count':len(ours),'audit_count':len(other),
             'common':len(ours & other), 'diag_only':sorted(ours-other),
             'audit_only':sorted(other-ours),
             'aligned':ours==other,
             'qualification':'MAPPING_A_REVOIR' if ours != other else 'SNAPSHOT_ALIGNE_NON_CERTIFIANT'}
+    # The dated registry and the newer engineering profiles have distinct scopes.
+    # Keep both inventories visible and require the original identity set to match.
+    supplement = tool / 'qualification-docs' / 'audit-engineering-coverage.json'
+    if source == 'local_override' or not supplement.is_file() or ours == other:
+        return result
+    if supplement.is_symlink() or supplement.stat().st_size > 800_000:
+        raise ValueError('Complément Audit non valide')
+    data = json.loads(supplement.read_bytes())
+    if data['reference_ids_sha256'] != sha256('\n'.join(sorted(other)).encode()).hexdigest():
+        return result
+    profiles = data['supplemental_profiles']
+    extra = {p['repository'] for p in profiles}
+    if (not other - ours and extra == ours - other and len(profiles) == len(extra)
+            and all(p.get('report') and len(p.get('sha256', '')) == 64 for p in profiles)):
+        result['supplemental_profiles'] = sorted(extra)
+        result['profile_revision'] = data['source_revision']
+        result['qualification'] = 'PROFILS_COMPLEMENTAIRES_NON_CERTIFIANTS'
+    return result

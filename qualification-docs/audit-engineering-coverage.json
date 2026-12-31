@@ -1,0 +1,36 @@
+{
+  "source_repository": "Rejean-McCormick/kOA-Audit",
+  "source_revision": "bba6826cc1236bca600ef70c11cecf389612d196",
+  "source_path": "docs/engineering/c0-2026-12-18-v1.1/manifest.json",
+  "manifest_sha256": "e3d2d702762dd00d160fc8faf97cc5f63bf5f493abaff4bcddd52b53417b1ac5",
+  "manifest_count": 95,
+  "reference_count": 49,
+  "reference_ids_sha256": "0bf8bdce96bfdea813d48d891f286540475996e786a82556b5e3ea7c279e8132",
+  "supplemental_profiles": [
+    {
+      "repository": "Rejean-McCormick/Karacter",
+      "report": "Rejean-McCormick--Karacter/ENGINEERING_PROFILE.md",
+      "sha256": "08b9bb847b08b4d0146329bf04fd37b569ab12cf8641c62cf5c82a468ec57bd9"
+    },
+    {
+      "repository": "Rejean-McCormick/Katalyse",
+      "report": "Rejean-McCormick--Katalyse/ENGINEERING_PROFILE.md",
+      "sha256": "6bc895ddaf60f8850a57b615b3d8817d1ef850a999e836e6039eada753ba87a7"
+    },
+    {
+      "repository": "Rejean-McCormick/Kolor",
+      "report": "Rejean-McCormick--Kolor/ENGINEERING_PROFILE.md",
+      "sha256": "68528c954baa22d10e37e9a90d0fd9dd4fb0494c3d199f27d5a4a69986cb59aa"
+    },
+    {
+      "repository": "Rejean-McCormick/Kristalizer",
+      "report": "Rejean-McCormick--Kristalizer/ENGINEERING_PROFILE.md",
+      "sha256": "86bc3d7f0dba9c326a6230954ffd307bfc88937ce94c6970f289e6ac129bf0c8"
+    },
+    {
+      "repository": "Rejean-McCormick/diK",
+      "report": "Rejean-McCormick--diK/ENGINEERING_PROFILE.md",
+      "sha256": "58b6e63b6b8b378d0dc425be3b35ea186baf6f691e53646d9594fce594b31fe6"
+    }
+  ]
+}

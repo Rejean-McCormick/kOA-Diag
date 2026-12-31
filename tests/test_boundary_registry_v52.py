@@ -87,6 +87,8 @@ class InventoryAlignmentV52(unittest.TestCase):
         })
         self.assertEqual(rows['audit_only'],[])
         self.assertFalse(rows['aligned'])
+        self.assertEqual(rows['supplemental_profiles'],rows['diag_only'])
+        self.assertEqual(rows['qualification'],'PROFILS_COMPLEMENTAIRES_NON_CERTIFIANTS')
 
     def test_local_audit_inventory_override_is_respected(self):
         from koa_ecosystem_diag.inventory_alignment import compare, LOCAL_NAME

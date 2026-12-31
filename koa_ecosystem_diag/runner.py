@@ -303,12 +303,16 @@ def campaign(tool,selection='complet',root_override=None,config_override=None,*,
                               'mandatory_boundaries_by_mode': closure_report['mandatory_boundaries_by_mode'],
                               'expected_boundary_ids': closure_report['expected_boundary_ids'],
                               'remaining_counts': closure_report['remaining_counts'],
-                              'human_review_pending_count': len(closure_report['human_review_pending'])}
+                              'human_review_pending_count': len(closure_report['human_review_pending']),
+                              'deferred_review_count': len(closure_report['deferred_reviews']),
+                              'optional_unproven_count': len(closure_report['optional_unproven'])}
         notify('CLOTURE='+str(run_root/'cloture.json'))
     write_json(run_root/'summary.json',summary)
     txt=['Diagnostic du kOA Digital Ecosystem - '+selection,'Run: '+uid,'Verdict: '+verdict,
          'Racine: '+cfg['_root'],'','NIVEAUX']
     txt += [f"{r['level_id']}  {r['verdict']:<12} {r['level_name']}" for r in ordered]
+    txt += [f"{r['level_id']} · {r['metrics']['scope_note']}" for r in ordered
+            if r.get('metrics', {}).get('scope_note')]
     if cover:
         txt += ['','COUVERTURE : '+str(cover['inventory']['present'])+'/'+str(cover['inventory']['declared'])+' dépôts; '+str(cover['inventory']['truncated'])+' tronqués',
                 'PARCOURS : '+str(cover['journeys']['evidence_complete'])+'/'+str(cover['journeys']['declared'])+' suffisamment corroborés',

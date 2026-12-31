@@ -1,0 +1,411 @@
+{
+  "campaign": "20261231T212857Z-c5972283",
+  "observations": [
+    {
+      "repo": "Daat",
+      "file": "src/daat/bridge.py",
+      "sha256": "11f99ce30c26c9c5c64faae0c8666393b4af94c54b57f98fd2c2d14b99263559",
+      "kind": "local_event",
+      "reason": "Local AuditRecord sink in the security adapter.",
+      "observations": [
+        "completed",
+        "replay",
+        "started"
+      ]
+    },
+    {
+      "repo": "Daat",
+      "file": "src/daat/external.py",
+      "sha256": "3b7ffff25111d89cf18d38ba9012404f3419cf3feca963536d84740478430f71",
+      "kind": "local_event",
+      "reason": "Local AuditRecord sink in the security adapter.",
+      "observations": [
+        "mapped"
+      ]
+    },
+    {
+      "repo": "Daat",
+      "file": "src/daat/hosted.py",
+      "sha256": "b7c2dee331432cbaacc41f6069256e6af0f685ca28d2f2353826f3cb4cb4fbdd",
+      "kind": "local_event",
+      "reason": "Local AuditRecord sink in the security adapter.",
+      "observations": [
+        "preparation_failed",
+        "prepared"
+      ]
+    },
+    {
+      "repo": "Daat",
+      "file": "src/daat/security.py",
+      "sha256": "221f8babb437648277699fc8ede9f0e9b7ed4f7dd1c7da6942d962a237138fb2",
+      "kind": "local_event",
+      "reason": "Local AuditRecord sink in the security adapter.",
+      "observations": [
+        "authorized",
+        "denied"
+      ]
+    },
+    {
+      "repo": "Koali-Spaces",
+      "file": "KOALI_SPACES_BUILD_CONSOLE.pyw",
+      "sha256": "0bb17ce8041cc5faf41d650776500eb9b29102e582bc5556f2c4f65f416c543c",
+      "kind": "local_event",
+      "reason": "Desktop build console queue.",
+      "observations": [
+        "done",
+        "log",
+        "progress",
+        "status",
+        "tools"
+      ]
+    },
+    {
+      "repo": "Konnaxion",
+      "file": "frontend/artifacts/playwright-smoke-html/trace/assets/defaultSettingsView-w0zYjHsW.js",
+      "sha256": "35dd9093e6a27ff831b3d82358263587393cd7fc22d1c3d15fab2b5bae73e83b",
+      "kind": "local_event",
+      "reason": "Bundled browser trace artifact.",
+      "observations": [
+        "uncaughtException"
+      ]
+    },
+    {
+      "repo": "Konstellation",
+      "file": "server/integrations/kristal-v10.mjs",
+      "sha256": "0accd51e00ed5ff721778fa152e90c14dd8912e8ed9410ec7abe5c28b876f56e",
+      "kind": "local_event",
+      "reason": "Local review artifacts or in-process assertions.",
+      "observations": [
+        "has_member",
+        "lists_file"
+      ]
+    },
+    {
+      "repo": "Konstellation",
+      "file": "tools/visual-semantics/k8_core.py",
+      "sha256": "6a3566410968da4925768d8ba5f3fa840ed3a307455dfe75007b92e4b05263ff",
+      "kind": "local_event",
+      "reason": "Local review artifacts or in-process assertions.",
+      "observations": [
+        "REVIEW_WORKBENCH.html",
+        "SUMMARY.json",
+        "comparaisons/",
+        "revues/"
+      ]
+    },
+    {
+      "repo": "Konstellation-Light",
+      "file": "server/integrations/kristal-v10.mjs",
+      "sha256": "0accd51e00ed5ff721778fa152e90c14dd8912e8ed9410ec7abe5c28b876f56e",
+      "kind": "local_event",
+      "reason": "In-process assertions in the local integration adapter.",
+      "observations": [
+        "has_member",
+        "lists_file"
+      ]
+    },
+    {
+      "repo": "Konstellation-Light",
+      "file": "shared/kristal-v10.mjs",
+      "sha256": "9b64f0ada8c9ae1fe083c3df9e885e94156e6a55f87030f95a07deba91da62ae",
+      "kind": "local_event",
+      "reason": "In-process assertions in the local integration adapter.",
+      "observations": [
+        "has_member",
+        "lists_file"
+      ]
+    },
+    {
+      "repo": "Orgo",
+      "file": "scripts/operations/kristal-pilot-r3/base10h/base10g/base10f/base10e/test_10e.py",
+      "sha256": "1af8ae8a793aad83087a11f7558cf48dd53dbcee5dec2f351c9f588b4fff7e6d",
+      "kind": "local_event",
+      "reason": "Maintenance test helper for simulated operations.",
+      "observations": [
+        "migrate",
+        "seed"
+      ]
+    },
+    {
+      "repo": "Orgo",
+      "file": "scripts/operations/kristal-pilot/base10h/base10g/base10f/base10e/test_10e.py",
+      "sha256": "1af8ae8a793aad83087a11f7558cf48dd53dbcee5dec2f351c9f588b4fff7e6d",
+      "kind": "local_event",
+      "reason": "Maintenance test helper for simulated operations.",
+      "observations": [
+        "migrate",
+        "seed"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V4_3_20261123T125138Z_7c970541/backup/src/dik/resolution14.py",
+      "sha256": "0fce3397f08fc6fca6ae3801580192bfddf063be900337443a83d55f17ce568c",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_20261123T134032Z_ca102153/backup/src/dik/resolution14.py",
+      "sha256": "c8a7bde12ed3543247f2332f3b848cbcd92c9905138d86358ed972e2a528a5c1",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_2_20261123T143218Z_e48ccbb1/backup/src/dik/resolution14.py",
+      "sha256": "53d30d8af5969c0ed8b480d01e1e108e6b527cea63ecebaf29bea0ba720f1d84",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_qid_observations_candidates.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_3_20261123T153232Z_bf2871fb/backup/src/dik/resolution14.py",
+      "sha256": "488c141b97e0eb88b8ea6fd6a8948c878c7f63320833c0d2ba8cb53bc3707e49",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_qid_observations_candidates.csv",
+        "wikidata_thematic_observations_candidates.csv",
+        "wikidata_thematic_sources.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_4_20261123T163320Z_9e5a9933/backup/src/dik/resolution14.py",
+      "sha256": "f5322e6d5e4fab18f2916c936f0dd560e32a476c44ff45e8090ed456ff13de24",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_conflicts.csv",
+        "wikidata_forms_candidates.csv",
+        "wikidata_qid_observations_candidates.csv",
+        "wikidata_qp_overlap.csv",
+        "wikidata_scan_progress.csv",
+        "wikidata_schema_profiles.csv",
+        "wikidata_source_decisions.csv",
+        "wikidata_thematic_observations_candidates.csv",
+        "wikidata_thematic_sources.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_5_20261123T170352Z_18562de6/backup/src/dik/resolution14.py",
+      "sha256": "1be542b51d35a31f0b5bfb4bd3d4c51423404431dffb7ec13cba98a23823a17c",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_conflicts.csv",
+        "wikidata_forms_candidates.csv",
+        "wikidata_identity_links_candidates.csv",
+        "wikidata_nonlexical_qp_observations.csv",
+        "wikidata_qid_observations_candidates.csv",
+        "wikidata_qp_overlap.csv",
+        "wikidata_scan_progress.csv",
+        "wikidata_schema_profiles.csv",
+        "wikidata_source_decisions.csv",
+        "wikidata_thematic_observations_candidates.csv",
+        "wikidata_thematic_sources.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/DIK_V5_6_20261123T182821Z_8148cfcd/backup/src/dik/resolution14.py",
+      "sha256": "11a77d6af1c1e104dfcf8e3070f9cf36c11a3a3c2350806053eb4ba71815c011",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_conflicts.csv",
+        "wikidata_forms_candidates.csv",
+        "wikidata_identity_links_candidates.csv",
+        "wikidata_nonlexical_qp_observations.csv",
+        "wikidata_qid_observations_candidates.csv",
+        "wikidata_qp_overlap.csv",
+        "wikidata_scan_progress.csv",
+        "wikidata_schema_profiles.csv",
+        "wikidata_source_decisions.csv",
+        "wikidata_thematic_observations_candidates.csv",
+        "wikidata_thematic_sources.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/INSTALL_INTELLIGENT_20261121_214840/sauvegardes/src/dik/kristals14.py",
+      "sha256": "b8d69442830ab77ea581ade21ea35103f8b8a25ac4e671d5d8ce0c5556cd6680",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "alertes_14_langues.csv",
+        "catalogues_14_langues.csv",
+        "couverture_kristals_langues.csv",
+        "kristals_14_langues.csv",
+        "lacunes_14_langues.csv",
+        "matrice_14_langues.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "reports/installations/RESOLVE14_GF_REPARATION_20261122_194822/sauvegardes/src/dik/resolution14.py",
+      "sha256": "02bb6fc03e5447bbc58f9c87084797f15be6ee00d897475400f08688c28d4759",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "src/dik/kristals14.py",
+      "sha256": "02728cbce681a240508be48feb9b8baedbf807cf7519f3dc2ece189d4b30eb9b",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "alertes_14_langues.csv",
+        "catalogues_14_langues.csv",
+        "catalogues_candidats_14_langues.csv",
+        "copies_exactes_14_langues.csv",
+        "couverture_kristals_langues.csv",
+        "kristals_14_langues.csv",
+        "lacunes_14_langues.csv",
+        "matrice_14_langues.csv",
+        "mots_a_completer_14_langues.csv",
+        "traductions_a_recuperer_14_langues.csv"
+      ]
+    },
+    {
+      "repo": "diK",
+      "file": "src/dik/resolution14.py",
+      "sha256": "77faedadd56d16526abc648478612a180559c1d1b021ef3e4bf75593f37875fc",
+      "kind": "local_event",
+      "reason": "Local CSV writer for language review tables.",
+      "observations": [
+        "couverture_kristals_14_langues.csv",
+        "identifiants_non_resolus.csv",
+        "kristals_officiels.csv",
+        "raccordements_a_qualifier.csv",
+        "resolution_identifiants_14_langues.csv",
+        "sources_dictionnaires.csv",
+        "sources_gf_candidates.csv",
+        "wikidata_conflicts.csv",
+        "wikidata_forms_candidates.csv",
+        "wikidata_identity_links_candidates.csv",
+        "wikidata_nonlexical_qp_observations.csv",
+        "wikidata_online_observations_candidates.csv",
+        "wikidata_online_potential_coverage.csv",
+        "wikidata_qid_observations_candidates.csv",
+        "wikidata_qp_overlap.csv",
+        "wikidata_scan_progress.csv",
+        "wikidata_schema_profiles.csv",
+        "wikidata_source_decisions.csv",
+        "wikidata_thematic_observations_candidates.csv",
+        "wikidata_thematic_sources.csv"
+      ]
+    },
+    {
+      "repo": "Koali-Scenario-Mosaic",
+      "file": "integration/runtime/0.6.0/Activate.py",
+      "sha256": "60d0f9aa0520a9f5bcde6ca307fb05db93941ee475afbd92bcef84b6ddc76862",
+      "observations": [
+        "http://127.0.0.1:4000/health/ready"
+      ],
+      "kind": "local_http",
+      "reason": "Self-check of the service started by this script."
+    },
+    {
+      "repo": "Konnaxion-Capsule-Manager",
+      "file": "tools/tandem_v2/diag_ik_fakeplant.py",
+      "sha256": "e125e0bf1304af25224a93fd15d548a3b7bffb4b49358f5932d64630e835f138",
+      "observations": [
+        "http://host.docker.internal:8000/health/ready/"
+      ],
+      "kind": "readiness_probe",
+      "target": "Konnaxion",
+      "reason": "Historical worker readiness probe, port 8000. The current isolated profile uses port 21131."
+    },
+    {
+      "repo": "Konstellation",
+      "file": "scripts/smoke-dev.mjs",
+      "sha256": "662241d039a3f0afe5bb2bf6bc64628ae1c72b8a22c43ac3546974794ff12318",
+      "observations": [
+        "http://127.0.0.1:4321/api/bootstrap",
+        "http://127.0.0.1:4321/api/query",
+        "http://127.0.0.1:4321/"
+      ],
+      "kind": "local_http",
+      "reason": "Self-check of the service started by this script."
+    },
+    {
+      "repo": "Orgo",
+      "file": "validation/konnaxion-orgo-ik/prepare-local.ps1",
+      "sha256": "46802e53acba9ac28b068f8e2ab91495137c34d682f71e789669b3f502f33aae",
+      "observations": [
+        "http://host.docker.internal:8000/health/ready/"
+      ],
+      "kind": "readiness_probe",
+      "target": "Konnaxion",
+      "reason": "Historical worker readiness probe, port 8000. The current isolated profile uses port 21131."
+    }
+  ]
+}

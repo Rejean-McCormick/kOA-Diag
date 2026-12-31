@@ -22,6 +22,13 @@ class ClosureTests(unittest.TestCase):
         result = assess(summary, validation)
         self.assertEqual(result['status'], 'PRET_POUR_REVUE_FINALE')
         self.assertEqual(result['certification'], 'DECISION_HUMAINE')
+        for decision, field in [('UNREVIEWED','human_review_pending'), ('DEFERRED','deferred_reviews'),
+                                ('APPROVED','optional_unproven')]:
+            extra = dict(boundary,id='other',required=False,verdict='PARTIAL',
+                         details={'review_status':decision})
+            result = assess(summary,dict(validation,cases=validation['cases']+[extra]))
+            self.assertEqual(result['status'], 'VALIDATIONS_RESTANTES')
+            self.assertEqual(result[field], ['other'])
 
     def test_historical_boundary_uses_exact_validated_contract(self):
         row = {'boundary_key': 'ab', 'source_repo': 'A', 'target_repo': 'B',

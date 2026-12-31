@@ -79,6 +79,8 @@ def assess(summary, validation, inventory_alignment=None):
         blockers.append(item)
     unresolved_reviews = {row['id'] for row in cases if row['kind'] == 'frontiere'
                           and row.get('details', {}).get('review_status') == 'UNREVIEWED'}
+    deferred = {row['id'] for row in cases if row['kind'] == 'frontiere'
+                and row.get('details', {}).get('review_status') == 'DEFERRED'}
     optional_unproven = {row['id'] for row in cases if row['kind'] == 'frontiere'
                          and row.get('details', {}).get('review_status') == 'APPROVED'
                          and not row['required'] and row['verdict'] != 'PASS'}
@@ -93,10 +95,12 @@ def assess(summary, validation, inventory_alignment=None):
     ran_all_levels = bool(expected and len(expected) == len(set(expected))
                           and Counter(expected) == Counter(actual) and required_levels <= set(expected))
     ready = (summary['verdict'] == 'PASS' and scope and collection and ran_all_levels and not blockers and not level_errors
+             and not unresolved_reviews and not deferred and not optional_unproven
              and all(value['total'] > 0 for value in mode_progress.values()))
     alignment = inventory_alignment or {}
     return {
-        'inventory_alignment': {key: alignment[key] for key in ('source', 'aligned', 'diag_only', 'audit_only')
+        'inventory_alignment': {key: alignment[key] for key in ('source', 'aligned', 'diag_only', 'audit_only',
+                                                               'supplemental_profiles', 'profile_revision')
                                 if key in alignment},
         'schema': 'koa.cloture/v1', 'run_id': summary['run_id'], 'suite_version': summary['suite_version'],
         'status': 'PRET_POUR_REVUE_FINALE' if ready else 'VALIDATIONS_RESTANTES',
@@ -107,7 +111,8 @@ def assess(summary, validation, inventory_alignment=None):
         'mandatory_boundaries_by_mode': mode_progress, 'expected_boundary_ids': sorted(expected_ids),
         'remaining_counts': dict(Counter(row['kind'] for row in blockers)),
         'remaining': blockers, 'level_errors': level_errors,
-        'human_review_pending': sorted(unresolved_reviews), 'optional_unproven': sorted(optional_unproven),
+        'human_review_pending': sorted(unresolved_reviews), 'deferred_reviews': sorted(deferred),
+        'optional_unproven': sorted(optional_unproven),
         'certification': 'DECISION_HUMAINE',
     }
 
@@ -119,6 +124,7 @@ def write_report(directory, report):
     lines.extend(f"- {mode} : {progress['pass']}/{progress['total']}"
                  for mode, progress in report['mandatory_boundaries_by_mode'].items())
     lines += ['', f"Décisions de revue ouvertes : {len(report['human_review_pending'])}",
+              f"Décisions reportées : {len(report.get('deferred_reviews', []))}",
               f"Frontières optionnelles à documenter : {len(report['optional_unproven'])}",
               f"Sources documentaires alignées : {'oui' if report['documentary_aligned'] else 'non'}",
               '', 'Contrôles obligatoires à reprendre']

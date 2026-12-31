@@ -1,5 +1,16 @@
 # Change log — current reading layer
 
+## Unreleased — Integral campaign review
+
+- Keep scope notes separate from technical warnings. Require complete collection
+  before reporting an empty static event or dependency result.
+- Preserve reviewed local calls and preparation probes with their source digests,
+  distinguish fetch methods and group schema variants without losing file evidence.
+- Reconcile the dated Audit inventory with supplemental engineering profiles.
+  Refresh the documentary baseline and record the disposition of reviewed
+  boundaries. Report deferred decisions separately and keep closure pending for
+  any unresolved review or optional proof.
+
 ## Unreleased — Integral scan coverage
 
 - Read the identified large JSON catalogues and reports in the integral scan

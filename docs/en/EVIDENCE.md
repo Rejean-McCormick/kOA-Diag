@@ -39,6 +39,32 @@ A18 requires exact directed flow context binding for native claims from the owne
 
 ## Checking a new passive campaign against its obligations
 
+The December 31 review uses the [C0 documentary pins](../../qualification-docs/sources-documentaires.sha256.json)
+and the [Audit engineering supplement](../../qualification-docs/audit-engineering-coverage.json).
+The Audit reference still contains 49 repositories. Five additional repositories
+have engineering profiles in the 95-profile manifest. The comparison retains
+the original difference and checks the reference identity set before applying
+the supplement. An explicit local inventory takes precedence.
+
+The [static review](../../qualification-docs/static-observations.json) records
+specific file digests and names for local events, self-checks and historical
+readiness probes. A changed file returns to normal detection. Review results
+remain in the N01 snapshot, including local occurrences. N03 groups schema
+variants by identifier and version and keeps every file and digest. N06 checks
+direct declarations in supported root manifests. A complete scan can have
+external dependencies without a recognized inter-repository dependency.
+
+N04, N05, N11 and N12 retain scope notes in level metrics and the text summary.
+Unresolved calls, missing event counterparts, divergent relations and incomplete
+journeys still affect the verdict. The closure report lists unreviewed, deferred
+and approved but unproven boundaries separately. Each blocks final review.
+
+The registry review retains the two required IK directions. The December 12
+operator statement in C0 identifies Daat connections as inactive. Historical
+profiles, local tooling and explicit exclusions remain traceable in the
+registry. Previous decisions are preserved in Git history. The three optional
+platform and language boundaries still require independent per-mode evidence.
+
 Run the existing `run validation-integrale` command on an authorized local
 tree. Read the original run folder printed by that command. Check the local
 review and documentary scope before interpreting `validation-integrale.json`

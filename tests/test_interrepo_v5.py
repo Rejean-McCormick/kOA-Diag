@@ -9,11 +9,83 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from koa_ecosystem_diag.journeys import evaluate_journeys
 from koa_ecosystem_diag.interrepo_core import _load_exchanges,_find_local_refs
-from koa_ecosystem_diag.framework import campaign_verdict
+from koa_ecosystem_diag.framework import Report, campaign_verdict, write_json
+from koa_ecosystem_diag.levels import checks
+from koa_ecosystem_diag.interrepo_core import inventory_surface
+from hashlib import sha256
 from koa_ecosystem_diag.api_links import check_links
 
 
 class JourneyAndBoundaryTests(unittest.TestCase):
+    def test_scope_notes_leave_real_warnings_intact(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            snapshot = root / 'levels/N01/snapshot.json'
+            snapshot.parent.mkdir(parents=True)
+            data = {'relations':[{'qualification':'ECHANGE_CORRELE'}],
+                    'journeys':[{'id':'test','status':'EVIDENCE_COMPLETE','hops':[]}],
+                    'api_calls':[{'status':'ROUTE_CORRESPONDANTE'}],
+                    'events':[{'status':'NOM_COMMUN_STATIQUE','channel':'update'}]}
+            for level in ('N04','N05','N11','N12'):
+                write_json(snapshot,data)
+                report = Report({'id':level,'name':level},root,'test')
+                getattr(checks,level.lower())({},report,{'run_root':root})
+                self.assertEqual(report.data()['verdict'],'PASS')
+                self.assertIn('scope_note',report.metrics)
+            data['relations'].append({'id':'drift','source':'A','target':'B','qualification':'ECART'})
+            data['journeys'][0]['status']='PREUVES_INSUFFISANTES'
+            write_json(snapshot,data)
+            for level, verdict in [('N11','WARN'),('N12','PARTIAL')]:
+                report = Report({'id':level,'name':level},root,'test')
+                getattr(checks,level.lower())({},report,{'run_root':root})
+                self.assertEqual(report.data()['verdict'],verdict)
+
+    def test_local_review_expires_on_source_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            script = root / 'report.py'
+            script.write_text("emit('review.csv')\n",encoding='utf8')
+            review = {'file':script.name,'repo':'A','kind':'local_event','reason':'CSV writer',
+                      'sha256':sha256(script.read_bytes()).hexdigest(),'observations':['review.csv']}
+            cfg = {'reviewed_static_calls':[review]}
+            self.assertIn('review',inventory_surface('A',root,cfg)['events_pub'][0])
+            script.write_text("bus.emit('review.csv')\n",encoding='utf8')
+            self.assertNotIn('review',inventory_surface('A',root,cfg)['events_pub'][0])
+
+    def test_fetch_method_is_not_assumed_for_dynamic_options(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/'client.js').write_text(
+                "fetch('https://example.org/a');\n"
+                "fetch('https://example.org/b', {method: 'POST'});\n"
+                "fetch('https://example.org/c', options);\n",encoding='utf8')
+            calls = inventory_surface('A',root,{})['calls']
+            self.assertEqual([c['method'] for c in calls],['GET','POST','UNKNOWN'])
+
+    def test_empty_static_results_need_complete_collection_and_registry(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            snapshot = root / 'levels/N01/snapshot.json'
+            snapshot.parent.mkdir(parents=True)
+            write_json(root/'registry-snapshot.json',{'relations':[]})
+            data = {'summary':{'inventory_repos':1,'present_repos':1},
+                    'repositories':[{'repo':'A','exists':True,'scanned_files':1}],
+                    'events':[], 'dependencies':[{'target_repo':'','status':'EXTERNE'}]}
+            for incomplete in (False,True):
+                data['repositories'][0]['truncated']=incomplete
+                write_json(snapshot,data)
+                for level in ('N05','N06'):
+                    report = Report({'id':level,'name':level},root,'test')
+                    getattr(checks,level.lower())({},report,{'run_root':root})
+                    self.assertEqual(report.data()['verdict'],'PARTIAL' if incomplete else 'PASS')
+            data['repositories'][0]['truncated']=False
+            write_json(snapshot,data)
+            write_json(root/'registry-snapshot.json',{'relations':[{'source_repo':'A','target_repo':'B',
+                'protocol':'EVENT','review_status':'APPROVED','observed':False,'event_channel':'update'}]})
+            report = Report({'id':'N05','name':'N05'},root,'test')
+            checks.n05({},report,{'run_root':root})
+            self.assertEqual(report.data()['verdict'],'WARN')
+
     def _records(self,root,code='200',separate=True,receiver=True,journey='fixture-e2e'):
         data=[]
         for src,tgt,ident in [('Konnaxion','Orgo','req-1'),('Orgo','Konnaxion','req-2')]:

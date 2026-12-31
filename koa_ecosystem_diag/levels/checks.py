@@ -11,6 +11,7 @@ from .. import boundary_registry as registry
 from ..qualification import matrix as boundary_matrix, summary as boundary_summary, export_csv as boundary_csv
 from ..inventory_alignment import compare as compare_inventories
 from ..documentary_scope import reconcile
+from ..coverage import from_snapshot
 
 MAX_FINDINGS=90
 
@@ -69,7 +70,12 @@ def n00(cfg,report,ctx):
         report.metrics['audit_inventory_diag_count']=alignment['diag_count']
         report.metrics['audit_inventory_reference_count']=alignment['audit_count']
         report.metrics['audit_inventory_unmatched']=len(alignment['diag_only'])+len(alignment['audit_only'])
-        if not alignment['aligned']:
+        if alignment.get('supplemental_profiles'):
+            _emit(report,'inventory.audit.supplemental','PASS','references',
+                  f"Référence Audit de {alignment['audit_count']} dépôts et "
+                  f"{len(alignment['supplemental_profiles'])} profils complémentaires vérifiés.",
+                  {'profiles':alignment['supplemental_profiles'],'revision':alignment['profile_revision']})
+        elif not alignment['aligned']:
             _emit(report,'inventory.audit.reference.difference','WARN','references',
                 'Écart entre l’inventaire de référence Audit et la liste Diagnostic : revue nécessaire',
                 {'diag_only':alignment['diag_only'],'audit_only':alignment['audit_only'],
@@ -122,6 +128,9 @@ def n01(cfg,report,ctx):
                 'source':row['source_repo'],'target':row['target_repo'],
                 'method':row['method'],'path':row['route'],'required':row['required'] is True})
     interrepo['expected_api_links']=api_declarations
+    static_review = Path(cfg['_tool']) / 'qualification-docs' / 'static-observations.json'
+    if static_review.is_file():
+        interrepo['reviewed_static_calls'] = read_json(static_review)['observations']
     raw=interrepo_core.run(root,Path(cfg['_tool'])/'koa_ecosystem_diag'/'references',
        interrepo,allow_network=False,allow_remote=False)
     p=Path(ctx['run_root'])/'levels'/'N01'/'snapshot.json'
@@ -225,16 +234,19 @@ def n02(cfg,report,ctx):
     else:_emit(report,'topology.map.readable','PASS','topology',f"{len(x['relations'])} liaisons inventoriées")
     registry_path=Path(ctx['run_root'])/'registry-snapshot.json'
     if registry_path.is_file():
-        review=registry.metrics(read_json(registry_path))
+        registry_data=read_json(registry_path)
+        review=registry.metrics(registry_data)
         report.metrics.update({('registry_'+k): v for k,v in review.items() if isinstance(v,(bool,int))})
         if review['new_or_unreviewed'] or review['deferred']:
             _emit(report,'topology.registry.pending','PARTIAL','governance',
                 f"Registre : {review['new_or_unreviewed']} frontières non revues et {review['deferred']} reportées",
                 {'required_confirmed':review['required'],'approved_optional':review['optional']},
                 'Qualifier les frontières dans l’onglet Registre des frontières avant de certifier un périmètre.')
-        if review['not_seen']:
+        missing_active = sum(not r.get('observed') and r.get('review_status') != 'REJECTED'
+                             for r in registry_data['relations'])
+        if missing_active:
             _emit(report,'topology.registry.not_observed','WARN','governance',
-                f"{review['not_seen']} frontières historiques non observées cette campagne; décisions conservées.")
+                f"{missing_active} frontières non exclues absentes de cette campagne; décisions conservées.")
     else:
         _emit(report,'topology.registry.unavailable','PARTIAL','governance','Registre de revue non disponible')
 
@@ -251,7 +263,7 @@ def n03(cfg,report,ctx):
             sev='FAIL' if status=='ECART' and ik_present else 'WARN'
             _emit(report,'contracts.ik.'+str(bad),sev,'contract',
                 str(row.get('name','Contrat'))+': '+str(row.get('detail',''))[:220],row.get('evidence'))
-    schema_review=0
+    schema_groups={}
     for row in schemas:
         if row['status']=='REF_ABSENTE':
             bad+=1
@@ -260,11 +272,16 @@ def n03(cfg,report,ctx):
               {'id':row.get('id'),'missing_refs':row.get('missing_refs',[])},
               'Confirmer la résolution du $ref depuis le dépôt ou le paquet du contrat.')
         elif row['status'] in ('SCHEMA_ID_MULTIPLE_DIGESTS_REVIEW','DERIVE_SCHEMA_CANONIQUE'):
-            schema_review+=1
-            _emit(report,'contracts.schema.review.'+str(schema_review),'WARN','schema',
-              f"{row['repo']} — {row['file']}: plusieurs empreintes partagent le même identifiant",
-              {'id':row.get('id'),'digest':row.get('digest')},
+            key = (row.get('id'), row.get('version'))
+            schema_groups.setdefault(key, []).append({k: row[k] for k in ('repo','file','digest')})
+    schema_review = sum(len(rows) for rows in schema_groups.values())
+    for i, ((identifier, version), rows) in enumerate(schema_groups.items(), 1):
+        variants = len({row['digest'] for row in rows})
+        _emit(report,'contracts.schema.review.'+str(i),'WARN','schema',
+              f"{identifier} — {len(rows)} fichiers, {variants} empreintes à rapprocher",
+              {'id':identifier,'version':version,'files':rows},
               'Qualifier le propriétaire, la version et le lock attendu avant de parler d’incompatibilité.')
+    report.metrics['schema_review_groups']=len(schema_groups)
     report.metrics.update(ik_contracts=len(contracts),schemas=len(schemas),issues=bad,schema_review=schema_review)
     if not bad and not schema_review:_emit(report,'contracts.no-drift','PASS','contract','Aucune anomalie dans les contrats analysés')
     if not ik_present:_emit(report,'contracts.ik.repository.absent','WARN','contract','Propriétaire Interaction Kernel non localisé : preuves IK incomplètes')
@@ -272,7 +289,9 @@ def n03(cfg,report,ctx):
 
 def n04(cfg,report,ctx):
     x=_snapshot(cfg,ctx);calls=x['api_calls'];report.metrics.update(calls=len(calls),matches=sum(a['status']=='ROUTE_CORRESPONDANTE' for a in calls))
-    unknown=[a for a in calls if a['status']!='ROUTE_CORRESPONDANTE']
+    unknown=[a for a in calls if a['status'] not in ('ROUTE_CORRESPONDANTE','APPEL_LOCAL','SONDE_PREPARATION')]
+    report.metrics['local_calls']=sum(a.get('mapping')=='appel_local' for a in calls)
+    report.metrics['readiness_probes']=sum(a['status']=='SONDE_PREPARATION' for a in calls)
     if not calls:_emit(report,'api.static.none','PARTIAL','api','Aucun appel HTTP statique inter-repos reconnu; appels dynamiques possibles')
     else:
         _emit(report,'api.static.observed','PASS','api',f"{len(calls)} appels sortants observés, {report.metrics['matches']} correspondances directes")
@@ -289,7 +308,7 @@ def n04(cfg,report,ctx):
             f"{b['source']} → {b['target']}: {b['method']} {b['path']} — {status}",
             {'source_evidence':b.get('source_evidence',[]),'target_evidence':b.get('target_evidence',[])},
             'Une absence d’indice statique ne prouve pas un échec runtime; vérifier l’appel dynamique ou déclarer les ports.')
-    _emit(report,'api.runtime.not-proven','WARN','api','Concordance des routes ≠ appel réussi entre deux applications.')
+    report.metrics['scope_note']='La concordance des routes ne prouve pas la réussite d’un appel entre applications.'
 
 
 def n05(cfg,report,ctx):
@@ -301,7 +320,7 @@ def n05(cfg,report,ctx):
     if regfile.is_file():
         reviewed=read_json(regfile)
         approved=[r for r in reviewed.get('relations',[]) if r.get('review_status')=='APPROVED'
-            and r.get('protocol')=='EVENT' and r.get('observed',False)]
+            and r.get('protocol')=='EVENT']
         report.metrics['approved_event_boundaries']=len(approved)
         for i,r in enumerate(approved,1):
             channel=r.get('event_channel') or (r.get('contract','')[6:] if r.get('contract','').startswith('event:') else '')
@@ -315,14 +334,22 @@ def n05(cfg,report,ctx):
     for i,e in enumerate(singles[:35],1):
         _emit(report,'events.unilateral.'+str(i),'WARN','event',
           f"Canal {e['channel']}: producteur / consommateur non appariés ({e['status']})")
-    if not events:_emit(report,'events.none','PARTIAL','event','Aucun canal inter-repos détecté par analyse statique')
-    _emit(report,'events.delivery.not-proven','WARN','event','Un nom de canal commun ne prouve pas la livraison d’un message.')
+    report.metrics['local_occurrences']=len(x.get('local_events', []))
+    if not events:
+        if not x.get('scan_issues') and from_snapshot(x)['inventory']['complete'] and regfile.is_file():
+            _emit(report,'events.none','PASS','event','Aucun canal inter-repos détecté dans les sources analysées.')
+        else:
+            _emit(report,'events.none','PARTIAL','event','Collecte insuffisante pour évaluer les canaux inter-repos.')
+    report.metrics['scope_note']='Un nom de canal commun ne prouve pas la livraison d’un message.'
 
 
 def n06(cfg,report,ctx):
     x=_snapshot(cfg,ctx);deps=[d for d in x['dependencies'] if d.get('target_repo')]
     report.metrics.update(dependencies=len(deps),version_drift=sum(d.get('status')=='VERSION_A_EXAMINER' for d in deps))
     if deps:_emit(report,'dependencies.declared','PASS','dependencies',f'{len(deps)} dépendances inter-repos déclarées')
+    elif x['dependencies'] and not x.get('scan_issues') and from_snapshot(x)['inventory']['complete']:
+        _emit(report,'dependencies.external','PASS','dependencies',
+              f"{len(x['dependencies'])} déclarations dans les manifestes racine analysés, aucune cible inter-repos reconnue.")
     else:_emit(report,'dependencies.none','PARTIAL','dependencies','Aucune dépendance inter-repos reconnue dans les manifestes')
     for i,d in enumerate(deps,1):
         if d.get('status')=='VERSION_A_EXAMINER':
@@ -456,8 +483,7 @@ def n11(cfg,report,ctx):
     else:
         _emit(report,'continuity.passive.evidence','PASS','continuity',
             'Les paires de traces exportées étayent certains échanges, pas la totalité de l’écosystème')
-    _emit(report,'continuity.certification.limit','WARN','continuity',
-       'Ce diagnostic ne certifie pas les parcours métier de bout en bout; voir les preuves de chaque liaison.')
+    report.metrics['scope_note']='La continuité observée ne certifie pas les parcours métier de bout en bout.'
 
 
 def n12(cfg,report,ctx):
@@ -488,8 +514,7 @@ def n12(cfg,report,ctx):
                 f"{id}: {status}. {j.get('verified_hops',0)}/{len(j.get('hops',[]))} frontières corroborées.",
                 evidence={'hops':j.get('hops',[])},
                 recommendation='Exporter les émissions, réceptions ET réponses depuis les applications concernées.')
-    _emit(report,'journeys.scope','WARN','e2e',
-        'La preuve d’un parcours déclaré ne valide pas les autres parcours non configurés.')
+    report.metrics['scope_note']='La preuve d’un parcours déclaré ne valide pas les autres parcours non configurés.'
 
 
 def n13(cfg, report, ctx):

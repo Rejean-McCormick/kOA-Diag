@@ -185,6 +185,42 @@ LARGE_JSON_FAMILIES = {
 }
 
 
+def _fetch_method(text, end):
+    """Only infer GET when there is no options argument."""
+    tail = text[end + 1:].lstrip()
+    if tail.startswith(')'):
+        return 'GET'
+    match = re.match(r""",\s*\{\s*method\s*:\s*['"]([A-Za-z]+)['"]""", tail)
+    return match.group(1).upper() if match else 'UNKNOWN'
+
+
+def _classify_reviewed_calls(surface, repo_dir, reviews):
+    """A review applies only to the exact file and call site it examined."""
+    files = {row['file']: row for row in reviews if row['repo'] == surface['repo']}
+    verified = {}
+    for key in ('calls', 'events_pub', 'events_sub'):
+        for item in surface[key]:
+            evidence = item['evidence']
+            name = evidence['file']
+            review = files.get(name)
+            if not review:
+                continue
+            if name not in verified:
+                path = ik.safe_under(repo_dir, name)
+                verified[name] = ik.sha256_file(path) == review['sha256']
+            if not verified[name]:
+                continue
+            kind = review['kind']
+            if key == 'calls':
+                if kind not in ('local_http', 'readiness_probe') or item['url'] not in review['observations']:
+                    continue
+            elif kind != 'local_event' or item['value'] not in review['observations']:
+                continue
+            item['review'] = {'kind': kind, 'reason': review['reason'], 'sha256': review['sha256']}
+            if kind == 'readiness_probe':
+                item['review']['target'] = review['target']
+
+
 def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
     """Index only declared boundary surfaces; no internal unit/app execution."""
     limits=cfg.get('scan',{})
@@ -386,7 +422,7 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
                             'evidence':ev(path,source_line(raw,match.start()),repo_dir)})
             for pattern,method_name in ((PY_CALL,None),(FETCH_CALL,'GET')):
                 for match in pattern.finditer(raw):
-                    method=(match.group(1).upper() if method_name is None else method_name)
+                    method=match.group(1).upper() if method_name is None else _fetch_method(raw, match.end())
                     value=match.group(2) if method_name is None else match.group(1)
                     parsed=canonical_url(value)
                     if parsed:
@@ -437,6 +473,7 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
             for item in out[limit:]:
                 gap(item['evidence']['file'], 'LIMITE_' + name.upper(), 0)
         surface[name]=out[:limit]
+    _classify_reviewed_calls(surface, repo_dir, cfg.get('reviewed_static_calls', []))
     return surface
 
 
@@ -809,23 +846,36 @@ def run(root, references, cfg, *, allow_network=False, allow_remote=False, notif
         for call in s['calls']:
             check()
             target,how=_target_for_url(call,ports,alias)
+            review = call.get('review', {})
+            if how == 'non_resolu' and review.get('kind') == 'local_http':
+                target,how = owner,'appel_local'
             if how == 'hote_nominal':
                 how, target = 'indice_hote_nominal', ''
             if target == owner:
                 how, target = 'appel_local', ''
             hit=(call['method'],call['path']) in routes_by_repo.get(target,set())
-            status='ROUTE_CORRESPONDANTE' if hit else ('CIBLE_IDENTIFIEE' if target else 'CIBLE_INCONNUE')
+            status='APPEL_LOCAL' if how == 'appel_local' else (
+                'ROUTE_CORRESPONDANTE' if hit else ('CIBLE_IDENTIFIEE' if target else 'CIBLE_INCONNUE'))
             d={'source':owner,'target':target,'method':call['method'],'endpoint':call['url'],
                'path':call['path'],'status':status,'mapping':how,'evidence':call['evidence']}
+            if review:
+                d['review'] = review
+                if how == 'non_resolu' and review['kind'] == 'readiness_probe':
+                    d['status'] = 'SONDE_PREPARATION'
             api_calls.append(d)
             if target and target!=owner:
                 _add_relation(rows,owner,target,'','Appel HTTP détecté','observed_static',call['evidence']['file'])
     # Event pub/sub matching EXACT channel strings, no semantic inference.
     channels=collections.defaultdict(lambda:{'publish':[],'subscribe':[]})
+    local_events = []
     for owner,s in sources.items():
         for direction,key in (('publish','events_pub'),('subscribe','events_sub')):
             for item in s[key]:
                 channel= item['value']
+                if item.get('review'):
+                    local_events.append({'repo':owner,'channel':channel,'direction':direction,
+                                         'evidence':item['evidence'],'review':item['review']})
+                    continue
                 channels[channel][direction].append({'repo':owner,'evidence':item['evidence']})
     events=[]
     for channel,parts in sorted(channels.items()):
@@ -1009,7 +1059,8 @@ def run(root, references, cfg, *, allow_network=False, allow_remote=False, notif
        'expected_api_links_matched':sum(x['status']=='APPEL_ET_ROUTE_STATIQUES' for x in expected_api_links),
        'api_live_ok':sum(x['status']=='API_REPOND' for x in base['api']),
        'api_live_probes':len(base['api']),
-       'events':len(events),'cross_repo_events':sum(x['status']=='NOM_COMMUN_STATIQUE' for x in events),
+       'events':len(events),'local_event_occurrences':len(local_events),
+       'cross_repo_events':sum(x['status']=='NOM_COMMUN_STATIQUE' for x in events),
        'declared_dependencies':sum(bool(x.get('target_repo')) for x in dependencies),
        'workflow_cross_repo':len(workflows), 'imports_cross_repo':len(import_edges),
        'env_boundary_hints':len(env_edges),
@@ -1037,7 +1088,7 @@ def run(root, references, cfg, *, allow_network=False, allow_remote=False, notif
                                      for r in exchange_sources)},
       'relations':relations,'repositories':repo_coverage,'api_calls':api_calls,
       'api_routes':api_routes,'expected_api_links':expected_api_links,
-      'api_probes':base['api'],'events':events,'dependencies':dependencies,
+      'api_probes':base['api'],'events':events,'local_events':local_events,'dependencies':dependencies,
       'schemas':schemas,'imports':import_edges,'workflows':workflows,'env_edges':env_edges,
       'boundary_expectations':boundary_expectations,
       'exchanges':exchanges,'exchange_sources':exchange_sources,
