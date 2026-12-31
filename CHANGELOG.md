@@ -1,5 +1,11 @@
 # Change log — current reading layer
 
+## Unreleased — Integral scan coverage
+
+- Read the identified large JSON catalogues and reports in the integral scan
+  under the existing 24 MB ceiling. Keep the normal limit for other files and
+  report any file that exceeds its limit.
+
 ## Unreleased — Desktop appearance
 
 - Apply the Facet palette to the main diagnostic shell. Use the same PNG rendering of the kOA mark for the Wormhole shortcut and window icon.

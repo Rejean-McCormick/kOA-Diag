@@ -85,6 +85,31 @@ class Obligations(unittest.TestCase):
             closure.write_report(root, report)
             self.assertIn("TAILLE · catalogue-00.json", (root / "cloture.txt").read_text(encoding="utf-8"))
 
+    def test_integral_scan_bounds_large_owner_json_by_family(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = root / "reports/resources/DISCOVERY_20261123T125157Z/resource-registry.json"
+            report.parent.mkdir(parents=True)
+            content = json.dumps({"name": "x" * 3000})
+            report.write_text(content, encoding="utf-8")
+            (report.parent / "unrelated.json").write_text(content, encoding="utf-8")
+            cfg = {"scan": {"max_file_bytes": 2048}}
+            ordinary = interrepo_core.inventory_surface("diK", root, cfg)
+            self.assertEqual(ordinary["files_oversized"], 2)
+            cfg["integral_scan"] = True
+            other = interrepo_core.inventory_surface("Other", root, cfg)
+            self.assertEqual(other["files_oversized"], 2)
+            scan = interrepo_core.inventory_surface("diK", root, cfg)
+            self.assertEqual(scan["files_scanned"], 1)
+            self.assertEqual(scan["files_oversized"], 1)
+            self.assertEqual(scan["file_gap_examples"][0]["path"],
+                             (report.parent / "unrelated.json").relative_to(root).as_posix())
+            with report.open("wb") as stream:
+                stream.truncate(24_000_001)
+            limited = interrepo_core.inventory_surface("diK", root, cfg)
+            self.assertEqual(limited["files_oversized"], 2)
+            self.assertEqual(limited["file_gap_examples"][0]["limit_bytes"], 24_000_000)
+
     def test_unreadable_example_does_not_disclose_the_exception(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)

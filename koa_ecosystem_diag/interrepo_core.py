@@ -165,6 +165,26 @@ def _manifest_deps(repo_dir, name):
     return deps, packages, issues
 
 
+# Integral scans can inspect these owner data families under the existing
+# 24 MB limit. Match full relative paths, never whole report directories.
+LARGE_JSON_FAMILIES = {
+    'diK': (
+        r'reports/federation-r[13]/\d{8}_\d{6}_[a-f0-9]{8}/report\.json',
+        r'reports/federation-r2/\d{8}_\d{6}_[a-f0-9]{8}/generation\.json',
+        r'reports/resources/discovery_\d{8}t\d{6}z/resource-registry\.json',
+        r'reports/scans_14_langues/scan_\d{8}t\d{6}z/rapport\.json',
+    ),
+    'Iconik': (
+        r'compat/ekole/donnees/personnages/sauvegardes-publication/'
+        r'libres-\d{8}-\d{6}-\d{6}/catalogue\.json',
+    ),
+    'Kristal-Manager': (
+        r'koa_upgrade_runs/runs/run-\d{8}t\d{12}z/staging/kristal-koa-ecosystem/'
+        r'knowledge-base/(?:corpus/koa-ecosystem\.kristal-state|sources/relations)\.json',
+    ),
+}
+
+
 def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
     """Index only declared boundary surfaces; no internal unit/app execution."""
     limits=cfg.get('scan',{})
@@ -187,6 +207,9 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
         },
     }.get(repo_name, set())
     large_data_files = {
+        'diK': {'reports/resources/resource-registry-latest.json'},
+        'Ekole-Quebec': {'personnages/catalogue.json'},
+        'EncyKlopedia': {'references/catalogue.json'},
         'Konnaxion-Worlds': {'universes/fakeplant/fixture/employes.json'},
         'Orgo-Worlds': {'fakeplant/fixture/employes.json'},
         'Konstellation': {
@@ -195,6 +218,7 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
             'data/theophile.semantic.enriched.json',
         },
     }.get(repo_name, set())
+    large_families = LARGE_JSON_FAMILIES.get(repo_name, ())
     max_bytes=max(2048,min(1000000,int(limits.get('max_file_bytes',220000))))
     surface={'repo':repo_name,'files_scanned':0,'files_eligible':0,'files_oversized':0,
              'files_unreadable':0,'scan_limit_reached':False,'scan_scope':'boundary-relevant code/config',
@@ -300,13 +324,20 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
                 gap(unscanned_path, 'BUDGET_TEMPS', unscanned_priority)
             break
         try:
-            large_data = (
-                relative.casefold() in large_data_files or
-                (repo_name == 'kristal-public' and relative.startswith('kristals/')
-                 and path.suffix.lower() == '.json')
-            )
-            file_limit = 24_000_000 if cfg.get('integral_scan') and large_data else max_bytes
             size = path.stat().st_size
+            file_limit = max_bytes
+            large_bytes = None
+            if size > max_bytes and cfg.get('integral_scan') and path.suffix.lower() == '.json':
+                folded = relative.casefold()
+                if (folded in large_data_files
+                        or any(re.fullmatch(pattern, folded) for pattern in large_families)
+                        or (repo_name == 'kristal-public' and relative.startswith('kristals/'))):
+                    file_limit = 24_000_000
+                    if size <= file_limit:
+                        # Bound the actual read even if a report grows after stat().
+                        with path.open('rb') as stream:
+                            large_bytes = stream.read(file_limit + 1)
+                        size = len(large_bytes)
             if size > file_limit:
                 surface['files_oversized']+=1
                 file_gap(relative, 'TAILLE', bytes=size, limit_bytes=file_limit)
@@ -314,7 +345,11 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
                 rel=path.relative_to(repo_dir).as_posix()
                 oversize_counts[rel.split('/')[0] if '/' in rel else '[root]']+=1
                 continue
-            raw=path.read_text(encoding='utf-8-sig',errors='replace')
+            if large_bytes is None:
+                raw=path.read_text(encoding='utf-8-sig',errors='replace')
+            else:
+                raw = large_bytes.decode('utf-8-sig', errors='replace')
+                del large_bytes
         except (OSError, ValueError):
             surface['files_unreadable']+=1
             file_gap(relative, 'LECTURE')

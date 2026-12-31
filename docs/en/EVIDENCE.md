@@ -94,6 +94,12 @@ include examples omitted for length, unusual characters or the sample limit.
 Treat relative names as private. Review any size or scope exception with the
 owner and keep the original evidence.
 
+The integral scan applies a 24 MB ceiling to selected JSON catalogues and
+reports from diK, Ekole-Quebec, EncyKlopedia, Iconik and Kristal-Manager.
+Only the reviewed relative paths and filename patterns qualify. Other files
+and shorter scan profiles retain their regular limits. The result records
+the files examined for cross-repository references.
+
 For full campaigns, `summary.json` also reports `cloture.expected_boundary_ids`,
 `remaining_counts` and `human_review_pending_count`. Read `cloture.json`
 for individual blockers. Each remaining repository row includes
