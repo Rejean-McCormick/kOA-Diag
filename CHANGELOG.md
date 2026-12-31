@@ -4,6 +4,8 @@
 
 - Keep scope notes separate from technical warnings. Require complete collection
   before reporting an empty static event or dependency result.
+- Use the existing 24 MB integral scan limit for the exact generated symptom
+  index path. Ordinary scans and other files keep the normal limit.
 - Preserve reviewed local calls and preparation probes with their source digests,
   distinguish fetch methods and group schema variants without losing file evidence.
 - Reconcile the dated Audit inventory with supplemental engineering profiles.
