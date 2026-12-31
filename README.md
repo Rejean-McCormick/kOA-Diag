@@ -10,6 +10,8 @@ Local-first diagnostic workbench for independent kOA repositories. Observe repos
 
 ## Start here
 
+[Passive ecosystem observation — 31 December 2026](docs/observations/20261231T150425Z-2b7c002b.md) summarizes the latest local integral campaign.
+
 On Windows, open `Diagnostic-kOA-Digital-Ecosystem.pyw` with the installed Python GUI interpreter (or use the existing launcher). In PowerShell 7 from the checkout:
 
 ```powershell
