@@ -15,7 +15,7 @@ Check your real checkout before running any command. The executable launcher and
 ## Requirements
 
 - Windows and Python 3.10 or newer for the documented desktop workflow; Tkinter must be present for the graphical interface.
-- Dependencies listed in [`requirements-diag-v5.4.txt`](../../requirements-diag-v5.4.txt), including `jsonschema>=4.22,<5`, when required by the chosen workflow.
+- Install the dependencies in [`requirements-diag-v5.4.txt`](../../requirements-diag-v5.4.txt). Alignment discovery uses `packaging` to parse package versions and requirements.
 - Read permission for the **explicitly chosen** repository scan roots. Do not silently grant global write permission to all kOA projects.
 - Optional: PowerShell 7.5+, Docker CLI and **isolated test instances** only for the separate owner-operated Konnaxion–Orgo E2E kit. These are not required for passive documentation or structure scans.
 
