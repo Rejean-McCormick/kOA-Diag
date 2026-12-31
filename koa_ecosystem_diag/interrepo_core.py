@@ -246,7 +246,10 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
         'diK': {'reports/resources/resource-registry-latest.json'},
         'Ekole-Quebec': {'personnages/catalogue.json'},
         'EncyKlopedia': {'references/catalogue.json'},
-        'Klinik': {'backend/klinik/_assets/knowledge/symptom-index.json'},
+        'Klinik': {
+            'backend/klinik/_assets/knowledge/symptom-index.json',
+            'backend/klinik/_assets/knowledge/orpha-links.json',
+        },
         'Konnaxion-Worlds': {'universes/fakeplant/fixture/employes.json'},
         'Orgo-Worlds': {'fakeplant/fixture/employes.json'},
         'Konstellation': {

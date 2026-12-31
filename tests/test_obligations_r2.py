@@ -110,17 +110,21 @@ class Obligations(unittest.TestCase):
             self.assertEqual(limited["files_oversized"], 2)
             self.assertEqual(limited["file_gap_examples"][0]["limit_bytes"], 24_000_000)
 
-    def test_integral_scan_keeps_symptom_index_within_the_owner_limit(self):
+    def test_integral_scan_bounds_the_two_generated_indexes(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             index = root / "backend/klinik/_assets/knowledge/symptom-index.json"
             index.parent.mkdir(parents=True)
             index.write_text(json.dumps({"fixture": "x" * 3000}), encoding="utf-8")
+            (index.parent / "orpha-links.json").write_bytes(index.read_bytes())
+            (index.parent / "other.json").write_bytes(index.read_bytes())
             cfg = {"scan": {"max_file_bytes": 2048}}
-            self.assertEqual(interrepo_core.inventory_surface("Klinik", root, cfg)["files_oversized"], 1)
+            self.assertEqual(interrepo_core.inventory_surface("Klinik", root, cfg)["files_oversized"], 3)
             cfg["integral_scan"] = True
-            self.assertEqual(interrepo_core.inventory_surface("Other", root, cfg)["files_oversized"], 1)
-            self.assertEqual(interrepo_core.inventory_surface("Klinik", root, cfg)["files_scanned"], 1)
+            self.assertEqual(interrepo_core.inventory_surface("Other", root, cfg)["files_oversized"], 3)
+            scan = interrepo_core.inventory_surface("Klinik", root, cfg)
+            self.assertEqual(scan["files_scanned"], 2)
+            self.assertEqual(scan["files_oversized"], 1)
 
     def test_unreadable_example_does_not_disclose_the_exception(self):
         with TemporaryDirectory() as directory:

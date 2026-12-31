@@ -53,7 +53,7 @@ remain in the N01 snapshot, including local occurrences. N03 groups schema
 variants by identifier and version and keeps every file and digest. N06 checks
 direct declarations in supported root manifests. A complete scan can have
 external dependencies without a recognized inter-repository dependency.
-The generated symptom index uses the 24 MB bound only in integral collection.
+The two generated knowledge indexes use the 24 MB bound only in integral collection.
 This file count does not evaluate clinical content.
 
 N04, N05, N11 and N12 retain scope notes in level metrics and the text summary.
