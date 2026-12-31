@@ -10,7 +10,9 @@ Local-first diagnostic workbench for independent kOA repositories. Observe repos
 
 ## Start here
 
-[Passive ecosystem observation — 31 December 2026](docs/observations/20261231T150425Z-2b7c002b.md) summarizes the latest local integral campaign.
+[Latest ecosystem observation — 31 December 2026](docs/observations/20261231T170131Z-9aef1fc0.md) summarizes the local integral campaign and the isolated Fakeplant test. [Previous observation](docs/observations/20261231T150425Z-2b7c002b.md)
+
+[GitHub Actions](https://github.com/Rejean-McCormick/kOADiag/actions/workflows/ci.yml) runs the diagnostic suite against pinned Interaction Kernel and kOA Linux references.
 
 On Windows, open `Diagnostic-kOA-Digital-Ecosystem.pyw` with the installed Python GUI interpreter (or use the existing launcher). In PowerShell 7 from the checkout:
 
