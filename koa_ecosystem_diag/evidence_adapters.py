@@ -15,10 +15,12 @@ import re
 from .native_evidence import observation
 
 SCHEMA = 'koa.interrepo.evidence-import/v1'
-PHASES = {'sent','received','response','published','consumed'}
+PHASES = {'sent','received','response','published','consumed','final'}
 ALIASES = {
     'correlation_id': ('correlation_id','trace_id','interaction_id','request_id'),
     'attempt_id': ('attempt_id','message_id','exchange_id'),
+    'receipt_id': ('receipt_id',),
+    'acceptance_id': ('acceptance_id',),
     'source_revision': ('source_revision',),
     'target_revision': ('target_revision',),
     'channel': ('channel','topic'),
@@ -167,7 +169,11 @@ def load(root, sources, *, stop=None, linux_root=None):
                 if route and (not route.startswith('/') or route.startswith('//') or '?' in route or '#' in route):
                     skipped += 1
                     continue
+                receipt = _scalar(value['receipt_id'], 200)
+                admission = _scalar(value['acceptance_id'], 200)
                 accepted.append({
+                    'receipt_hash': hashlib.sha256(receipt.encode()).hexdigest() if receipt else '',
+                    'acceptance_hash': hashlib.sha256(admission.encode()).hexdigest() if admission else '',
                     'hash': hashlib.sha256(ident.encode()).hexdigest()[:16],
                     'journey_hash': hashlib.sha256(journey.encode()).hexdigest()[:16] if journey else '',
                     'attempt_hash': hashlib.sha256(attempt.encode()).hexdigest()[:16] if attempt else '',

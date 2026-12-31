@@ -521,6 +521,24 @@ def _code_bridge_summary(surfaces, deps, endpoints, events):
     return result
 
 
+def _decision_completion(reply, finals, source, target, contract):
+    """Match both owners' copies of the terminal receipt to the original admission."""
+    if (contract != 'governance.decision.execute/1.0.0' or
+            (source, target) != ('Konnaxion', 'Orgo') or not reply or
+            reply['status'] != 'accepted' or not reply['receipt_hash'] or len(finals) != 2):
+        return None
+    first, second = finals
+    if {first['owner'], second['owner']} != {source, target} or first['file_sha256'] == second['file_sha256']:
+        return None
+    if not first['receipt_hash'] or first['receipt_hash'] == reply['receipt_hash']:
+        return None
+    if not all(row['status'] == 'succeeded' and row['acceptance_hash'] == reply['receipt_hash']
+               and row['receipt_hash'] == first['receipt_hash'] and row['timestamp'] == first['timestamp']
+               for row in finals):
+        return None
+    return first['timestamp']
+
+
 def _load_exchanges(root, paths, allowed, stop=None, *, linux_root=None, policy=None):
     """Correlate exact boundary identities within one transaction and attempt."""
     from .evidence_adapters import load
@@ -536,7 +554,9 @@ def _load_exchanges(root, paths, allowed, stop=None, *, linux_root=None, policy=
         identity = (r['hash'], r['journey_hash'], r['attempt_hash'], r['source'], r['target'],
                     r['contract'], r['method'], r['path'], r['channel'], r['mode'], protocol)
         items = grouped[identity][r['phase']]
-        if len(items) < 2 and r not in items:
+        # Two matching terminal copies are required. Keep a third to flag conflicts.
+        limit = 3 if r['phase'] == 'final' else 2
+        if len(items) < limit and r not in items:
             items.append(r)
     out = []
     for identity, phases in grouped.items():
@@ -548,7 +568,9 @@ def _load_exchanges(root, paths, allowed, stop=None, *, linux_root=None, policy=
         s = sent[0] if sent else None
         r = received[0] if received else None
         reply = responses[0] if responses else None
-        used = [x for x in (s, r, reply) if x]
+        finals = phases.get('final', [])
+        completed = _decision_completion(reply, finals, source, target, contract)
+        used = [x for x in (s, r, reply) if x] + finals
         independent = bool(s and r and s['file'] != r['file'] and s['file_sha256'] != r['file_sha256'])
         trusted = independent and s['owner'] == source and r['owner'] == target
         times = [x['timestamp'] for x in used]
@@ -574,6 +596,8 @@ def _load_exchanges(root, paths, allowed, stop=None, *, linux_root=None, policy=
                             and 200 <= int(response_status) < 300)
                             or response_status.casefold() in ('ok', 'success', 'succeeded', 'accepted')),
             'response_status': response_status,
+            'completed_at': completed,
+            'invalid_completion': bool(finals) and not completed,
             'response_provenance': bool(s and reply and reply['owner'] == target
                                         and s['file_sha256'] != reply['file_sha256']),
             'provenance_attested': trusted, 'independent_sources': independent,

@@ -48,7 +48,10 @@ def hop_status(item, response_required, policy, clock, prior_end=None):
     if item.get('contract_status') == 'ECART':
         return 'CONTRAT_INCOMPATIBLE', None
     if strict:
-        if response_required and str(item.get('response_status','')).lower() in ('202', 'accepted'):
+        if item.get('invalid_completion'):
+            return 'RECU_FINAL_INCOHERENT', None
+        status = str(item.get('response_status', '')).lower()
+        if response_required and (status == '202' or (status == 'accepted' and not item.get('completed_at'))):
             return 'REPONSE_NON_TERMINALE', None
         if not item.get('attempt_hash'):
             return 'TENTATIVE_NON_IDENTIFIEE', None
@@ -84,7 +87,12 @@ def hop_status(item, response_required, policy, clock, prior_end=None):
         received = _dt(item.get('received_at'))
         if not received or not timestamp <= received <= end:
             return 'HORODATAGE_NON_VERIFIE', None
-        if clock - timestamp > timedelta(hours=max_age) or end > clock + timedelta(minutes=5):
+        completed = _dt(item.get('completed_at')) if strict else None
+        if strict and item.get('completed_at') and not completed:
+            return 'HORODATAGE_NON_VERIFIE', None
+        if completed and completed < end:
+            return 'ORDRE_TRANSACTION_INCOHERENT', None
+        if clock - timestamp > timedelta(hours=max_age) or (completed or end) > clock + timedelta(minutes=5):
             return 'PREUVE_EXPIREE', None
         if prior_end and timestamp < prior_end:
             return 'ORDRE_TRANSACTION_INCOHERENT', None
@@ -176,7 +184,8 @@ def evaluate_journeys(declarations, exchanges, relations, policy=None):
                     'complementary_observations': item.get('complementary_observations', []),
                     'response_observed': bool(item.get('response_observed')), 'response_ok': bool(item.get('response_ok')),
                     'occurred_at': item.get('occurred_at'), 'received_at': item.get('received_at'),
-                    'responded_at': item.get('responded_at'), 'observed_revisions': item.get('observed_revisions', []),
+                    'responded_at': item.get('responded_at'), 'completed_at': item.get('completed_at'),
+                    'observed_revisions': item.get('observed_revisions', []),
                 })
             if verified > best_count:
                 best, best_count = hops, verified

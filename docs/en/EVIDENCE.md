@@ -59,6 +59,15 @@ The ordered send, receive and reply times must meet the configured age limit
 (default 168 hours). An old PASS, a kit marker or an HTTP health probe cannot
 replace these observations.
 
+For the Konnaxion → Orgo decision profile 1.0.0, keep the original
+`response` with status `accepted` and its `receipt_id`. The impact can
+follow admission while the task is open. Each owner must also export a
+`final` row under the same attempt and correlation with the original
+admission ID in `acceptance_id`, the distinct terminal `receipt_id`,
+status `succeeded` and the actual terminal timestamp. The two copies must
+agree. The diagnostic checks the impact against the original response time
+and checks completion separately. It retains hashes rather than receipt IDs.
+
 For a positive passive verdict, the validation hub checks the current run
 folder, declared root, profile, times, selected and required levels, original
 level IDs and verdicts. Full validation additionally checks mandatory counts
