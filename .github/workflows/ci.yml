@@ -13,14 +13,33 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          path: diag
+      - uses: actions/checkout@v4
+        with:
+          repository: Rejean-McCormick/Interaction-Kernel
+          ref: 8cecf9a0093ca46545e44b446261518aa53cbf3c
+          persist-credentials: false
+          path: reference-ik
+      - uses: actions/checkout@v4
+        with:
+          repository: Rejean-McCormick/kOA-Linux-Koali
+          ref: 7beabd0e0669ee36dfbc1fea836ba645e4a0a6ab
+          persist-credentials: false
+          path: reference-linux
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - name: Install test prerequisites
+        working-directory: diag
         run: |
           python -m pip install -r requirements-diag-v5.4.txt -r requirements-a17.txt
           python -c "import tkinter"
       - name: Run diagnostic tests with a virtual display
+        working-directory: diag
         env:
           PYTHONUTF8: '1'
+          KOA_REFERENCE_IK: ${{ github.workspace }}/reference-ik
+          KOA_REFERENCE_LINUX: ${{ github.workspace }}/reference-linux
+          KOA_TEST_NATIVE_RUNTIME: '1'
+          PYTHONPATH: ${{ github.workspace }}/reference-ik/runtime/python/src
         run: xvfb-run -a python -B -m unittest discover -s tests -v
