@@ -8,6 +8,7 @@ from pathlib import Path
 
 from koa_ecosystem_diag.interrepo_core import _load_exchanges
 from koa_ecosystem_diag.journeys import evaluate_journeys
+from koa_ecosystem_diag.full_validation import assess
 
 
 class DecisionLifecycle(unittest.TestCase):
@@ -51,6 +52,37 @@ class DecisionLifecycle(unittest.TestCase):
 
     def test_final_after_impact(self):
         self.assertEqual(self.result(), 'EVIDENCE_COMPLETE')
+
+    def test_modes_require_distinct_transactions(self):
+        files = []
+        for owner, rows in self.events.items():
+            path = self.root / (owner + '.json')
+            raw = json.dumps(rows).encode()
+            path.write_bytes(raw)
+            for mode in ('autonome', 'integre'):
+                files.append(dict(owner_repo=owner, path=path.name, mode=mode, sha256=hashlib.sha256(raw).hexdigest()))
+        policy = dict(strict_evidence=True, reference_revisions=self.revisions)
+        decisions = {'relations': [
+            dict(source_repo=src, target_repo=dst, contract=contract, boundary_key=contract,
+                 required=True, review_status='APPROVED', observed=True)
+            for src, dst, contract in zip(self.journey['nodes'], self.journey['nodes'][1:], self.journey['contract_refs'])
+        ]}
+
+        def count():
+            exchanges, _ = _load_exchanges(self.root, files, None, policy=policy)
+            result = assess({'exchanges': exchanges}, decisions, [dict(self.journey, mode='non_renseigne')],
+                            policy, collected=True)
+            return result['required_pass']
+
+        self.assertEqual(count(), 0)
+        for spec in files:
+            if spec['mode'] == 'integre':
+                path = self.root / ('integrated-' + spec['path'])
+                rows = self.events[spec['owner_repo']]
+                raw = json.dumps([dict(row, correlation_id='another-case') for row in rows]).encode()
+                path.write_bytes(raw)
+                spec.update(path=path.name, sha256=hashlib.sha256(raw).hexdigest())
+        self.assertEqual(count(), 6)
 
     def test_acceptance_alone_is_incomplete(self):
         for rows in self.events.values():

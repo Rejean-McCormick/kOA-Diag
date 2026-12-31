@@ -67,6 +67,8 @@ admission ID in `acceptance_id`, the distinct terminal `receipt_id`,
 status `succeeded` and the actual terminal timestamp. The two copies must
 agree. The diagnostic checks the impact against the original response time
 and checks completion separately. It retains hashes rather than receipt IDs.
+Use a distinct correlation for each mode. The same transaction listed in
+both modes is ambiguous and cannot corroborate either run.
 
 For a positive passive verdict, the validation hub checks the current run
 folder, declared root, profile, times, selected and required levels, original
