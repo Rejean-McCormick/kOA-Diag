@@ -7,6 +7,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
+from functools import partial
 import hashlib
 import json
 import os
@@ -33,10 +34,28 @@ IK_CONTRACTS = {
 }
 VERDICTS = {'PASS', 'WARN', 'FAIL', 'PARTIAL', 'BLOCKED', 'SKIP', 'ERROR',
             'INFRA_ERROR', 'CONFIG_ERROR', 'CANCELLED', 'TIMEOUT'}
+
+
+def _standard_runs(tool, owner):
+    if not (configured := os.environ.get('KOA_DIAGNOSTICS_ROOT')):
+        return None
+    base = Path(configured)
+    output = base / owner / 'runs'
+    if (not base.is_absolute() or base == Path(base.anchor) or not base.is_dir()
+            or output.resolve() != output or (output.exists() and not output.is_dir())
+            or output.is_relative_to(Path(tool).resolve())):
+        raise ValueError('KOA_DIAGNOSTICS_ROOT must be a private absolute directory outside the tool')
+    return output
+
+
+def _report_runs(tool):
+    return _standard_runs(tool, 'koadiag') or Path(tool) / REPORTS
+
+
 OWNERS = {
     'orgo': ('Orgo', 'Orgo/LevelUpDiag-Orgo', 'Orgo/Orgo', 'levelupdiag.py'),
     'konnaxion': ('Konnaxion', 'Konnaxion/KonnaxionDiag', 'Konnaxion/Konnaxion', 'kdiag.py'),
-    'koali': ('Koali', 'kOA-Linux/LevelUpDiag-Koali', 'kOA-Linux/koa-linux', 'levelupdiag.py'),
+    'koali': ('Koali', 'kOA-Linux/LevelUpDiag-Koali', 'kOA-Linux/koali-spaces', 'levelupdiag.py'),
     'semantik': ('SemantiK Architect', 'SemantiK_Architect/LevelUpDiag_SemantiK_Architect',
                  'SemantiK_Architect/SemantiK_Architect', 'levelupdiag.py'),
     'kristal': ('Kristal', 'Kristal/KristalDiag', 'Kristal/Kristal-Framework', 'kristaldiag.py'),
@@ -174,7 +193,7 @@ def _selection(root, folder, step_id, mode):
     key = step_id.split('-', 1)[0] if step_id.startswith('orgo-') else step_id
     if key in OWNERS:
         base, target, entry = _owner_target(root, key)
-        if not entry.is_file() or (key != 'koali' and not target.is_dir()):
+        if not entry.is_file() or not target.is_dir():
             return None
     if step_id.startswith('orgo-'):
         npm = shutil.which('npm.cmd' if os.name == 'nt' else 'npm')
@@ -207,7 +226,7 @@ def _selection(root, folder, step_id, mode):
     if key == 'konnaxion':
         args = ['run', selected, '--target', str(target)]
     elif key == 'koali':
-        return [sys.executable, str(entry), 'run', selected], base, (base, base.parent)
+        args = ['--target', str(target), 'run', selected]
     else:
         args = ['--target', str(target), 'run', selected, '--jobs', '1']
     return [sys.executable, str(entry), *args], base, (base, target)
@@ -388,6 +407,9 @@ def _run_owner(root, folder, step_id, mode, activity):
     command, cwd, bases = launch
     if not _reviewed_command(step_id, command, cwd):
         return _result('BLOCKED', 'La sélection locale diffère du périmètre vérifié dans les snapshots.')
+    if step_id in {'koali', 'orgo', 'semantik'}:
+        if standard := _standard_runs(cwd, step_id):
+            bases = (*bases, standard)
     env = dict(os.environ, PYTHONIOENCODING='utf-8')
     if mode == 'approfondie' and step_id == 'orgo':
         _, source, _ = _owner_target(root, 'orgo')
@@ -459,7 +481,7 @@ def _run_owner(root, folder, step_id, mode, activity):
     return _result(verdict, 'Verdict du diagnostic propriétaire.', exit_code=exit_code, report=report)
 
 
-def _run_transversal(tool, root, mode, activity):
+def _run_transversal(tool, root, mode, activity, folder=None):
     from . import validation_hub
 
     result = validation_hub.validate(root, mode=mode, tool=tool, progress=lambda _: activity('Analyse transversale en cours.'))
@@ -469,7 +491,10 @@ def _run_transversal(tool, root, mode, activity):
         result['health'] = health
         result['summary'] = validation_hub.summarize(
             {'services': result['services']}, result['links'], health, mode)
-    report_dir = validation_hub.save_report(result, tool / REPORTS.parent / 'validations')
+    destination = tool / REPORTS.parent / 'validations'
+    if folder is not None and folder.parent != tool / REPORTS:
+        destination = folder / 'validations'
+    report_dir = validation_hub.save_report(result, destination)
     summary = result['summary']
     verdict = {'ECART': 'FAIL', 'PARTIEL': 'PARTIAL', 'CONDITIONNEL': 'PASS'}[summary['verdict']]
     if verdict == 'PASS' and mode == 'rapide' and (
@@ -485,15 +510,16 @@ def _run_transversal(tool, root, mode, activity):
                    health_issues=health_issues, missing_essentials=missing)
 
 
-def _worker(tool, root, folder, step_id, mode, world, authorized, activity):
+def _worker(tool, root, folder, step_id, mode, world, authorized, activity, *,
+            orgo_test_port=ik_e2e.DEFAULT_ORGO_TEST_PORT):
     if step_id.startswith('native-'):
         return native_validations.run(root, folder, step_id, mode, activity)
     if step_id == 'transversal':
-        return _run_transversal(tool, root, mode, activity)
+        return _run_transversal(tool, root, mode, activity, folder)
     if step_id == 'ik-preflight':
         try:
-            ports = ik_e2e._ports(root)
-            if ports != {'orgo-api': 21111, 'konnaxion-api': 21131}:
+            ports = ik_e2e._ports(root, orgo_test_port=orgo_test_port)
+            if ports != {'orgo-api': orgo_test_port, 'konnaxion-api': 21131}:
                 raise ValueError()
             checks = ik_e2e.runtime_checks(root, shutil.which('docker'), ports)
         except (OSError, ValueError, KeyError, TypeError):
@@ -505,7 +531,7 @@ def _worker(tool, root, folder, step_id, mode, world, authorized, activity):
             return _result('BLOCKED', 'World et autorisation nécessaires pour les écritures du parcours de test.')
         try:
             result = ik_e2e.run_e2e(root, tool, world_key=world, confirmation=ik_e2e.CONFIRM_PHRASE,
-                                    progress=activity)
+                                    progress=activity, orgo_test_port=orgo_test_port)
         except PermissionError as error:
             return _result('BLOCKED', str(error))
         verdict = result['verdict']
@@ -516,11 +542,13 @@ def _worker(tool, root, folder, step_id, mode, world, authorized, activity):
     return _run_owner(root, folder, step_id, mode, activity)
 
 
-def _execute(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify):
+def _execute(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify, *,
+             orgo_test_port=ik_e2e.DEFAULT_ORGO_TEST_PORT):
+    invoke = partial(_execute_worker, orgo_test_port=orgo_test_port)
     if mode != 'approfondie' or step.id != 'orgo':
-        return _execute_worker(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify)
+        return invoke(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify)
     try:
-        result = _execute_worker(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify)
+        result = invoke(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify)
     finally:
         warnings = orgo_validation_environment.cleanup(folder)
     if warnings:
@@ -529,7 +557,8 @@ def _execute(python, tool, root, folder, step, mode, world, authorized, timeout,
     return result
 
 
-def _execute_worker(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify):
+def _execute_worker(python, tool, root, folder, step, mode, world, authorized, timeout, cancel, notify, *,
+                    orgo_test_port=ik_e2e.DEFAULT_ORGO_TEST_PORT):
     result = None
 
     def receive(line):
@@ -545,7 +574,7 @@ def _execute_worker(python, tool, root, folder, step, mode, world, authorized, t
     try:
         code = stream_process(
             [str(python), '-u', '-m', __spec__.name, '_worker', str(root), str(folder),
-             step.id, mode, world, 'yes' if authorized else 'no'],
+             step.id, mode, world, 'yes' if authorized else 'no', str(orgo_test_port)],
             tool, receive, timeout=tick, cancel=cancel, owned=True)
         if code == 0 and result is not None:
             return result
@@ -586,7 +615,7 @@ def _campaign_verdict(results):
 
 
 def _run(tool, root, mode, *, world='', authorized=False, python=None, cancel=None,
-        notify=None, execute=None, budget=None):
+         notify=None, execute=None, budget=None, orgo_test_port=ik_e2e.DEFAULT_ORGO_TEST_PORT):
     tool, root = Path(tool).resolve(), Path(root).resolve()
     if not root.is_dir():
         raise ValueError('Racine kOA introuvable.')
@@ -596,18 +625,20 @@ def _run(tool, root, mode, *, world='', authorized=False, python=None, cancel=No
         raise ValueError('Plan vide, dupliqué ou dépendance manquante.')
     cancel = cancel if cancel is not None else Event()
     notify = notify if notify is not None else lambda *_: None
-    execute = execute if execute is not None else _execute
+    if orgo_test_port not in ik_e2e.ORGO_TEST_PORTS:
+        raise ValueError('Port Orgo de test non pris en charge.')
+    execute = execute if execute is not None else partial(_execute, orgo_test_port=orgo_test_port)
     budget = BUDGETS[mode] if budget is None else budget
     if budget <= 0:
         raise ValueError('Budget de campagne invalide.')
     started = time.monotonic()
     deadline = started + budget
-    folder = tool / REPORTS / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8])
+    folder = _report_runs(tool) / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '-' + uuid.uuid4().hex[:8])
     folder.mkdir(parents=True)
     hardware = HardwareProfile(root, folder)
     pending = {step.id: step for step in steps}
     active, results, start_times = {}, {}, {}
-    summary = {'schema': SCHEMA, 'mode': mode, 'started_at_utc': _now(), 'root': str(root),
+    summary = {'schema': SCHEMA, 'run_id': folder.name, 'mode': mode, 'started_at_utc': _now(), 'root': str(root),
                'budget_seconds': budget, 'plan': [asdict(step) for step in steps],
                'verdict': 'IN_PROGRESS', 'results': results}
 
@@ -726,7 +757,7 @@ def describe(tool, root, mode, step_id):
 
 
 def history(tool):
-    for path in sorted((Path(tool) / REPORTS).glob('*/summary.json'), reverse=True)[:100]:
+    for path in sorted(_report_runs(tool).glob('*/summary.json'), reverse=True)[:100]:
         try:
             if path.stat().st_size <= 2_000_000:
                 summary = json.loads(path.read_text(encoding='utf-8'))
@@ -743,6 +774,8 @@ def cli(argv=None):
     parser.add_argument('--plan', action='store_true')
     parser.add_argument('--world', default='')
     parser.add_argument('--confirm-e2e', choices=[ik_e2e.CONFIRM_PHRASE])
+    parser.add_argument('--orgo-test-port', type=int, choices=ik_e2e.ORGO_TEST_PORTS,
+                        default=ik_e2e.DEFAULT_ORGO_TEST_PORT)
     args = parser.parse_args(argv)
     tool = Path(__file__).resolve().parents[1]
     if args.plan:
@@ -756,6 +789,7 @@ def cli(argv=None):
     try:
         summary, report = run(tool, args.root, args.mode, world=args.world,
                               authorized=args.confirm_e2e is not None, cancel=cancel,
+                              orgo_test_port=args.orgo_test_port,
                               notify=lambda kind, key, data: print(f'{kind} {key}', flush=True))
     except (OSError, ValueError, RuntimeError) as error:
         parser.error(str(error))
@@ -770,15 +804,16 @@ def cli(argv=None):
 def _worker_cli(argv):
     if sys.stdin.buffer.readline().strip() != b'START':
         return 2
-    root, folder, step_id, mode, world, authorized = argv
+    root, folder, step_id, mode, world, authorized, *ports = argv
     tool = Path(__file__).resolve().parents[1]
 
     def emit(kind, result):
         print('CAMPAGNE=' + json.dumps([kind, result]), flush=True)
 
     try:
+        orgo_test_port = int(ports[0]) if ports else ik_e2e.DEFAULT_ORGO_TEST_PORT
         result = _worker(tool, Path(root), Path(folder), step_id, mode, world, authorized == 'yes',
-                         lambda detail: emit('activity', detail))
+                         lambda detail: emit('activity', detail), orgo_test_port=orgo_test_port)
     except (OSError, ValueError, KeyError, RuntimeError) as error:
         result = _result('ERROR', f'Contrôle interrompu ({type(error).__name__}).')
     emit('done', result)

@@ -29,7 +29,7 @@ NODE_COMMANDS = {
     'native-konstellation-security': ['scripts/check-frontend-security.mjs'],
     'native-konstellation-svelte': ['scripts/check-svelte-structure.mjs'],
     'native-konstellation-docs': ['scripts/check-docs.mjs'],
-    'native-konstellation-build': ['node_modules/astro/astro.js', 'build'],
+    'native-konstellation-build': ['node_modules/astro/bin/astro.mjs', 'build'],
     'native-wormhole-tests': ['--test', '--test-reporter=tap', 'masks/catalog.test.js',
                               'masks/visibility.test.js', 'wayfinder.test.js', 'journeys.test.js'],
     'native-workflow-tests': ['--test', '--test-reporter=tap', 'tests/*.test.js'],

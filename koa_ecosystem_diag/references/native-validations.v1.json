@@ -555,10 +555,10 @@
       "label": "Konstellation — build Astro local",
       "kind": "node",
       "args": [
-        "node_modules/astro/astro.js",
+        "node_modules/astro/bin/astro.mjs",
         "build"
       ],
-      "required": "node_modules/astro/astro.js",
+      "required": "node_modules/astro/bin/astro.mjs",
       "timeout": 300,
       "modes": [
         "approfondie"

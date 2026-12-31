@@ -25,10 +25,11 @@ def uint(v):
     require(type(v) is int and 0 <= v <= 10_000_000, 'Invalid counter')
     return v
 
-def observe(owner, rid):
+def observe(owner, rid, *, runs_root=None):
     require(owner in SOURCES and RUN.fullmatch(rid), 'Unknown owner/run')
     root, cli, control, standards, target = SOURCES[owner]
-    run = root/control/'runs'/rid
+    reports = root/control/'runs' if runs_root is None else Path(runs_root)
+    run = reports/rid
     summary = run/'summary.json'
     # Check byte identity before/after owner verification (local trusted executable).
     env = load(run/'integrity.json')
@@ -54,16 +55,25 @@ def observe(owner, rid):
         levels.append({'id':lid,'verdict':entry['verdict'],'sha256':files[rel]})
         report=load(run/rel)
         for finding in report['findings']:
-            ev=finding.get('evidence',{})
+            ev=finding.get('evidence') or {}
             if owner=='diK' and s['selection']=='local' and finding['id']=='dik.tests.D14':
-                counts=ev['counts']; metrics={k:uint(counts[k]) for k in ('passed','failures','errors','skipped','subtests_passed','subtests_failed','tests')}
-                require(metrics['tests']>=sum(metrics[k] for k in ('passed','failures','errors','skipped')), 'Invalid test counts')
-                metrics['exit_code']=uint(ev['exit_code'])
+                counts=ev.get('counts')
+                if counts is not None:
+                    metrics.update({k:uint(counts[k]) for k in ('passed','failures','errors','skipped','subtests_passed','subtests_failed','tests')})
+                    require(metrics['tests']>=sum(metrics[k] for k in ('passed','failures','errors','skipped')), 'Invalid test counts')
+                if ev.get('exit_code') is not None:
+                    metrics['exit_code']=uint(ev['exit_code'])
+                if finding['verdict'] in {'PASS','WARN'}:
+                    require(counts is not None and 'exit_code' in metrics, 'Missing diK test result')
             if owner=='Daat' and finding['id']=='daat.bridge.catalog':
                 metrics.update({k:uint(ev[k]) for k in ('profiles','families','official_documented_routes')})
                 metrics['not_certified']=uint(ev['connector_states']['not_certified'])
             if owner=='Daat' and finding['id'] in {'daat.tests.daat-pytest','daat.tests.daat-contracts','daat.tests.daat-links'}:
-                metrics[finding['id'].split('daat-')[-1]+'_exit_code']=uint(ev['exit_code'])
+                code = ev.get('exit_code')
+                if code is not None:
+                    metrics[finding['id'].split('daat-')[-1]+'_exit_code']=uint(code)
+                elif finding['verdict'] == 'PASS':
+                    raise ValueError('Missing Daat test exit code')
     return {'owner':owner,'run_id':rid,'selection':s['selection'],'version':s['standard_version'],'ended_at':end.isoformat(),'verdict':s['verdict'],'levels':levels,'metrics':metrics,'summary_sha256':files['summary.json'],'verification':'owner_verifier_local_consistency'}
 
 def main():

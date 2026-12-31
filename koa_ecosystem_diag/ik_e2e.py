@@ -466,7 +466,9 @@ def _observations(lines: list[str]) -> dict:
     if not isinstance(record, dict):
         raise ValueError('Observation IK invalide.')
     correlation = record.get('correlation_id')
-    if not isinstance(correlation, str) or not re.fullmatch(r'[a-zA-Z0-9:_-]{1,128}', correlation):
+    if not isinstance(correlation, str) or not re.fullmatch(
+        r'(?:[a-zA-Z0-9:_-]{1,128}|decision\.v2\.[0-9a-f]{64})', correlation
+    ):
         raise ValueError('Corrélation IK invalide.')
     times = {}
     for hop, allowed in (('decision', ('accepted', 'succeeded')), ('impact', ('succeeded',))):

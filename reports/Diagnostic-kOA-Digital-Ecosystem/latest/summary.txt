@@ -1,5 +1,5 @@
 Diagnostic du kOA Digital Ecosystem - validation-integrale
-Run: 20261230T230659Z-59f93e82
+Run: 20261231T003553Z-f5ddb655
 Verdict: PARTIAL
 Racine: C:\mycode
 

@@ -38,6 +38,8 @@ The E2E summary retains the exit code, script digest, PASS marker and optional h
 
 See preserved [`GUIDE-E2E-V570.md`](../../GUIDE-E2E-V570.md) for the exact version-specific original procedure and its safeguards.
 
+Observation validation recognizes the Konnaxion World-scoped correlation format `decision.v2.<64 lowercase hex digits>` alongside legacy tokens. The report retains the existing correlation hash prefix and omits the raw identifier. Receipt status and timestamp ordering are still validated.
+
 ### Dated Fakeplant evidence
 
 On 30 December 2026, guarded run `20261230T191401Z-d98d1d` recorded exit code 0 and the owner-kit `PASS` marker for `fp-electromecanique-informatique`, on Orgo test `21117` and Konnaxion test `21131`. Orgo principal kept serving on `21111`. The private summary recorded the detailed observations as `ABSENTES`. The available evidence establishes the result of the isolated kit for that run. It does not supply the missing observations or qualify the wider deployment.

@@ -1,0 +1,197 @@
+{
+  "schema": "koa.diag.ecosystem.campaign.v1",
+  "mode": "rapide",
+  "started_at_utc": "2026-12-30T23:40:32.624877+00:00",
+  "root": "C:\\mycode",
+  "budget_seconds": 120,
+  "plan": [
+    {
+      "id": "transversal",
+      "owner": "kOADiag",
+      "label": "Ports C0 et santé des services essentiels",
+      "timeout": 105,
+      "resources": [],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    },
+    {
+      "id": "ik-preflight",
+      "owner": "Précontrôle IK",
+      "label": "Configuration Docker et authentification IK",
+      "timeout": 60,
+      "resources": [
+        "orgo-db",
+        "kx-db"
+      ],
+      "after": [],
+      "boundaries": [],
+      "blocked": ""
+    }
+  ],
+  "verdict": "PARTIAL",
+  "results": {
+    "ik-preflight": {
+      "verdict": "BLOCKED",
+      "detail": "Précontrôle technique, sans transaction.",
+      "source": "execution",
+      "checks": [
+        {
+          "id": "docker_orgo",
+          "status": "BLOCKED",
+          "detail": "API ou worker orgo-ik-test, PostgreSQL de test ou publication C0 indisponible"
+        },
+        {
+          "id": "docker_konnaxion",
+          "status": "PASS",
+          "detail": "Django, Celery et PostgreSQL E2E détectés"
+        },
+        {
+          "id": "bases_docker",
+          "status": "PASS",
+          "detail": "Cibles Docker conformes : orgo_test et konnaxion_e2e"
+        },
+        {
+          "id": "env_konnaxion",
+          "status": "PASS",
+          "detail": "Jeton local et organisation chargés dans Django et Celery"
+        },
+        {
+          "id": "jeton_orgo",
+          "status": "BLOCKED",
+          "detail": "Jeton machine, organisation ou droits IK non confirmés par Orgo"
+        },
+        {
+          "id": "workflow_orgo",
+          "status": "PASS",
+          "detail": "Workflow et label IK configurés"
+        },
+        {
+          "id": "route_orgo_vers_konnaxion",
+          "status": "PASS",
+          "detail": "Route de retour effective conforme à C0"
+        },
+        {
+          "id": "jeton_retour",
+          "status": "PASS",
+          "detail": "Jeton de retour identique côté worker et Django"
+        },
+        {
+          "id": "organisation_retour",
+          "status": "PASS",
+          "detail": "Retour restreint à l’organisation de test"
+        },
+        {
+          "id": "route_konnaxion_vers_orgo",
+          "status": "BLOCKED",
+          "detail": "Route de test absente, différente ou refusée par le filtre Konnaxion"
+        }
+      ],
+      "elapsed_seconds": 1.02,
+      "finished_at_utc": "2026-12-30T23:40:33.648534+00:00"
+    },
+    "transversal": {
+      "verdict": "PARTIAL",
+      "detail": "Ports, santé et couverture inter-applications.",
+      "source": "execution",
+      "report": {
+        "path": "C:\\mycode\\kOA_Digital_Ecosystem\\kOADiag\\reports\\Diagnostic-kOA-Digital-Ecosystem\\validations\\20261230T234037Z-e86682\\validation.json"
+      },
+      "coverage": {
+        "domaines": {
+          "services_essentiels": "PARTIAL",
+          "sante_http": "PARTIAL",
+          "connexions": "PARTIAL",
+          "preuves_levelup": "NON_EXECUTEES",
+          "interaction_kernel_e2e": "NON_EXECUTE"
+        },
+        "mode": "rapide",
+        "verdict": "PARTIEL",
+        "port_count": 22,
+        "services_accessibles": 13,
+        "services_essentiels_accessibles": 4,
+        "services_essentiels_total": 5,
+        "services_essentiels_absents_registre": [],
+        "services_essentiels_indisponibles": [
+          "orgo-web"
+        ],
+        "sondes_essentielles_incompletes": [
+          "orgo-web"
+        ],
+        "services_non_demarras": 9,
+        "anomalies_identite": 0,
+        "erreurs_sante": 0,
+        "liaisons_declarees": 6,
+        "liaisons_extremites_accessibles": 4,
+        "transactions_e2e_executees": 0,
+        "precision": "Absence de service ≠ panne si le composant est volontairement arrêté. Aucun échange métier, agent distant ni authentification n’a été testé."
+      },
+      "health_issues": [],
+      "missing_essentials": [
+        "orgo-web"
+      ],
+      "elapsed_seconds": 4.54,
+      "finished_at_utc": "2026-12-30T23:40:37.167237+00:00"
+    }
+  },
+  "hardware": {
+    "schema": "koa.diag.hardware-profile.v1",
+    "scope": "whole_system",
+    "started_at_utc": "2026-12-30T23:40:32.621558+00:00",
+    "elapsed_seconds": 4.55,
+    "sample_interval_seconds": 1.0,
+    "sample_count": 6,
+    "host": {
+      "platform": "win32",
+      "architecture": "AMD64",
+      "logical_processors": 16
+    },
+    "cpu": {
+      "observations": 5,
+      "average_percent": 92.9,
+      "peak_percent": 99.9,
+      "headroom_at_peak_percent": 0.1
+    },
+    "memory": {
+      "baseline_used_bytes": 18757488640,
+      "total_bytes": 25131421696,
+      "peak_used_bytes": 19659722752,
+      "minimum_available_bytes": 5471698944,
+      "increase_over_baseline_bytes": 902234112
+    },
+    "storage": {
+      "repositories": {
+        "total_bytes": 999263191040,
+        "baseline_free_bytes": 54008270848,
+        "minimum_free_bytes": 54002081792,
+        "final_free_bytes": 54002081792,
+        "largest_free_space_drop_bytes": 6189056
+      },
+      "reports": {
+        "total_bytes": 999263191040,
+        "baseline_free_bytes": 54008270848,
+        "minimum_free_bytes": 54002081792,
+        "final_free_bytes": 54002081792,
+        "largest_free_space_drop_bytes": 6189056
+      }
+    }
+  },
+  "execution_coverage": {
+    "planned": 2,
+    "pending_by_design": [],
+    "executable": 2,
+    "passed_executable": 0,
+    "executable_not_passed": [
+      "transversal",
+      "ik-preflight"
+    ],
+    "missing_results": [],
+    "global_certified": false
+  },
+  "ended_at_utc": "2026-12-30T23:40:37.172462+00:00",
+  "elapsed_seconds": 4.62,
+  "owners": {
+    "kOADiag": "PARTIAL",
+    "Précontrôle IK": "PARTIAL"
+  }
+}

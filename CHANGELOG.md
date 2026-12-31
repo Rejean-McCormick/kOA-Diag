@@ -1,5 +1,23 @@
 # Change log — current reading layer
 
+## Unreleased — Desktop appearance
+
+- Apply the Facet palette to the main diagnostic shell. Use the same PNG rendering of the kOA mark for the Wormhole shortcut and window icon.
+
+## Unreleased — Private diagnostic output layout
+
+- Add an opt-in shared directory for local campaign and owner reports. Select the active Koali Spaces repository explicitly.
+- Verify Daat and diK reports from the shared output directory with their installed owner verifiers during central collection.
+- Preserve verified blocked test observations when no test counts or exit code were recorded.
+
+## Unreleased — Fakeplant observation correlation
+
+- Accept the exact World-scoped Konnaxion decision correlation format in Fakeplant observations and retain only its hash prefix in the diagnostic report.
+
+## Unreleased — Konstellation build
+
+- Invoke Konstellation's installed Astro 7 CLI from its fixed executable path.
+
 ## Unreleased — Windows Git test fixtures
 
 - Preserve the complete test environment, including empty Git configuration values, when running Git commands in temporary alignment fixtures.

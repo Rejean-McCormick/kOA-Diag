@@ -42,8 +42,39 @@ class CampaignTests(unittest.TestCase):
                 for fragment in fragments:
                     self.assertIn(fragment, args)
                 self.assertTrue(directory.is_dir())
+            args, _, _ = campaign._selection(root, root, 'koali', 'approfondie')
+            self.assertEqual(args[args.index('--target') + 1],
+                             str(root / 'kOA-Linux/koali-spaces'))
             args, _, _ = campaign._selection(root, root, 'kristal', 'intermediaire')
             self.assertEqual(args[2:4], ['run-level', 'K32'])
+
+    def test_private_campaign_layout_preserves_the_legacy_default(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            tool = root / 'tool'
+            output = root / 'diagnostics'
+            output.mkdir()
+            with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': ''}):
+                self.assertEqual(campaign._report_runs(tool), tool / campaign.REPORTS)
+            with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': str(output)}):
+                self.assertEqual(campaign._report_runs(tool), output / 'koadiag' / 'runs')
+                self.assertEqual(campaign._standard_runs(tool, 'koali'), output / 'koali' / 'runs')
+            with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': 'relative'}):
+                with self.assertRaisesRegex(ValueError, 'private absolute directory'):
+                    campaign._report_runs(tool)
+
+    def test_dedicated_ik_preflight_uses_the_selected_port_without_transaction(self):
+        root = Path('.')
+        ports = {'orgo-api': 21117, 'konnaxion-api': 21131}
+        with patch.object(ik_e2e, '_ports', return_value=ports) as resolve, \
+             patch.object(ik_e2e, 'runtime_checks', return_value=[{'status': 'PASS'}]) as checks, \
+             patch.object(ik_e2e, 'run_e2e') as transaction:
+            result = campaign._worker(root, root, root, 'ik-preflight', 'rapide',
+                                      '', False, lambda _: None, orgo_test_port=21117)
+        self.assertEqual(result['verdict'], 'PASS')
+        resolve.assert_called_once_with(root, orgo_test_port=21117)
+        self.assertEqual(checks.call_args.args[2], ports)
+        transaction.assert_not_called()
 
     def test_owner_campaign_drift_does_not_silently_enable_browser(self):
         with TemporaryDirectory() as directory:

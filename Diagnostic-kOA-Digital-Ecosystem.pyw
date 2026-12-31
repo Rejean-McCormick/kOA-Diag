@@ -25,7 +25,7 @@ from koa_ecosystem_diag.hub_session import launch_validation, ValidationCancelle
 from koa_ecosystem_diag.evidence_adapters import load as load_evidence
 
 HERE=Path(__file__).resolve().parent
-BRAND='#1E6864';BRAND_DARK='#154f4c';BRAND_DEEP='#0f3c3a';BRAND_SOFT='#dfeeee';BRAND_ACCENT='#7dc9c5';BG='#f3f7f6';INK='#173338';MUTED='#5e7476'
+BRAND='#1E6864';BRAND_DARK='#195B57';BRAND_DEEP='#23282A';BRAND_SOFT='#E1ECE8';BRAND_ACCENT='#87D8CF';BG='#ECECEA';INK='#212728';MUTED='#555F61'
 GREEN='#178755';RED='#c12f39';AMBER='#b06b0c';GREY='#6f8295';WHITE='#ffffff'
 
 
@@ -51,7 +51,6 @@ def alignment_activity(app):
 def _wormhole_button(parent, logo=None):
     """Open the ecosystem navigator without sending diagnostic data."""
     import webbrowser
-    from tkinter import PhotoImage, TclError
 
     def open_wormhole():
         url = "http://127.0.0.1:47653/"
@@ -64,40 +63,13 @@ def _wormhole_button(parent, logo=None):
 
     button = tk.Button(
         parent, text="Ouvrir Wormhole", command=open_wormhole, takefocus=True,
-        bg=BRAND_DEEP, fg="white", activebackground=BRAND_DARK, activeforeground="white",
-        relief="flat", bd=0, padx=2, pady=0, cursor="hand2", font=("Segoe UI", 10),
+        bg="#FAFAF8", fg=INK, activebackground=BRAND_SOFT, activeforeground=INK,
+        relief="flat", bd=0, padx=8, pady=3, cursor="hand2", font=("Segoe UI", 10),
         highlightthickness=2, highlightcolor=BRAND_ACCENT, highlightbackground=BRAND_DEEP,
     )
     if logo is not None:
         button.configure(image=logo, compound="left")
         button.wormhole_logo = logo
-    else:
-        # Embedded UCKK symbol keeps the launcher independent of the working directory.
-        symbol = (
-            "iVBORw0KGgoAAAANSUhEUgAAAFAAAAAjCAYAAAADp43CAAADlUlEQVR42u3aTWhdRRQH8N+LsdUmad"
-            "poq6BFEKv1WyjqQszGlVgFFd2IuFRxJdiiIEa0KH7iIlQLZuFCXAgu/ADxA1z4sQmKWqs1G6HSNrXY"
-            "hpi+fkiOizePTi+RxOTde5+QP1zenPtmztzzv2dmzpy5jYjQQazEKF7Ht7oHN2MQH3ZacaPDBA5gP/"
-            "bhOhztAvLOxc84gKs7rbynw/qm8So24pku8b6XEok7ylDeaQ+EfkxgPYbxVY3kDeMLTOJiNLvdA+Ev"
-            "bE+638RZNZG3Am+ggRfLIA9ERBnXmRGxJ1p4tqQ+5rtGUv8HI6KvrH7KNODuZMDJiNhcMXkbI6KZ+t"
-            "9WZl9lzIE5vsRN+B7X42QFQ7eBT3ELDqW5b7qsznpKNuYxBK7F1ormvgcSee0VeLrUt1WyB8J7uBPH"
-            "sRk/ldjXEH7Buiq8rwoPhMfT0F2JMZxRYl8vJ/Iq8b4yV+HitSNO4dGS+hiOiNnUxx8RMVCFbVURuD"
-            "4ippJxMxFxSYf1r4iI3dlL2lrVit9T0cR+MG3xYFUKsBsd1P8ELk/lQymZUQ0qjM36I2J/5iUPdUjv"
-            "pVnMV6n3VTmE29eDmaFTEbFhifoaEfFZpnOyzF1HnUO4jTHsTuXVaa+6FNyXxXzSnnemUotq2KPeFq"
-            "fj/kXqGUoe18a+iFhVtT1VeyB8hE8y+TWctwg9L6SUWRvP1ZHArWInMheuSSn/dlD9Lu79D+1vxNfZ"
-            "RmBvSuIer9qQOjwQfsBbmXwP7lpg217sLDz79jrIq9MDpWE7kc5RpDOLK/HnAraGz2fyb7gMJ+owoi"
-            "4PlNLsr2Ty+QV5LlyEJwv3nq6LvLo9EM7GHmzI7t2Kj/+l/gfYkskTuAJ/12VAnR4onVM8Vbi3MxvW"
-            "CvPklsK9kTrJqysOLF49ETFeiA1HC3VWR8TvhTq7Uttan79uD4TZlLnO8bDWkWQe410wh/fN1v3wdc"
-            "+BOd7H7Zn8q9bXDVfhm0Ii9ruU3Y5lAk9hE35McV4bu1K4s65Q9460oFgm8HSM4pF56ozjhm7wvm5Y"
-            "hYv4fAF1xruFvE574CD6tL6NGcCaTO7H2oK8Jiv3p/YXan2SMR8OpMTBkRQKtctHkzyl9YlJU+tgaT"
-            "r9N5P+axbaN5dCYEPr3PacZGBfgYC2PJgMzeWcsP87DuNYIvNw+j2WlZsFwifxTm8KB0YsY+0i2gz1"
-            "4u200tU9H55QdTZ56buosX8ARZxhwJ2Z4icAAAAASUVORK5CYII="
-        )
-        try:
-            button.wormhole_logo = PhotoImage(master=button, data=symbol)
-        except TclError:
-            button.configure(text="kOA · Ouvrir Wormhole")
-        else:
-            button.configure(image=button.wormhole_logo, compound="left")
 
     def on_return(_event):
         button.invoke()
@@ -113,7 +85,7 @@ class App(tk.Tk):
         self.title(f'Diagnostic du kOA Digital Ecosystem  |  v{VERSION}')
         self.geometry('1440x900');self.minsize(1040,650)
         self.configure(bg=BG)
-        self.logo_image=None;self.icon_image=None
+        self.logo_image=None
         self.theme()
         self.load_brand_assets()
         self.q=queue.Queue();self.process=None;self.running=False;self.run_root=None
@@ -144,17 +116,13 @@ class App(tk.Tk):
         owned_after(self, 160, self.refresh_ports_catalog)
 
     def load_brand_assets(self):
-        assets=HERE/'assets'
-        # White mark is legible on dark brand header; brand-colored variant is
-        # reserved for the native window icon. Keep refs alive for Tkinter.
-        for path,attribute in ((assets/'uckk-logo-header.png','logo_image'),
-                               (assets/'uckk-logo-64.png','icon_image')):
-            try:
-                if path.is_file():setattr(self,attribute,tk.PhotoImage(file=str(path)))
-            except (tk.TclError,OSError):pass
-        if self.icon_image is not None:
-            try:self.iconphoto(True,self.icon_image)
-            except tk.TclError:pass
+        # Tk uses a PNG rendering of assets/uckk-logo.svg in both locations.
+        path = HERE / 'assets' / 'uckk-logo-64.png'
+        try:
+            self.logo_image = tk.PhotoImage(master=self, file=str(path))
+            self.iconphoto(True, self.logo_image)
+        except tk.TclError:
+            pass
 
     def theme(self):
         s=ttk.Style(self)
@@ -179,10 +147,7 @@ class App(tk.Tk):
     def make_ui(self):
         head=tk.Frame(self,bg=BRAND_DEEP,height=68);head.pack(fill='x');head.pack_propagate(False)
         brand=tk.Frame(head,bg=BRAND_DEEP);brand.pack(side='left',fill='y',padx=(14,12),pady=8)
-        self.small_logo = None
-        if self.logo_image is not None:
-            self.small_logo = self.logo_image.subsample(max(1, (self.logo_image.height()+43)//44))
-        _wormhole_button(brand, self.small_logo).pack(side="left", padx=(0, 12))
+        _wormhole_button(brand, self.logo_image).pack(side="left", padx=(0, 12))
         b=tk.Frame(brand,bg=BRAND_DEEP);b.pack(side='left',fill='y')
         tk.Label(b,text='DIAGNOSTIC DU kOA DIGITAL ECOSYSTEM',bg=BRAND_DEEP,fg='white',font=('Segoe UI',15,'bold')).pack(anchor='w')
         tk.Label(b,text='Validation des applications et des parcours métier',

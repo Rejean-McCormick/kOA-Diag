@@ -259,6 +259,7 @@ class NativeValidationTests(TestCase):
         out['node_json']=['{"problems": ["error"]}']
         self.assertEqual(native._interpret(row,0,out)['verdict'],'FAIL')
         row=native.lookup('native-konstellation-build');out={'counts':{}}
+        self.assertEqual(row['required'],'node_modules/astro/bin/astro.mjs')
         self.assertEqual(native._interpret(row,0,out)['verdict'],'PARTIAL')
         native._parse(row,'[build] Complete!',out)
         self.assertEqual(native._interpret(row,0,out)['verdict'],'PASS')

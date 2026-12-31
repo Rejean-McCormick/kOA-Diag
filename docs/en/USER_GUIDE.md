@@ -4,6 +4,8 @@ For the minimal day-to-day process use [the operating runbook](../ai/OPERATIONS.
 
 The English names below describe the current French UI. The left navigation is persistent; switching views is not permission to scan or execute tests.
 
+The kOA mark in the desktop header opens the local Wormhole navigator. The same PNG rendering is used as the window icon.
+
 | Access | Use |
 |---|---|
 | Overview (Vue d’ensemble) | Verify/read the latest local archive; refresh archives, open its folder or historical matrix. Date and historical context are explicit. |

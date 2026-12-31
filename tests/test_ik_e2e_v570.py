@@ -205,6 +205,24 @@ class IkE2ETests(unittest.TestCase):
                 with self.assertRaises(PermissionError):
                     ik.run_e2e(root,tool,world_key='koadiag-test',confirmation='')
 
+    def test_observations_accept_the_exact_owner_world_correlation(self):
+        correlation = 'decision.v2.' + 'a' * 64
+        record = {'correlation_id': correlation, 'decision_status': 'accepted',
+                  'impact_status': 'succeeded'}
+        for hop in ('decision', 'impact'):
+            record[hop + '_id'] = self.org_id
+            for phase in ('sent', 'received', 'response'):
+                record[f'{hop}_{phase}'] = '2026-12-30T23:24:00Z'
+
+        result = ik._observations([ik.OBS_PREFIX + json.dumps(record)])
+        self.assertEqual(result['status'], 'METADONNEES_PRESENTES')
+        self.assertNotIn(correlation, json.dumps(result))
+        for invalid in (correlation[:-1], correlation + '.extra', 'other.v2.' + 'a' * 64):
+            with self.subTest(correlation=invalid):
+                record['correlation_id'] = invalid
+                with self.assertRaisesRegex(ValueError, 'Corrélation IK invalide'):
+                    ik._observations([ik.OBS_PREFIX + json.dumps(record)])
+
     def test_blocked_preflight_prevents_execution(self):
         with TemporaryDirectory() as d:
             root=Path(d);tool=root/'tool';tool.mkdir();self._setup(root,tool)

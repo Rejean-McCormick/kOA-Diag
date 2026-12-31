@@ -22,6 +22,14 @@ Development, intermediate and deep plans include the local Wormhole and Workflow
 
 Intermediate and deep plans issue a local HEAD request to the installed Wormhole endpoint at `http://127.0.0.1:47653/`. The check reports when the endpoint is unavailable, returns an error, or declares an HTML fingerprint different from the current checkout. A matching declared fingerprint records local launcher evidence for the tested version.
 
+The deep Konstellation build invokes the installed Astro 7 CLI at `node_modules/astro/bin/astro.mjs`. It requires the owner's local dependencies.
+
+Set `KOA_DIAGNOSTICS_ROOT` to an existing private, absolute directory outside the checkouts to opt into the shared local layout. kOADiag writes new campaigns to `<root>/koadiag/runs/<UTC run ID>/`. Compatible owner diagnostics still execute their own commands and write under their own application key. Koali campaigns explicitly select the active `koali-spaces` checkout. The existing campaign lock covers both layouts.
+
+The central `Diagnostics.cmd collect` command checks Daat and diK reports in both layouts. It uses the installed owner verifier and selects the most recent verified run for each diagnostic selection.
+
+Use `--orgo-test-port 21117` for preflight against the dedicated Fakeplant Orgo API. The transversal inventory still checks the registered C0 services. The transaction retains its separate World, attestation and explicit confirmation requirements.
+
 The manual plans include Akor’s owner suite for offline review and synthetic handoffs and Kor’s owner contract checks. The focused Kor service and binding tests use the installed owner environment and require its test dependencies. The intermediate and deep plans separately query Kor’s local `/health/orgo` readiness endpoint. Passing requires HTTP 200 and an explicit authenticated Orgo readiness result. The check initiates no business action or device notification. These plans also invoke Akor’s `--verify-tandem` offline cross-repository review, which asks the current Orgo Worlds and Orgo checkouts to inspect a synthetic plan. Neither Akor check requires a running service.
 
 Stop requests cancel the owned campaign processes; completed writes are not undone. Check final `summary.json`, bounded logs and `native-*.json` in the displayed campaign folder under `reports/Diagnostic-kOA-Digital-Ecosystem/campagnes/`. A cancelled run may lack a final report. Campaign CLI exit codes: 0 PASS, 10 PARTIAL, 20 FAIL; the older LevelUpDiag CLI has different codes. Inspect each step, including skipped/blocked controls. Do not run another campaign concurrently. A8 targeted native tests use their own allowlist, review digest and cancellation controls, distinct from broad Validation campaigns.
