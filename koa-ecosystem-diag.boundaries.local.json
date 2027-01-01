@@ -1,6 +1,6 @@
 {
   "schema": "koa.ecosystem-boundary-registry/v1",
-  "updated_at": "2026-12-31T23:00:22+00:00",
+  "updated_at": "2027-01-01T00:36:07+00:00",
   "relations": [
     {
       "boundary_key": "61589c3f4c66289e005c",
@@ -202,23 +202,24 @@
       "source_repo": "diK",
       "target_repo": "Kristalizer",
       "contract": "dik-kristalizer-owner-boundary",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Intégration candidate diK et Kristalizer. Accord bilatéral de version et transfert à vérifier.",
+      "comment": "Transfert de fichiers locaux. Le projet de démonstration diK fournit un catalogue lu par Kristalizer. Deux candidats restent soumis à revue. La proposition d’intégration C0 reste ouverte au catalogue.",
       "last_qualification": "CANDIDAT_OU_BLOQUE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-31T22:56:48+00:00",
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/dik-kristalizer/README.md"
       ],
-      "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "qualification_basis": "OUTSIDE_ACTIVE_SERVICE_SCOPE",
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "1149b3515c9f26c0af9b",
@@ -963,23 +964,25 @@
       "source_repo": "Kontexte",
       "target_repo": "Orgo",
       "contract": "",
-      "review_status": "UNREVIEWED",
-      "required": null,
-      "protocol": "",
+      "review_status": "APPROVED",
+      "required": false,
+      "protocol": "OTHER",
       "method": "",
       "route": "",
-      "audit_repo_identity": "",
-      "comment": "Test réel sur PGlite isolé. Quatre lectures, deux transitions, deux reçus, rejeu sans doublon et quatre refus. Le contrat d’échange et les observations bilatérales pour chaque mode restent à établir.",
+      "audit_repo_identity": "Rejean-McCormick/Orgo",
+      "comment": "Amorçage synthétique orgo.scenario.v1 uniquement. Import du scénario fourni puis du scénario généré par la CLI. Chaque essai crée un dossier, une tâche de préparation et deux reçus, sans doublon au rejeu. Les observateurs sont externes.",
       "last_qualification": "INDICES_STATIQUES",
       "observed": true,
       "event_channel": "",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
-      "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
+      "qualification_basis": "LOCAL_SIMULATION_ONLY",
       "runtime_proven": false,
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
-      "reviewed_at": "2026-12-31T22:56:48+00:00"
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "previous_review_status": "UNREVIEWED",
+      "audit_identity_scope": "target_repo"
     },
     {
       "boundary_key": "b418d002016ef3973aef",
@@ -1043,17 +1046,17 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/kOA-Linux-Koali",
-      "comment": "La référence v5 du Framework et le profil Linux 1.0.0 diffèrent. Le manifeste brut est refusé. Le paquet, son admission et les reçus restent à vérifier.",
+      "comment": "Simulation de livraison du candidat. CLI et fichier autonome, bibliothèque et flux intégré. Enveloppe de test 1.0.0, politique locale simulée, deux reçus Audit vérifiés par mode. Le manifeste brut est refusé et la confiance bloque l’activation.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-31T22:56:48+00:00",
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/status/current.md"
       ],
-      "qualification_basis": "DOCUMENTARY_EXPECTATION_ONLY",
+      "qualification_basis": "LOCAL_SIMULATION_ONLY",
       "runtime_proven": false,
       "audit_identity_scope": "target_repo"
     },
@@ -1547,47 +1550,49 @@
       "source_repo": "Orgo",
       "target_repo": "Konnaxion",
       "contract": "knowledge.distribution.request/1.0.0",
-      "review_status": "UNREVIEWED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "IK",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Le profil de distribution est épinglé. Le gestionnaire actif, le mandat et les reçus restent à établir.",
+      "comment": "Profil au catalogue IK, hors des trois profils adoptés du tandem. Orgo ne produit pas cette commande et Konnaxion refuse son admission. Les tests de validation de l’enveloppe sont conservés.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md"
       ],
-      "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
+      "qualification_basis": "OUTSIDE_ACTIVE_SERVICE_SCOPE",
       "runtime_proven": false,
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
-      "reviewed_at": "2026-12-31T22:56:48+00:00"
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "previous_review_status": "UNREVIEWED"
     },
     {
       "boundary_key": "96759d58a0de8b23d726",
       "source_repo": "Orgo",
       "target_repo": "Konnaxion",
       "contract": "operational.reconsideration.recommended/1.0.0",
-      "review_status": "DEFERRED",
+      "review_status": "REJECTED",
       "required": null,
       "protocol": "IK",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Profil de recommandation adopté. Émission et réception dédiées à confirmer indépendamment du parcours Fakeplant.",
+      "comment": "Profil adopté en référence. Le point d’entrée du tandem accepte uniquement accountability.impact.publish. La recommandation est refusée, sans effet métier. Conserver la référence et rouvrir la revue si le routage évolue.",
       "last_qualification": "CONTRAT_OU_ROUTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-31T22:56:48+00:00",
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
       "documentary_references": [
         "docs/2-Technical-Reference/40-integration/contract-map.md",
         "docs/2-Technical-Reference/40-integration/orgo-konnaxion/index.md"
       ],
-      "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
-      "runtime_proven": false
+      "qualification_basis": "OUTSIDE_ACTIVE_SERVICE_SCOPE",
+      "runtime_proven": false,
+      "previous_review_status": "DEFERRED"
     },
     {
       "boundary_key": "68fea128f615b0be541c",
@@ -1628,6 +1633,31 @@
       "review_authority": "Revue technique du périmètre actif du 31 décembre 2026"
     },
     {
+      "source_repo": "Orgo",
+      "target_repo": "Orgo-Worlds",
+      "contract": "",
+      "boundary_key": "cee4a927441aa1f194a9",
+      "review_status": "APPROVED",
+      "required": false,
+      "observed": true,
+      "documentary_references": [
+        "docs/2-Technical-Reference/10-system/authority-map.md"
+      ],
+      "event_channel": "",
+      "last_qualification": "ECHANGE_CORRELE",
+      "previous_review_status": "UNREVIEWED",
+      "comment": "Contrôle mTLS local du périmètre éducatif. Appel direct du client Orgo puis session éducative complète sur PGlite. Nonces vérifiés de chaque côté. Les refus de droits et de révision sont testés séparément.",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "protocol": "HTTP",
+      "method": "POST",
+      "route": "/education/scope",
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
+      "qualification_basis": "LOCAL_SIMULATION_ONLY",
+      "runtime_proven": false,
+      "audit_repo_identity": "Rejean-McCormick/Orgo-Worlds",
+      "audit_identity_scope": "target_repo"
+    },
+    {
       "boundary_key": "8eb7d9836d26e43cc5f0",
       "source_repo": "Orgo-Worlds",
       "target_repo": "Kontexte",
@@ -1651,23 +1681,24 @@
       "source_repo": "Orgo-Worlds",
       "target_repo": "Orgo",
       "contract": "",
-      "review_status": "UNREVIEWED",
+      "review_status": "REJECTED",
       "required": null,
-      "protocol": "",
+      "protocol": "OTHER",
       "method": "",
       "route": "",
       "audit_repo_identity": "",
-      "comment": "Le service Worlds répond aux vérifications de périmètre du scénario Orgo sur PGlite. Les sept contrôles passent. Le mode intégré et les deux exports corrélés sont à établir.",
+      "comment": "Worlds fournit le périmètre en réponse à Orgo. La requête mTLS POST /education/scope part d’Orgo. Conserver le sens des données et suivre la requête dans la liaison Orgo → Orgo-Worlds.",
       "last_qualification": "INDICES_STATIQUES",
       "observed": true,
       "event_channel": "",
       "documentary_references": [
         "docs/2-Technical-Reference/10-system/authority-map.md"
       ],
-      "qualification_basis": "UNQUALIFIED_OR_UNPROVEN",
+      "qualification_basis": "OUTSIDE_ACTIVE_SERVICE_SCOPE",
       "runtime_proven": false,
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
-      "reviewed_at": "2026-12-31T22:56:48+00:00"
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "previous_review_status": "UNREVIEWED"
     },
     {
       "boundary_key": "833fd0179de54df16e2e",
@@ -1703,17 +1734,17 @@
       "method": "",
       "route": "",
       "audit_repo_identity": "Rejean-McCormick/SemantiK_Runtime_Orchestrator",
-      "comment": "Deux candidats SemantiK, 9 cas réussis. La preuve revient à l’orchestrateur après appel de la CLI Architect. Le mode intégré distinct reste à établir.",
+      "comment": "Deux candidats, neuf cas conformes par mode. Import autonome de sa.conformance.evidence et invocation intégrée par sa.conformance.command. Le flux examiné est le retour de la preuve Architect. Observateurs externes, sans activation.",
       "last_qualification": "DOCUMENTE",
       "observed": true,
       "event_channel": "",
-      "reviewed_at": "2026-12-31T22:56:48+00:00",
-      "review_authority": "Revue technique des interfaces locales et du périmètre des services",
+      "reviewed_at": "2027-01-01T00:36:07+00:00",
+      "review_authority": "Revue technique des échanges locaux et des profils actifs",
       "documentary_references": [
         "docs/status/current.md",
         "docs/2-Technical-Reference/10-system/authority-map.md"
       ],
-      "qualification_basis": "DOCUMENTARY_EXPECTATION_ONLY",
+      "qualification_basis": "LOCAL_SIMULATION_ONLY",
       "runtime_proven": false,
       "audit_identity_scope": "target_repo"
     },

@@ -97,6 +97,133 @@
         "documentation_refs": [
           "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
         ]
+      },
+      {
+        "id": "semantik-conformance-autonome-2",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-autonome-3",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-integre-2",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-integre-3",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kontexte-scenario-autonome",
+        "nodes": [
+          "Kontexte",
+          "Orgo"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "orgo-worlds-scope-autonome",
+        "nodes": [
+          "Orgo",
+          "Orgo-Worlds"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kontexte-scenario-integre",
+        "nodes": [
+          "Kontexte",
+          "Orgo"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "orgo-worlds-scope-integre",
+        "nodes": [
+          "Orgo",
+          "Orgo-Worlds"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kristal-local-candidate-autonome",
+        "nodes": [
+          "Kristal-Framework",
+          "kOA-Linux-Koali"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kristal-local-candidate-integre",
+        "nodes": [
+          "Kristal-Framework",
+          "kOA-Linux-Koali"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "source": "Orgo",
+        "target": "Orgo-Worlds",
+        "reference": "apps/api/src/orgo/modules/education/world-peer.ts"
       }
     ]
   }

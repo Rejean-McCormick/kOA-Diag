@@ -251,9 +251,34 @@ def n02(cfg,report,ctx):
         _emit(report,'topology.registry.unavailable','PARTIAL','governance','Registre de revue non disponible')
 
 
-def _reviewed_schema_profiles(tool, identifier, version, rows):
+def _locked_variant_matches(root, repositories, profile):
+    """Pin both owner bytes and the owner lock independently of the JSON digest."""
+    if root is None or profile['repo'] not in repositories:
+        return False
+    try:
+        directory = ik.safe_under(root, repositories[profile['repo']])
+        schema = ik.safe_under(directory, profile['file'])
+        lock = read_json(ik.safe_under(directory, profile['lock']))
+        expected = profile['sha256']
+        if 'sha256:' + ik.sha256_file(schema) != expected:
+            return False
+        if lock.get('format') == 'kristal.consumer-lock/v2':
+            prefix = 'locks/kristal-v6.0.0-upstream/'
+            return (lock['version'] == '6.0.0' and profile['file'].startswith(prefix)
+                    and lock['contract_digests'][profile['file'][len(prefix):]] == expected)
+        return (lock.get('format') == 'kristal.compatibility-lock/v11'
+                and lock['release'] == '11.0.0-draft.1'
+                and [entry['sha256'] for entry in lock['files']
+                     if entry['path'] == profile['file']] == [expected])
+    except (KeyError, TypeError, ValueError, OSError):
+        return False
+
+
+def _reviewed_schema_profiles(tool, identifier, version, rows, *, root=None, repositories=None):
     """Match the complete reviewed set, never a directory or identifier alone."""
-    path = Path(tool) / 'qualification-docs' / 'schema-profiles.json'
+    locked = identifier == 'https://kristal.org/schemas/v6/kristal-state.schema.json'
+    name = 'kristal-v6-profiles.json' if locked else 'schema-profiles.json'
+    path = Path(tool) / 'qualification-docs' / name
     if not path.is_file():
         return None
     data = read_json(path)
@@ -267,8 +292,16 @@ def _reviewed_schema_profiles(tool, identifier, version, rows):
     owners = {row['repo']: row['digest'] for row in files if row['kind'] == 'owner'}
     if not owners or len(owners) != sum(row['kind'] == 'owner' for row in files):
         return None
+    if locked:
+        if set(owners) != {'Kristal-Framework', 'Interaction-Kernel'} or len(set(owners.values())) != 2:
+            return None
+        if not all(_locked_variant_matches(root, repositories or {}, row)
+                   for row in files if row['kind'] == 'owner'):
+            return None
     for row in files:
-        if row['kind'] == 'copy' and owners.get(row['repo']) != row['digest']:
+        if row['kind'] == 'copy' and locked and row['digest'] != owners['Kristal-Framework']:
+            return None
+        if row['kind'] == 'copy' and not locked and owners.get(row['repo']) != row['digest']:
             return None
         if row['kind'] not in ('owner', 'copy', 'archive'):
             return None
@@ -301,12 +334,17 @@ def n03(cfg,report,ctx):
     schema_review = 0
     unresolved_groups = 0
     profiled_files = 0
+    repositories = {row['repo']: row.get('relative_path') for row in x['repositories']}
     for i, ((identifier, version), rows) in enumerate(schema_groups.items(), 1):
-        profiles = _reviewed_schema_profiles(cfg['_tool'], identifier, version, rows)
+        profiles = _reviewed_schema_profiles(cfg['_tool'], identifier, version, rows,
+                                             root=cfg.get('_root'), repositories=repositories)
         if profiles:
             profiled_files += len(profiles)
+            detail = ('Deux verrous distincts vérifiés. Les états v6 ne sont pas interchangeables.'
+                      if any('lock' in row for row in profiles)
+                      else 'Profils propriétaires distincts, copies et archive identifiées.')
             _emit(report,'contracts.schema.profiles.'+str(i),'PASS','schema',
-                  f"{identifier} — profils propriétaires distincts, copies et archive identifiées",
+                  f"{identifier} — {detail}",
                   {'id':identifier,'version':version,'files':profiles})
             continue
         schema_review += len(rows)
@@ -319,7 +357,8 @@ def n03(cfg,report,ctx):
     report.metrics['schema_review_groups']=unresolved_groups
     report.metrics['profiled_schema_files']=profiled_files
     report.metrics.update(ik_contracts=len(contracts),schemas=len(schemas),issues=bad,schema_review=schema_review)
-    if not bad and not schema_review:_emit(report,'contracts.no-drift','PASS','contract','Aucune anomalie dans les contrats analysés')
+    if not bad and not schema_review and not profiled_files:
+        _emit(report,'contracts.no-drift','PASS','contract','Aucune anomalie dans les contrats analysés')
     if not ik_present:_emit(report,'contracts.ik.repository.absent','WARN','contract','Propriétaire Interaction Kernel non localisé : preuves IK incomplètes')
 
 

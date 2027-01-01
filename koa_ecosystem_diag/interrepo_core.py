@@ -194,6 +194,38 @@ def _fetch_method(text, end):
     return match.group(1).upper() if match else 'UNKNOWN'
 
 
+def _reviewed_https_peer(surface, path, relative, raw, reviews):
+    """Recognize a reviewed Node HTTPS request or its explicit server guard."""
+    for review in reviews:
+        if review['repo'] != surface['repo'] or review['file'] != relative:
+            continue
+        kind = review['kind']
+        if kind not in ('https_request', 'https_handler') or ik.sha256_file(path) != review['sha256']:
+            continue
+        method, route = review['method'], review['path']
+        if method not in ('GET', 'POST', 'PUT', 'DELETE', 'PATCH') or not VALID_ROUTE.fullmatch(route):
+            continue
+        if kind == 'https_request':
+            pattern = f"request({{hostname:'127.0.0.1',port,path:'{route}',method:'{method}'"
+            if "import { request } from 'node:https'" not in raw:
+                continue
+        else:
+            pattern = f"req.method!=='{method}'||req.url!=='{route}') {{deny();return;}}"
+            if "from 'node:https'" not in raw or 'createServer(' not in raw:
+                continue
+        if raw.count(pattern) != 1:
+            continue
+        evidence = {'file': relative, 'line': source_line(raw, raw.index(pattern))}
+        item = dict(repo=surface['repo'], method=method, path=route, evidence=evidence)
+        if kind == 'https_handler':
+            surface['routes'].append(item)
+        else:
+            item.update(url='https://127.0.0.1'+route, scheme='https', host='127.0.0.1', port=None,
+                        review={'kind':kind, 'target':review['target'], 'sha256':review['sha256'],
+                                'reason':review['reason']})
+            surface['calls'].append(item)
+
+
 def _classify_reviewed_calls(surface, repo_dir, reviews):
     """A review applies only to the exact file and call site it examined."""
     files = {row['file']: row for row in reviews if row['repo'] == surface['repo']}
@@ -413,6 +445,8 @@ def inventory_surface(repo_name, repo_dir, cfg, stop=None, *, deadline=None):
                 except SyntaxError:
                     pass  # An application-internal syntax error is not the boundary audit's scope.
             elif path.suffix.lower() in ('.js','.jsx','.ts','.tsx','.mjs','.cjs'):
+                if 'node:https' in raw:
+                    _reviewed_https_peer(surface, path, rel, raw, cfg.get('reviewed_static_calls', []))
                 for match in re.finditer(r'''\b(?:from\s+|require\s*\(\s*|import\s*\(\s*)[\"']([^\"']{2,100})''',raw):
                     pkg=match.group(1)
                     if pkg.startswith(('.', '/', '#')):continue
@@ -849,8 +883,11 @@ def run(root, references, cfg, *, allow_network=False, allow_remote=False, notif
     for owner,s in sources.items():
         for call in s['calls']:
             check()
-            target,how=_target_for_url(call,ports,alias)
             review = call.get('review', {})
+            if review.get('kind') == 'https_request' and review['target'] in known_repo_names:
+                target, how = review['target'], 'revue_https'
+            else:
+                target,how=_target_for_url(call,ports,alias)
             if how == 'non_resolu' and review.get('kind') == 'local_http':
                 target,how = owner,'appel_local'
             if how == 'hote_nominal':

@@ -385,6 +385,25 @@
       "reason": "Historical worker readiness probe, port 8000. The current isolated profile uses port 21131."
     },
     {
+      "repo": "Orgo",
+      "file": "apps/api/src/orgo/modules/education/world-peer.ts",
+      "sha256": "f876fca81317394212a7e8208ad36bafd4275c2aaee4094efa63afd539d06fd6",
+      "kind": "https_request",
+      "target": "Orgo-Worlds",
+      "method": "POST",
+      "path": "/education/scope",
+      "reason": "Education qualification client with a dynamic loopback port and a pinned peer certificate."
+    },
+    {
+      "repo": "Orgo-Worlds",
+      "file": "apps/api/src/orgo/modules/worlds/education-peer.ts",
+      "sha256": "315917fe398fdcbce606449203f3d94ae9b2a9277e6dbdeb92cf85a25f167c98",
+      "kind": "https_handler",
+      "method": "POST",
+      "path": "/education/scope",
+      "reason": "HTTPS peer rejects any other method or request path."
+    },
+    {
       "repo": "Konstellation",
       "file": "scripts/smoke-dev.mjs",
       "sha256": "662241d039a3f0afe5bb2bf6bc64628ae1c72b8a22c43ac3546974794ff12318",

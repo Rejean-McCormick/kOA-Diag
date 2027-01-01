@@ -17,6 +17,42 @@ from koa_ecosystem_diag.api_links import check_links
 
 
 class JourneyAndBoundaryTests(unittest.TestCase):
+    def test_kristal_variant_requires_both_locks_and_every_copy(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / 'qualification-docs/kristal-v6-profiles.json'
+            path.parent.mkdir()
+            identifier = 'https://kristal.org/schemas/v6/kristal-state.schema.json'
+            profiles = []
+            repos = {'Kristal-Framework': 'fw', 'Interaction-Kernel': 'ik'}
+            for name, directory in repos.items():
+                filename = ('schemas/v6/kristal-state.schema.json' if directory == 'fw'
+                            else 'locks/kristal-v6.0.0-upstream/schemas/kristal-state.schema.json')
+                source = root / directory / filename
+                source.parent.mkdir(parents=True)
+                source.write_text('{}' if directory == 'fw' else '{"type":"object"}', encoding='utf8')
+                digest = sha256(source.read_bytes()).hexdigest()
+                pin = 'sha256:' + digest
+                lock = ({'format': 'kristal.compatibility-lock/v11', 'release': '11.0.0-draft.1',
+                         'files': [{'path': filename, 'sha256': pin}]} if directory == 'fw' else
+                        {'format': 'kristal.consumer-lock/v2', 'version': '6.0.0',
+                         'contract_digests': {'schemas/kristal-state.schema.json': pin}})
+                write_json(root / directory / 'lock.json', lock)
+                profiles.append(dict(repo=name, file=filename, digest=digest, kind='owner',
+                                     sha256=pin, lock='lock.json'))
+            profiles.append(dict(repo='Reader', file='copy.json', digest=profiles[0]['digest'], kind='copy'))
+            write_json(path, dict(identifier=identifier, version='', files=profiles))
+            def review(rows):
+                return checks._reviewed_schema_profiles(root, identifier, '', rows, root=root, repositories=repos)
+            self.assertEqual(review(profiles), profiles)
+            self.assertIsNone(review(profiles[:-1]))
+            self.assertIsNone(review(profiles[:-1] + [dict(profiles[-1], digest='0'*64)]))
+            write_json(root / 'ik/lock.json', {})
+            self.assertIsNone(review(profiles))
+            write_json(root / 'ik/lock.json', lock)
+            source.write_text('{}', encoding='utf8')
+            self.assertIsNone(review(profiles))
+
     def test_schema_profile_review_reopens_when_a_copy_changes(self):
         with tempfile.TemporaryDirectory() as folder:
             root=Path(folder)
@@ -68,6 +104,32 @@ class JourneyAndBoundaryTests(unittest.TestCase):
             self.assertIn('review',inventory_surface('A',root,cfg)['events_pub'][0])
             script.write_text("bus.emit('review.csv')\n",encoding='utf8')
             self.assertNotIn('review',inventory_surface('A',root,cfg)['events_pub'][0])
+
+    def test_https_peer_requires_exact_review_on_both_sides(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            client = root / 'client.ts'
+            server = root / 'server.ts'
+            client.write_text("import { request } from 'node:https';\n"
+                              "request({hostname:'127.0.0.1',port,path:'/scope',method:'POST'});", encoding='utf8')
+            server.write_text("import { createServer } from 'node:https';\n"
+                              "createServer(req=>{if(req.method!=='POST'||req.url!=='/scope') {deny();return;}});",
+                              encoding='utf8')
+            declaration = dict(source='A', target='B', method='POST', path='/scope')
+            reviews = [dict(repo=name, file=file.name, kind=kind, method='POST', path='/scope',
+                            sha256=sha256(file.read_bytes()).hexdigest(), target='B', reason='Reviewed')
+                       for name, file, kind in [('A', client, 'https_request'), ('B', server, 'https_handler')]]
+            def check():
+                config = {'reviewed_static_calls': reviews}
+                calls = [dict(call, source=call['repo'], target=call['review']['target'])
+                         for call in inventory_surface('A', root, config)['calls']]
+                routes = inventory_surface('B', root, config)['routes']
+                return check_links([declaration], calls, routes)[0]['status']
+            self.assertEqual(check(), 'APPEL_ET_ROUTE_STATIQUES')
+            server.write_text('// Changed', encoding='utf8')
+            self.assertEqual(check(), 'APPEL_SANS_ROUTE_OBSERVEE')
+            client.write_text('// Changed', encoding='utf8')
+            self.assertEqual(check(), 'NON_OBSERVE')
 
     def test_fetch_method_is_not_assumed_for_dynamic_options(self):
         with tempfile.TemporaryDirectory() as folder:

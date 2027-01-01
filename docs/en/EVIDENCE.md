@@ -64,8 +64,11 @@ and approved but unproven boundaries separately. Each blocks final review.
 The [profile review](../../qualification-docs/schema-profiles.json) identifies
 three separate LevelUpDiag producers, two byte-equivalent schema copies and a
 diagnostic archive. N03 checks the complete set of normalized JSON digests.
-Any change to the set reopens the review. The active Kristal v6 and GitHub
-read-surface variants still require separate owner-level reconciliation.
+Any change to the set reopens the review. The [Kristal v6 review](../../qualification-docs/kristal-v6-profiles.json)
+checks each owner lock against the raw schema bytes. The Framework v11 compatibility
+lock and the IK v6 consumer lock retain different schemas under the same identifier.
+N03 reports both profiles explicitly. Cross-validation rejects the two example
+states. The Kit producer profile uses its own identifier for the GitHub projection.
 
 The registry review retains the two required IK directions. The December 12
 operator statement in C0 identifies Daat connections as inactive. Historical
@@ -73,8 +76,9 @@ profiles, local tooling and explicit exclusions remain traceable in the
 registry. Previous decisions are preserved in Git history. The UCKK publication
 contract names a component inside kOA-Linux and an external destination. The
 independent Mediatheque repository is a different participant. Local file
-handoffs have their own evidence. The remaining platform and language boundaries
-still require independent per-mode evidence. The private closure report lists
+handoffs have their own evidence. The optional scenarios cover local delivery,
+synthetic scenario import, education scope checks and linguistic conformance.
+They use separate observations per mode. The private closure report lists
 the outstanding decisions, their reasons and the results by mode.
 
 Run the existing `run validation-integrale` command on an authorized local
