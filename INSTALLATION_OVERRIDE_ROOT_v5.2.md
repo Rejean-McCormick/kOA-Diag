@@ -5,10 +5,10 @@
 ## Installation — aucun patch Git
 
 1. Fermer l'application Diag et sauvegarder les fichiers locaux modifiés.
-2. Identifier **la racine du dépôt Diagnostic**, celle contenant `Diagnostic-kOA-Digital-Ecosystem.pyw`, `koa-ecosystem-diag.config.json` et `koa_ecosystem_diag/` (par exemple `C:\mycode\kOA_Digital_Ecosystem\kOADiag` si c'est ton installation).
+2. Identifier **la racine du dépôt Diagnostic**, celle contenant `Diagnostic-kOA-Digital-Ecosystem.pyw`, `koa-ecosystem-diag.config.json` et `koa_ecosystem_diag/` (par exemple `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag` si c'est ton installation).
 3. Extraire le **contenu** de ce ZIP à cette racine, fusionner les dossiers, accepter le remplacement des fichiers communs.
 4. Ne **pas** extraire à la racine `C:\mycode` à moins que le script principal s'y trouve réellement.
-5. Démarrer : `py -3 "C:\mycode\kOA_Digital_Ecosystem\kOADiag\Diagnostic-kOA-Digital-Ecosystem.pyw"` (adapter le chemin si nécessaire).
+5. Démarrer : `py -3 "C:\mycode\kOA_Digital_Ecosystem\kOA-Diag\Diagnostic-kOA-Digital-Ecosystem.pyw"` (adapter le chemin si nécessaire).
 6. Lancer `complet`, puis ouvrir **Registre des frontières** pour qualifier les relations.
 
 Aucun `.patch`, aucune commande `git apply`, `git commit` ou `git push` n'est nécessaire. L'archive ne contient ni fichiers `*.local.json`, ni campagnes privées ni rapports.

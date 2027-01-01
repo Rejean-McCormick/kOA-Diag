@@ -1,8 +1,8 @@
 > **6.0.3 — Politique actuelle :** [Profil Développement](GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
 
-# kOADiag 6.0.2 — Validations natives C0 et Doc Server
+# kOA-Diag 6.0.2 — Validations natives C0 et Doc Server
 
-Overlay fondé sur les snapshots kOADiag 2026-11-26 19:12 (version 6.0.1), Doc Server 19:05 (1.3.2, correctif UTF-8, 316 entrées du manifeste), C0 18:12. Les validations appartiennent toujours aux dépôts propriétaires. L'ancien manifeste LevelUpDiag des niveaux N00–N14, les campagnes passives, les autorisations E2E et les rapports existants restent inchangés.
+Overlay fondé sur les snapshots kOA-Diag 2026-11-26 19:12 (version 6.0.1), Doc Server 19:05 (1.3.2, correctif UTF-8, 316 entrées du manifeste), C0 18:12. Les validations appartiennent toujours aux dépôts propriétaires. L'ancien manifeste LevelUpDiag des niveaux N00–N14, les campagnes passives, les autorisations E2E et les rapports existants restent inchangés.
 
 ## Exécution
 
@@ -22,7 +22,7 @@ Dans l'onglet **Validation**, le profil **Documentaire** (10 min maximum) prése
 Rapide reste inchangé. Les deux campagnes générales conservent leurs autres contrôles et leurs budgets; les nouveaux contrôles partagent le même budget et peuvent rester TIMEOUT/BLOCKED si les préconditions ou le temps manquent. Les contrôles C0 sont sérialisés, comme ceux de Doc Server, sans bloquer les autres propriétaires. Le bouton Arrêter utilise le superviseur existant (Job Object Windows / groupe de processus POSIX). Aucun nouveau lancement automatique au démarrage.
 
 ```powershell
-Set-Location 'C:\mycode\kOA_Digital_Ecosystem\kOADiag'
+Set-Location 'C:\mycode\kOA_Digital_Ecosystem\kOA-Diag'
 py -3 .\Diagnostic-kOA-Digital-Ecosystem-CLI.py campagne documentaire --plan --root 'C:\mycode'
 py -3 .\Diagnostic-kOA-Digital-Ecosystem-CLI.py campagne documentaire --root 'C:\mycode'
 ```

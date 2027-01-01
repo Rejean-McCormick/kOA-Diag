@@ -1,4 +1,4 @@
-# Agent instructions — kOADiag
+# Agent instructions — kOA-Diag
 
 ## Stabilization and operating policy (A19.2)
 

@@ -1,6 +1,6 @@
 # Evidence, provenance and qualification boundaries
 
-**A report records a scoped observation; it is not an architecture certification.** kOADiag compares locally collected code/configuration surfaces, registry declarations and optional owner-supplied evidence. The source, its date, scope and independent corroboration determine what can be concluded.
+**A report records a scoped observation; it is not an architecture certification.** kOA-Diag compares locally collected code/configuration surfaces, registry declarations and optional owner-supplied evidence. The source, its date, scope and independent corroboration determine what can be concluded.
 
 ## Observations versus owner proof
 
@@ -27,7 +27,7 @@ Older stored reports preserve their original suite versions. Never present them 
 
 ## Protect private and historical materials
 
-Do not copy raw `.env`, auth tokens, owner database content, full HTTP messages or private trace payloads into documentation. Leave `reports/`, signed proof and owner-specific governance decisions unchanged when translating README or guides. kOADiag does not independently authorize release, publication, `C0/C1/C2/C3` promotion or a declaration of global maturity.
+Do not copy raw `.env`, auth tokens, owner database content, full HTTP messages or private trace payloads into documentation. Leave `reports/`, signed proof and owner-specific governance decisions unchanged when translating README or guides. kOA-Diag does not independently authorize release, publication, `C0/C1/C2/C3` promotion or a declaration of global maturity.
 
 ## Alignment and contract evidence
 

@@ -7,7 +7,7 @@ This guide describes **6.0.3 with A14 navigation**: a Tkinter `.pyw` desktop app
 The local directory reported for the tool is:
 
 ```text
-C:\mycode\kOA_Digital_Ecosystem\kOADiag
+C:\mycode\kOA_Digital_Ecosystem\kOA-Diag
 ```
 
 Check your real checkout before running any command. The executable launcher and CLI paths are relative to the folder containing them.
@@ -46,7 +46,7 @@ Inspect any `--config` override before use. Private endpoints, tokens and traces
 
 ## Manual mode and private storage
 
-See [daily guide](USER_GUIDE.md) for startup, interval, watch and Audit scheduling. Private alignment data is scoped by root below `%LOCALAPPDATA%/kOADiag/alignment/`; do not copy the entire directory to share a report.
+See [daily guide](USER_GUIDE.md) for startup, interval, watch and Audit scheduling. Private alignment data is scoped by root below `%LOCALAPPDATA%/kOA-Diag/alignment/`; do not copy the entire directory to share a report.
 
 ## Upgrade policy
 
@@ -56,4 +56,4 @@ See [maintenance](MAINTENANCE.md) for overlay checks. Python 3.11+ is required b
 
 A17 adds an explicit Python dependency: [requirements-a17.txt](../../requirements-a17.txt). Use the same Python interpreter as the desktop and installer. If absent, install through your normal approved dependency procedure (`py -3 -m pip install -r requirements-a17.txt`); the overlay installer never downloads it automatically. See [owner evidence](OWNER_EVIDENCE.md).
 
-A18 retains the A17 dependency; no new Python package is needed. Coordinate the updated pinned local Audit importer with kOADiag, C0 and wiki documentation. The overlay is transactional and requires all four local roots. See [qualification readiness](QUALIFICATION_READINESS.md).
+A18 retains the A17 dependency; no new Python package is needed. Coordinate the updated pinned local Audit importer with kOA-Diag, C0 and wiki documentation. The overlay is transactional and requires all four local roots. See [qualification readiness](QUALIFICATION_READINESS.md).

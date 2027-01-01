@@ -4,7 +4,7 @@ La campagne Windows reçue en v5.4.0 a détecté les 53 dépôts. Sur quatre fro
 
 ## Une campagne après la préparation des preuves
 
-1. Extraire cet override à la racine de `C:\mycode\kOA_Digital_Ecosystem\kOADiag`. Conserver les fichiers locaux et les décisions.
+1. Extraire cet override à la racine de `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag`. Conserver les fichiers locaux et les décisions.
 2. Exécuter la boucle métier Konnaxion → Orgo → Konnaxion une fois avec le shell Koali arrêté, puis avec Koali actif. Les deux propriétaires exportent les émissions, réceptions et réponses terminales avec la même corrélation dans une transaction. Utiliser une nouvelle corrélation dans l’autre mode. Les journaux et le résumé Koali peuvent compléter ces exports. Voir les formats et l’exemple dans le guide v5.4.0.
 3. Résoudre le périmètre du couloir historique EncyKlopedia → Daat → Kristal-Framework. Le registre actuel le marque obligatoire pour la baseline figée. Obtenir auprès des propriétaires le schéma versionné du handoff `encyklopedia.corpus-harvest-handoff/1.0.0`, ainsi que les captures du parcours. La référence figée `kristal_state/6.0.0` est contrôlée par comparaison des schémas et du verrou. Le profil IK `kristal.build.request/2.0.0` n’admet que Konnaxion et Orgo comme émetteurs dans le snapshot. Si le couloir historique ne s’applique plus au périmètre visé, faire acter cette décision et mettre à jour le plan documentaire avant la revue finale.
 4. Lancer **validation-integrale** une fois depuis l’interface, ou depuis PowerShell.

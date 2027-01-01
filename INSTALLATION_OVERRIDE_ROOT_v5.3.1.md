@@ -2,7 +2,7 @@
 
 ## Installation root-ready
 
-Extraire **le contenu** de ce ZIP à la **racine du dépôt kOADiag**, c'est-à-dire
+Extraire **le contenu** de ce ZIP à la **racine du dépôt kOA-Diag**, c'est-à-dire
 là où se trouve `Diagnostic-kOA-Digital-Ecosystem.pyw`. Fusionner/remplacer les
 fichiers existants. C'est un override de **fichiers COMPLETS**, jamais un patch.
 

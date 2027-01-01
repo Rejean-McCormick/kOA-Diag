@@ -1,4 +1,4 @@
-# kOADiag — contrôle de tous les ports C0
+# kOA-Diag — contrôle de tous les ports C0
 
 Le diagnostic lit **le registre central en vigueur** :
 

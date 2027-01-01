@@ -1,4 +1,4 @@
-# kOADiag v5.7.0 — mise à jour consolidée
+# kOA-Diag v5.7.0 — mise à jour consolidée
 
 Cette version complète **sans suppression** le Centre de validation 5.6.1, ses 12 onglets principaux, le superviseur C0, l'historique, les niveaux N00–N14, la matrice de preuves et les fonctions de qualification existantes.
 
@@ -24,4 +24,4 @@ Cette version complète **sans suppression** le Centre de validation 5.6.1, ses 
 
 ## Limites réelles
 
-Les tests propriétaires des 55 dépôts n'ont pas tous été écrits pour une exécution automatisée inter-apps. kOADiag en liste les entrées reconnues mais ne les exécute pas sans contrat de sécurité. La collecte de traces certifiées Orgo/Konnaxion exige des observations de leurs systèmes en fonctionnement, et non seulement la présence d'un fichier de code. La migration des scripts historiques `prepare-local.ps1` et des déploiements hors PC reste la responsabilité des dépôts propriétaires.
+Les tests propriétaires des 55 dépôts n'ont pas tous été écrits pour une exécution automatisée inter-apps. kOA-Diag en liste les entrées reconnues mais ne les exécute pas sans contrat de sécurité. La collecte de traces certifiées Orgo/Konnaxion exige des observations de leurs systèmes en fonctionnement, et non seulement la présence d'un fichier de code. La migration des scripts historiques `prepare-local.ps1` et des déploiements hors PC reste la responsabilité des dépôts propriétaires.

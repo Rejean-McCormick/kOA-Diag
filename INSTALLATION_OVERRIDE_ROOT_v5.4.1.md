@@ -1,6 +1,6 @@
-# kOADiag v5.4.1 · Validation intégrale
+# kOA-Diag v5.4.1 · Validation intégrale
 
-Extraire le ZIP à la racine de `C:\mycode\kOA_Digital_Ecosystem\kOADiag`. Le guide v5.4.0 fourni avec l’archive décrit l’installation des dépendances et les formats d’exports. Conserver les configurations locales, les décisions, les assets et `qualification-docs/` déjà présents.
+Extraire le ZIP à la racine de `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag`. Le guide v5.4.0 fourni avec l’archive décrit l’installation des dépendances et les formats d’exports. Conserver les configurations locales, les décisions, les assets et `qualification-docs/` déjà présents.
 
 ## Un lancement
 

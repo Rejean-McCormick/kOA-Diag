@@ -9,7 +9,7 @@
 3. Ouvrir le dossier qui contient `Diagnostic-kOA-Digital-Ecosystem.pyw` et `koa_ecosystem_diag/`. C'est **le root du repo Diag**, pas `C:\mycode` sauf si l'application s'y trouve directement.
 4. Extraire le **contenu** du ZIP directement dans cette racine en acceptant la fusion des dossiers et le remplacement des fichiers communs.
 5. Garder les deux fichiers privés existants : `koa-ecosystem-diag.config.local.json` (réglages et chemins d'exports) et `koa-ecosystem-diag.boundaries.local.json` (revues humaines). **Ils ne figurent pas dans le ZIP.** Les campagnes historiques ne sont pas incluses non plus.
-6. Lancer `py -3 "C:\mycode\kOA_Digital_Ecosystem\kOADiag\Diagnostic-kOA-Digital-Ecosystem.pyw"` en adaptant le chemin si ton repo est ailleurs. Ou utiliser le lanceur CMD existant.
+6. Lancer `py -3 "C:\mycode\kOA_Digital_Ecosystem\kOA-Diag\Diagnostic-kOA-Digital-Ecosystem.pyw"` en adaptant le chemin si ton repo est ailleurs. Ou utiliser le lanceur CMD existant.
 7. Tester le code : `py -3 -m unittest discover -s tests -v` depuis le dossier Diag.
 
 Python 3.10+ avec Tkinter est nécessaire. Aucun `pip install` requis.

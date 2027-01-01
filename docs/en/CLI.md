@@ -4,7 +4,7 @@
 > **Campagnes de validation (27 novembre 2026).** Consulter le [guide d'exploitation](../EXPLOITATION-CAMPAGNES.md) pour le moteur de campagne, les profils, les rapports et le parcours IK de test.
 <!-- /koa-docs-validation-2026-11-27 -->
 
-Run commands from the kOADiag root. The literal file name is part of the current distribution; it is not being renamed by this documentation.
+Run commands from the kOA-Diag root. The literal file name is part of the current distribution; it is not being renamed by this documentation.
 
 ```cmd
 py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py manifest

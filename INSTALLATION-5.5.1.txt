@@ -1,6 +1,6 @@
-Mise à jour kOADiag 5.5.1 pour l'installation 5.5.0
+Mise à jour kOA-Diag 5.5.1 pour l'installation 5.5.0
 
-Fermer kOADiag. Extraire directement dans C:\mycode\kOA_Digital_Ecosystem\kOADiag
+Fermer kOA-Diag. Extraire directement dans C:\mycode\kOA_Digital_Ecosystem\kOA-Diag
 et remplacer les fichiers du pack. Rouvrir Diagnostic-kOA-Digital-Ecosystem.pyw.
 
 Démarrer Docker Desktop et attendre que son moteur soit prêt. Cocher

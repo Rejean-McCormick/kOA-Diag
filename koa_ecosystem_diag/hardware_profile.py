@@ -1,4 +1,4 @@
-"""Sample resource usage across the machine running kOADiag."""
+"""Sample resource usage across the machine running kOA-Diag."""
 from __future__ import annotations
 
 import argparse

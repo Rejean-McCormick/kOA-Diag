@@ -1,4 +1,4 @@
-# AI context — kOADiag 6.0.3 / A19.2
+# AI context — kOA-Diag 6.0.3 / A19.2
 
 The December 31 passive review refreshes documentary pins and uses the
 engineering supplement described in [Evidence](../en/EVIDENCE.md).
@@ -10,7 +10,7 @@ and owner simulations retain their individual evidence scopes.
 
 Current operational policy: [manual pilot runbook](OPERATIONS.md). A19 and A19.2 are Windows-installed; two Daat obligations were explicitly deferred in the local review, leaving the required IK roundtrip directions. No new runtime code is needed for closure. Signed owner returns are specialist work, not a daily prerequisite; formal proof gates are unchanged. Prior source/status paragraphs are historical. Do not pursue A20 without an actual operational need.
 
-The reviewed source is the December 2, 2026 A14 snapshot plus the Windows-validated A15 maintenance and the A16 consolidation overlay. The Windows A16 installation log records 134 passed tests and one Linux-only skip. A17 adds signed owner return review; the Windows A17 installation log records 143 passes, one Linux-only skip, and 109 resolved local link occurrences. Operational recipe remains separate. Treat any snapshot as source evidence, not a verified revision or deployment. Owner business state and release decisions remain outside kOADiag.
+The reviewed source is the December 2, 2026 A14 snapshot plus the Windows-validated A15 maintenance and the A16 consolidation overlay. The Windows A16 installation log records 134 passed tests and one Linux-only skip. A17 adds signed owner return review; the Windows A17 installation log records 143 passes, one Linux-only skip, and 109 resolved local link occurrences. Operational recipe remains separate. Treat any snapshot as source evidence, not a verified revision or deployment. Owner business state and release decisions remain outside kOA-Diag.
 
 Read [alignment and contracts](../en/ALIGNMENT_CONTRACTS.md), [campaigns](../en/CAMPAIGNS.md), [navigation](../en/USER_GUIDE.md) and [maintenance](../en/MAINTENANCE.md). The C0 catalogue is central; IK governs internal protocols, Daat external protocols, other owners retain domain/platform authority. The 33 initial entries and 588 discovered candidate files are dated operator observations, not adoption or fixed counts. The 61 historic flows are separate from dependencies. No signed specialized proof ingestion in A12–A14. Keep `PARTIAL` and `NOT_EVALUATED` honest.
 

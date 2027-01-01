@@ -345,7 +345,7 @@ def _manifest_versions(root, repo, rid, stop):
                 kind = {'package.json': 'npm', 'pyproject.toml': 'python', 'Cargo.toml': 'cargo', 'setup.cfg': 'setup-cfg'}.get(name)
                 if name in ('VERSION', 'VERSION.txt') and depth == 0:
                     kind = 'version-file'
-                if rid.lower().endswith('/koadiag') and relative == 'koa_ecosystem_diag/__init__.py':
+                if rid.lower().endswith(('/koa-diag', '/koadiag')) and relative == 'koa_ecosystem_diag/__init__.py':
                     kind = 'koadiag-version'
                 if not kind:
                     continue

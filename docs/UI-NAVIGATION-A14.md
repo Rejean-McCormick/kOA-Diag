@@ -1,6 +1,6 @@
 # A14 — Navigation transversale et reprise des observations
 
-Périmètre : interface kOADiag uniquement, base A13. Version produit inchangée (6.0.3).
+Périmètre : interface kOA-Diag uniquement, base A13. Version produit inchangée (6.0.3).
 
 ## Intentions et points d'accès
 

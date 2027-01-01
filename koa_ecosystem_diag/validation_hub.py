@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Central read-only validation journeys for kOADiag.
+"""Central read-only validation journeys for kOA-Diag.
 
 Run modes never start services, invoke internal app suites, create test data,
 contact remote hosts, or authenticate. The deep LevelUpDiag invocation disables
@@ -65,7 +65,7 @@ def health_probe(service: dict, timeout: float = 2.0) -> dict:
         raise ValueError('Port hors registre C0')
     conn = http.client.HTTPConnection('127.0.0.1', port, timeout=timeout)
     try:
-        conn.request('GET', path, headers={'User-Agent': 'kOADiag-C0-Health/1.0', 'Connection': 'close'})
+        conn.request('GET', path, headers={'User-Agent': 'kOA-Diag-C0-Health/1.0', 'Connection': 'close'})
         response = conn.getresponse()
         response.read(256)
         status = 'HTTP_OK' if response.status == 200 else 'HTTP_NON_OK'
@@ -363,7 +363,7 @@ def validate(root: Path, *, mode='rapide', tool: Path | None = None,
                'Campagne LevelUpDiag intégrale (passive, sans E2E transactionnel)…')
         if intermediate:
             if tool is None:
-                raise ValueError('Dossier kOADiag requis pour la validation intermédiaire')
+                raise ValueError('Dossier kOA-Diag requis pour la validation intermédiaire')
             tool = Path(tool)
             levels = resolve_campaign(load_manifest(tool), HUB_CAMPAIGNS[mode])
             runs_dir = Path(load_config(tool, root)['_control'])/'runs'
@@ -375,7 +375,7 @@ def validate(root: Path, *, mode='rapide', tool: Path | None = None,
             campaign = deep_runner(root)
         else:
             if tool is None:
-                raise ValueError('Dossier kOADiag requis pour la campagne approfondie')
+                raise ValueError('Dossier kOA-Diag requis pour la campagne approfondie')
             campaign = _passive_campaign(root, Path(tool), progress=notify)
         notify('Inventaire des suites applicatives déclarées…')
     suite_catalog = discover_app_suites(root) if mode in HUB_CAMPAIGNS else []
@@ -456,7 +456,7 @@ def save_report(result: dict, base: Path) -> Path:
                         for key, value in row.items()
                     })
     s = result['summary']
-    lines = [f"kOADiag — Validation {s['mode']}", f"Verdict : {s['verdict']}",
+    lines = [f"kOA-Diag — Validation {s['mode']}", f"Verdict : {s['verdict']}",
              f"Essentiels : {s['services_essentiels_accessibles']}/{s['services_essentiels_total']}",
              f"Services C0 : {s['services_accessibles']}/{s['port_count']}",
              f"Connexions : {s['liaisons_extremites_accessibles']}/{s['liaisons_declarees']} (extrémités seulement)",

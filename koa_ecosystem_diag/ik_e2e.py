@@ -49,7 +49,7 @@ def _http_ok(port: int, route: str, timeout=4) -> dict:
         return {'status': 'BLOCKED', 'reason': 'Port hors du registre'}
     conn = http.client.HTTPConnection('127.0.0.1', port, timeout=timeout)
     try:
-        conn.request('GET', route, headers={'Connection': 'close', 'User-Agent': 'kOADiag-IK/5.7'})
+        conn.request('GET', route, headers={'Connection': 'close', 'User-Agent': 'kOA-Diag-IK/5.7'})
         r = conn.getresponse()
         r.read(128)
         return {'status': 'PASS' if r.status == 200 else 'WARN', 'http_code': r.status}
@@ -289,7 +289,7 @@ def attest_isolated_test_environment(tool: Path, world_key: str, phrase: str, *,
         raise ValueError('Port de test Orgo non pris en charge')
     tool = Path(tool).resolve()
     if not tool.is_dir():
-        raise ValueError('Dossier kOADiag manquant')
+        raise ValueError('Dossier kOA-Diag manquant')
     destination = tool/TEST_AUTH_NAME
     if destination.is_symlink():
         raise PermissionError('Fichier de déclaration symbolique refusé')
@@ -511,7 +511,7 @@ def import_terminal_result(path: Path, tool: Path) -> dict:
         'world_key': worlds[0][1], 'release_id': int(worlds[0][2]),
         'imported_at_utc': datetime.now(timezone.utc).isoformat(),
         'verdict': 'PASS', 'pass_marker_observed': True, 'observations': observations,
-        'details': 'PASS déclaré dans une sortie du kit officiel importée. Aucune exécution kOADiag.',
+        'details': 'PASS déclaré dans une sortie du kit officiel importée. Aucune exécution kOA-Diag.',
     })
 
 

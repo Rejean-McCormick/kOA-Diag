@@ -1,4 +1,4 @@
-name: kOADiag offline tests
+name: kOA-Diag offline tests
 on:
   push:
   pull_request:

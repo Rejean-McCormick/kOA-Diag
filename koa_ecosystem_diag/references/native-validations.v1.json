@@ -465,7 +465,7 @@
         "developpement"
       ],
       "after": [],
-      "reason": "Recettes propriétaires UNESCO/Defluens existantes ; parcours intégré non raccordé à kOADiag, runtime local et entrées de test non sélectionnés. Ne pas confondre exécution privée et autorisation de publication."
+      "reason": "Recettes propriétaires UNESCO/Defluens existantes ; parcours intégré non raccordé à kOA-Diag, runtime local et entrées de test non sélectionnés. Ne pas confondre exécution privée et autorisation de publication."
     },
     {
       "id": "native-konstellation-koreograph",

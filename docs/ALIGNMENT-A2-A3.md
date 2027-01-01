@@ -33,7 +33,7 @@
 
 Ne créer ce fichier qu'après avoir vérifié avec le propriétaire que la contrainte déclarée est bien une obligation de **compatibilité des checkouts locaux**, pas seulement une dépendance d'un package publié. Il n'est ni livré ni modifié par l'installateur. Une approbation n'est pas une qualification.
 
-Dans `kOADiag/koa-alignment-reviews.local.json` :
+Dans `kOA-Diag/koa-alignment-reviews.local.json` :
 
 ```json
 {"format":"koa.alignment.local-reviews.v1","reviews":[{"edge_id":"COPIER_ID_DE_dependencies.json","rule_sha256":"COPIER_RULE_SHA256_DE_alignment-details.json","review":"APPROVED","required":true}]}
@@ -41,7 +41,7 @@ Dans `kOADiag/koa-alignment-reviews.local.json` :
 
 Les placeholders doivent être remplacés par les valeurs exactes exportées. Une entrée n'est active que si l'ID et l'empreinte de la règle candidate correspondent à l'observation actuelle. Cette empreinte exclut l'horodatage mais inclut le SHA de la déclaration source; une déclaration modifiée nécessite revue. `required:false` ne prouve pas une non-adoption. Les contraintes non interprétées restent UNKNOWN. Les décisions du registre historique ne sont jamais réécrites. Ne pas publier ce fichier ou les rapports privés automatiquement.
 
-## CLI (depuis kOADiag)
+## CLI (depuis kOA-Diag)
 
 `py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py alignment analyze --root C:\mycode --out C:\temp\koa-private-alignment`
 

@@ -1,4 +1,4 @@
-# kOADiag 5.5.3 — contrôle local des services C0
+# kOA-Diag 5.5.3 — contrôle local des services C0
 
 Le panneau **Ports C0** propose maintenant :
 
@@ -7,7 +7,7 @@ Le panneau **Ports C0** propose maintenant :
 3. Choisir **Démarrer**, **Redémarrer** ou **Arrêter supervisés**, puis **Voir le plan**.
 4. Une fenêtre présente la liste réelle des groupes, leur caractère automatisable ou manuel, et les effets possibles. **La case de confirmation est obligatoire** avant une action.
 5. L'action s'exécute dans un processus enfant Windows; l'interface reste utilisable et le **Journal d'exécution** reçoit les messages. Un rapport texte est conservé sous `reports/Diagnostic-kOA-Digital-Ecosystem/reboot-c0/`.
-6. Après chaque action, kOADiag exécute un **nouveau contrôle de l'ensemble des ports C0**; les rapports de sondes restent dans `reports/Diagnostic-kOA-Digital-Ecosystem/ports-c0/`.
+6. Après chaque action, kOA-Diag exécute un **nouveau contrôle de l'ensemble des ports C0**; les rapports de sondes restent dans `reports/Diagnostic-kOA-Digital-Ecosystem/ports-c0/`.
 
 ## Protection des applications et des données
 
@@ -22,7 +22,7 @@ Le panneau **Ports C0** propose maintenant :
 
 ## Cas pratiques
 
-**Après installation des migrations de ports** : exécuter une première sonde, puis `Essentiels` + `Démarrer`. Si les services sont déjà actifs et externes au superviseur, la vérification des ports les montrera ouverts, mais kOADiag n'arrêtera pas leurs processus.
+**Après installation des migrations de ports** : exécuter une première sonde, puis `Essentiels` + `Démarrer`. Si les services sont déjà actifs et externes au superviseur, la vérification des ports les montrera ouverts, mais kOA-Diag n'arrêtera pas leurs processus.
 
 **Redémarrage général** : sélectionner `Tous les groupes` + `Redémarrer`, examiner les groupes manuels, cocher l'autorisation puis confirmer. Les erreurs de prérequis et les refus apparaissent dans le journal et dans la nouvelle sonde.
 

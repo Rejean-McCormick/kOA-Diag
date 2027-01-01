@@ -43,4 +43,4 @@ Ce lot applique le contrat d'ingestion `senior-interface-ux-patterns-v2/AI_INGES
 
 ## Périmètre et limites
 
-Lot A13-Navigation, exclusivement kOADiag, version officielle 6.0.3 inchangée. La refonte fine des vues avancées, la traduction intégrale et la consolidation/qualification des 588 candidats A12 sont des travaux distincts. L'interface native Windows, l'association de fichiers et le transfert réel Audit doivent être vérifiés sur le poste. Pas de changement de baseline, de preuves, ni de données métier. L'ancien installateur A12 n'est pas une méthode de rollback A13 : utiliser la sauvegarde A13.
+Lot A13-Navigation, exclusivement kOA-Diag, version officielle 6.0.3 inchangée. La refonte fine des vues avancées, la traduction intégrale et la consolidation/qualification des 588 candidats A12 sont des travaux distincts. L'interface native Windows, l'association de fichiers et le transfert réel Audit doivent être vérifiés sur le poste. Pas de changement de baseline, de preuves, ni de données métier. L'ancien installateur A12 n'est pas une méthode de rollback A13 : utiliser la sauvegarde A13.

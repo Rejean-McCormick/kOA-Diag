@@ -2,7 +2,7 @@
 
 ## Installation Windows
 
-Extraire le ZIP directement dans `C:\mycode\kOA_Digital_Ecosystem\kOADiag` et accepter le remplacement des fichiers applicatifs. Les fichiers `*.local.json`, le registre de décisions, les dossiers de rapports et les assets présents restent sur le poste. Les deux PNG attendus par l’interface sont `assets/uckk-logo-header.png` et `assets/uckk-logo-64.png`. Les snapshots ne contenaient aucun de ces PNG. Conserver la copie locale de ces assets.
+Extraire le ZIP directement dans `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag` et accepter le remplacement des fichiers applicatifs. Les fichiers `*.local.json`, le registre de décisions, les dossiers de rapports et les assets présents restent sur le poste. Les deux PNG attendus par l’interface sont `assets/uckk-logo-header.png` et `assets/uckk-logo-64.png`. Les snapshots ne contenaient aucun de ces PNG. Conserver la copie locale de ces assets.
 
 Dans PowerShell, depuis la racine du diagnostic, utiliser le même interpréteur pour l’installation et les campagnes.
 
@@ -78,7 +78,7 @@ Les formats complémentaires sont `koa-linux-receipt`, `koa-linux-journal`, `koa
 ## Vérifications exécutées le 11 novembre 2026
 
 - 54 tests automatisés réussis avec les snapshots officiels IK et kOA Linux, dont les 38 tests existants. Les nouveaux cas couvrent notamment l’enveloppe IK valide et invalide, le reçu Linux, l’intégrité du journal, les tentatives disjointes, les modes mélangés et les révisions incompatibles.
-- Campagne complète sur l’arborescence de référence reconstruite à partir des snapshots. 20 dépôts présents sur 53 dans l’inventaire, plus kOADiag lui-même hors inventaire. Les 13 niveaux ont rendu un verdict, sans erreur ni blocage. Verdict de campagne `PARTIAL`. 49 relations cartographiées et 61 entrées au registre. Les 11 sources documentaires, les 11 profils IK actifs et les 6 empreintes du verrou adopté sont conformes. Sur quatre frontières obligatoires, deux sont dans un parcours actif et aucune n’a de preuve runtime.
+- Campagne complète sur l’arborescence de référence reconstruite à partir des snapshots. 20 dépôts présents sur 53 dans l’inventaire, plus kOA-Diag lui-même hors inventaire. Les 13 niveaux ont rendu un verdict, sans erreur ni blocage. Verdict de campagne `PARTIAL`. 49 relations cartographiées et 61 entrées au registre. Les 11 sources documentaires, les 11 profils IK actifs et les 6 empreintes du verrou adopté sont conformes. Sur quatre frontières obligatoires, deux sont dans un parcours actif et aucune n’a de preuve runtime.
 - Le 61e lien, Ekole → Akor, figure déjà comme `UNREVIEWED`. La documentation fournie situe Akor dans l’inventaire mais ne confirme pas une obligation de frontière. La décision reste ouverte.
 - Une seconde campagne avec deux transactions synthétiques a corroboré les deux sauts du parcours Konnaxion–Orgo dans chacun des modes. L’export Audit contenait le résumé et 13 verdicts expurgés. Les chemins de travail, les URLs internes et les identifiants des transactions de test étaient absents. Le format historique de l’archive a été vérifié. Le programme importateur Audit v0.22.0 ne faisait pas partie des snapshots.
 - Le `.pyw` a été compilé. La recette Windows, le rendu Tkinter et les échanges réels restent à valider sur le poste. La version livrée est la v5.4.0. La qualification v6.0 dépend de la recette et des preuves listées ci-dessus.

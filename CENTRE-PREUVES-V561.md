@@ -1,4 +1,4 @@
-# kOADiag 5.6.1 — Causes et preuves LevelUpDiag
+# kOA-Diag 5.6.1 — Causes et preuves LevelUpDiag
 
 - Les sous-vues **Causes et preuves** et **Niveaux LevelUpDiag** sont ajoutées au Centre de validation ; les onglets antérieurs sont conservés.
 - Les analyses s’appuient seulement sur `summary.json`, `effective_config.json` et `levels/Nxx/result.json` de la campagne LevelUpDiag réellement exécutée.
@@ -10,7 +10,7 @@
 
 ## Après installation
 
-1. Ouvrir kOADiag et **Centre de validation → Validation approfondie**.
+1. Ouvrir kOA-Diag et **Centre de validation → Validation approfondie**.
 2. Ouvrir **Causes et preuves** pour les actions et **Niveaux LevelUpDiag** pour les constats exacts.
 3. Double-cliquer une cause ou un niveau pour les détails.
 4. Le bouton **RAPPORT** ouvre le dossier avec `validation.json`, `synthese.txt`, `causes.csv`, `niveaux.csv` et les exports existants.

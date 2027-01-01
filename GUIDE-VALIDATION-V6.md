@@ -1,6 +1,6 @@
 > **6.0.3 — Politique actuelle :** [Profil Développement](GUIDE-DEVELOPPEMENT-V603.md). Les verrous d’intégrité des validations natives 6.0.2 sont retirés. Les descriptions 6.0.2 ci-dessous sont historiques ; ne pas les interpréter comme le comportement courant.
 
-# kOADiag 6.0
+# kOA-Diag 6.0
 
 **Mise à jour 6.0.2 :** voir [validations natives C0 et Doc Server](GUIDE-VALIDATIONS-NATIVES-V602.md). Le profil Documentaire est désormais disponible; Intermédiaire et Approfondie intègrent ces validations. Le guide ci-dessous conserve le périmètre historique 6.0.
 
@@ -8,7 +8,7 @@
 
 L’onglet **Validation** permet de choisir le niveau et de lire le plan avant de lancer. Sélectionner une ligne donne la commande propriétaire quand les chemins locaux sont disponibles. La progression indique les contrôles traités et actifs, le temps écoulé et la dernière activité. **Arrêter** interrompt les processus de la campagne et conserve le bilan partiel. Un test métier déjà envoyé à Docker peut avoir produit des données dans les bases de test.
 
-**Historique** reprend les campagnes et les exécutions IK, y compris les résultats importés. **Outils avancés** conserve les analyses spécialisées de kOADiag, les rapports existants, les imports et les opérations sur les ports C0.
+**Historique** reprend les campagnes et les exécutions IK, y compris les résultats importés. **Outils avancés** conserve les analyses spécialisées de kOA-Diag, les rapports existants, les imports et les opérations sur les ports C0.
 
 | Niveau | Budget | Contrôles |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Les temps indiqués sont des plafonds. Les niveaux exacts des profils propriéta
 ## Prérequis qui concernent la validation approfondie
 
 - Démarrer les services de test nécessaires. Pour IK, utiliser le projet Orgo isolé déjà préparé, la pile Konnaxion Docker E2E avec Worlds et le fichier dotenv local existant `backend/.envs/.local/.django`. Le jeton et les autres valeurs privées restent dans la configuration locale.
-- Indiquer un World composé de données de test. La campagne Approfondie demande une confirmation pour le test métier et utilise l’attestation temporaire de kOADiag. En l’absence de World, le contrôle est signalé bloqué et les autres contrôles continuent.
+- Indiquer un World composé de données de test. La campagne Approfondie demande une confirmation pour le test métier et utilise l’attestation temporaire de kOA-Diag. En l’absence de World, le contrôle est signalé bloqué et les autres contrôles continuent.
 - OrgoDiag applique sa propre politique d’exécution pour le PostgreSQL natif. Le moteur vérifie le conteneur de test et sa publication locale avant d’appeler le profil `database`. Les contrôles propriétaires qui exigent une autorisation locale la signalent dans leur rapport.
 - Le catalogue utilise les chemins recensés dans les snapshots. Une installation ou dépendance introuvable apparaît dans le bilan. Ce profil KristalDiag est celui du Framework v10 draft.3.1 fourni. Il ne migre aucun dépôt.
 
@@ -33,7 +33,7 @@ Le parcours officiel Konnaxion → Orgo → Konnaxion couvre les deux frontière
 
 ## Ligne de commande
 
-Depuis le dossier kOADiag dans PowerShell 7.
+Depuis le dossier kOA-Diag dans PowerShell 7.
 
 ```powershell
 python .\Diagnostic-kOA-Digital-Ecosystem-CLI.py campagne intermediaire --plan

@@ -107,7 +107,7 @@ def _http_probe(port: int, timeout: float, *, host: str = 'localhost', method: s
     try:
         connection.request(method, '/', headers={
             'Host': f'{host}:{port}',
-            'User-Agent': 'kOADiag-C0/1.0 (local-read-only-check)',
+            'User-Agent': 'kOA-Diag-C0/1.0 (local-read-only-check)',
             'Accept': 'text/html,application/json,*/*',
             'Connection': 'close',
         })

@@ -31,7 +31,7 @@ Le propriétaire déclare DaaT sans connexion active. Les frontières Daat → K
 
 ## Traces applicatives
 
-Le `kOADiag.zip` fourni ne comporte aucun export `.jsonl`/`.ndjson` de transactions propriétaire. La configuration laisse `exchange_trace_files` intact (vide dans la base) et ne crée **aucune trace synthétique**.
+Le `kOA-Diag.zip` fourni ne comporte aucun export `.jsonl`/`.ndjson` de transactions propriétaire. La configuration laisse `exchange_trace_files` intact (vide dans la base) et ne crée **aucune trace synthétique**.
 
 Pour le parcours Konnaxion→Orgo→Konnaxion, fournir deux exports indépendants, produits respectivement par Konnaxion et Orgo, de préférence JSONL :
 
@@ -44,7 +44,7 @@ Dans l'onglet **Exports de traces**, attribuer le fichier Konnaxion à `Konnaxio
 ## Installation
 
 1. Sauvegarder tout fichier existant `koa-ecosystem-diag.boundaries.local.json` ou `koa-ecosystem-diag.config.local.json` : ce ZIP les remplace explicitement. Le snapshot reçu contenait un registre à 60 frontières toutes `UNREVIEWED` et **aucune configuration `.local.json`**; ce package est adapté à **cet état fourni**.
-2. Extraire **le contenu** de ce ZIP à la **racine kOADiag** où se trouve `Diagnostic-kOA-Digital-Ecosystem.pyw`, pas à `C:\mycode`.
+2. Extraire **le contenu** de ce ZIP à la **racine kOA-Diag** où se trouve `Diagnostic-kOA-Digital-Ecosystem.pyw`, pas à `C:\mycode`.
 3. Lancer la campagne `complet` après sauvegarde; vérifier le registre, l'onglet E2E, les preuves et les métriques. Aucun appel réseau n'est activé par cette configuration.
 4. Les références sont recensées dans `qualification-docs/revue-60-frontieres.csv` et leurs SHA-256 dans `qualification-docs/sources-documentaires.sha256.json`.
 

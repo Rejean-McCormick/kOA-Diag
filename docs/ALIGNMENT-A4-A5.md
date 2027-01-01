@@ -1,10 +1,10 @@
-# Alignment A4–A5 — kOADiag 6.0.3 (lot incrémental)
+# Alignment A4–A5 — kOA-Diag 6.0.3 (lot incrémental)
 
 Prérequis : A1 Fix1 et A2–A3 déjà installés. Aucun changement des versions propriétaires, des tests natifs ni du registre C0. Les contrats de qualification proposés en A0 restent candidats. Les observations et les simulations ne constituent pas une certification.
 
 ## Interface
 
-- Observer : scan local existant, progression et annulation conservées. Une observation réussie est archivée automatiquement dans `%LOCALAPPDATA%\kOADiag\alignment\<identifiant-racine>` (hors dépôt; sur Linux, `~/.local/share/kOADiag/alignment`). Le prochain scan utilise la dernière archive de cette racine, sauf référence explicite ou Effacer (sans référence pour un scan). Aucune suppression automatique. Si l'écriture échoue, le résultat reste consultable et l'erreur est visible. Une archive endommagée bloque la référence automatique; choisir une référence valide ou Effacer pour continuer.
+- Observer : scan local existant, progression et annulation conservées. Une observation réussie est archivée automatiquement dans `%LOCALAPPDATA%\kOA-Diag\alignment\<identifiant-racine>` (hors dépôt; sur Linux, `~/.local/share/kOA-Diag/alignment`). Le prochain scan utilise la dernière archive de cette racine, sauf référence explicite ou Effacer (sans référence pour un scan). Aucune suppression automatique. Si l'écriture échoue, le résultat reste consultable et l'erreur est visible. Une archive endommagée bloque la référence automatique; choisir une référence valide ou Effacer pour continuer.
 - Une ligne par dépôt; déplier pour voir les packages. Une version unique de package affichée avec `(pkg)` n'est pas une version propriétaire du dépôt. Les identifiants complets sont dans le détail.
 - Matrice : ligne = consommateur, colonne = fournisseur, cellule cliquable. Les cellules vides ne signifient pas absence de dépendance. Statuts agrégés par gravité; les détails conservent tous les contrats. Les flux historiques ne sont pas convertis en dépendances. Le filtre peut réduire les deux axes; les libellés peuvent défiler avec la matrice.
 - Historique / baselines : sélectionner deux observations archivées et comparer leurs différences, ou fixer l'une comme référence. Comparaison pure sur archives, pas une nouvelle évaluation de compatibilité; les dépendances disparues sont signalées, les impacts transitifs utilisent le graphe de l'observation Après. Une archive A1 est lisible, mais ne permet pas d'évaluer les différences de contrats si ces données manquent.
@@ -12,7 +12,7 @@ Prérequis : A1 Fix1 et A2–A3 déjà installés. Aucun changement des versions
 - Baseline candidate : enregistrer explicitement une configuration issue d'une archive locale A2–A3 ou ultérieure. Le fichier candidat référence le run et ses trois empreintes (inventaire, dépendances, rapport); à la lecture, les empreintes sont revérifiées. Aucune qualification ni promotion automatique; preuve propriétaire et approbation restent à intégrer. Ne pas déplacer ni supprimer les archives auxquelles les candidats font référence.
 - CSV privé : UTF-8 BOM, séparateur point-virgule, une ligne par composante, protection des préfixes de formules, pas d'écrasement. Export JSON privé existant inchangé.
 
-## CLI (depuis la racine de kOADiag)
+## CLI (depuis la racine de kOA-Diag)
 
 ```
 py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py alignment analyze --root C:\mycode --archive

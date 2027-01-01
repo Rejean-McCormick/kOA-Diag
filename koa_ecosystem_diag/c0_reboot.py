@@ -346,7 +346,7 @@ def main(argv=None):
  p.add_argument('command',choices=['plan','status','start','restart','stop'])
  p.add_argument('--all',action='store_true',help='Inclure tous les groupes C0 (groupes manuels seulement signalés)')
  p.add_argument('--groups',help='Liste de groupes séparés par une virgule')
- p.add_argument('--force-owned',action='store_true',help='Réservé au CLI; interdit dans l’interface kOADiag')
+ p.add_argument('--force-owned',action='store_true',help='Réservé au CLI; interdit dans l’interface kOA-Diag')
  p.add_argument('--root', help='Racine C0 contenant tous les dépôts, ex. C:\\mycode')
  args=p.parse_args(argv)
  global BASE, REGISTRY

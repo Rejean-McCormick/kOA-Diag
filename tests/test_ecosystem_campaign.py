@@ -6,10 +6,21 @@ import json
 import time
 import unittest
 
-from koa_ecosystem_diag import ecosystem_campaign as campaign, ik_e2e
+from koa_ecosystem_diag import ecosystem_campaign as campaign, ik_e2e, version_inventory
 
 
 class CampaignTests(unittest.TestCase):
+    def test_diagnostic_version_is_read_under_both_repository_names(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            package = root / 'koa_ecosystem_diag'
+            package.mkdir()
+            (package / '__init__.py').write_text('VERSION = "6.0.3"\n', encoding='utf-8')
+            for name in ('kOA-Diag', 'kOADiag'):
+                versions, gaps = version_inventory._manifest_versions(root, root, 'owner/' + name, None)
+                self.assertEqual(gaps, [])
+                self.assertEqual([row['version'] for row in versions], ['6.0.3'])
+
     def test_scope_excludes_browser_and_maps_required_journey(self):
         with TemporaryDirectory() as directory:
             tool = Path(directory)
@@ -57,7 +68,13 @@ class CampaignTests(unittest.TestCase):
             with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': ''}):
                 self.assertEqual(campaign._report_runs(tool), tool / campaign.REPORTS)
             with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': str(output)}):
-                self.assertEqual(campaign._report_runs(tool), output / 'koadiag' / 'runs')
+                self.assertEqual(campaign._report_runs(tool), output / 'koa-diag' / 'runs')
+                existing = output / 'koadiag' / 'runs'
+                existing.mkdir(parents=True)
+                self.assertEqual(campaign._report_runs(tool), existing)
+                current = output / 'koa-diag' / 'runs'
+                current.mkdir(parents=True)
+                self.assertEqual(campaign._report_runs(tool), current)
                 self.assertEqual(campaign._standard_runs(tool, 'koali'), output / 'koali' / 'runs')
             with patch.dict(campaign.os.environ, {'KOA_DIAGNOSTICS_ROOT': 'relative'}):
                 with self.assertRaisesRegex(ValueError, 'private absolute directory'):

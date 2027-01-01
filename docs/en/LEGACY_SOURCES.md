@@ -1,6 +1,6 @@
 # Preserved legacy and versioned sources
 
-The English documentation is a **current reading layer** over kOADiag 6.0.3/A14 code and selected owner guides. The original dated French files remain present and unmodified so historical statements, checksums and evidence references do not drift.
+The English documentation is a **current reading layer** over kOA-Diag 6.0.3/A14 code and selected owner guides. The original dated French files remain present and unmodified so historical statements, checksums and evidence references do not drift.
 
 | Preserved source | What it contributes |
 |---|---|

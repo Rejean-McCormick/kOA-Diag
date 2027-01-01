@@ -1,4 +1,4 @@
-# kOADiag v5.6.0 — Centre de validation
+# kOA-Diag v5.6.0 — Centre de validation
 
 ## Objectif
 

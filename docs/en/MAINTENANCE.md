@@ -2,9 +2,9 @@
 
 A19.2 stabilization policy: prefer operation over expansion. Do not start A20, another orchestration layer, new register or mandatory evidence process without a reproducible gap and explicit scope. Follow the [AI operations runbook](../ai/OPERATIONS.md). Documentation-only changes need scoped document/link checks and relevant regressions, not live transactions.
 
-Before overlay installation, close kOADiag and identify its exact checkout. Use the supplied SHA-256-verified archive and PowerShell 7 wrapper. Install only declared files; refuse unexpected hashes, links/reparse points and concurrent modifications. Preserve original bytes outside the repositories, run the required tests, verify final payload hashes and restore on failure. No Git commands, owner dependency installation or publication. Do not normalize contract hashes; LF/CRLF equivalence is limited to reviewed code/documentation preconditions.
+Before overlay installation, close kOA-Diag and identify its exact checkout. Use the supplied SHA-256-verified archive and PowerShell 7 wrapper. Install only declared files; refuse unexpected hashes, links/reparse points and concurrent modifications. Preserve original bytes outside the repositories, run the required tests, verify final payload hashes and restore on failure. No Git commands, owner dependency installation or publication. Do not normalize contract hashes; LF/CRLF equivalence is limited to reviewed code/documentation preconditions.
 
-From the trusted kOADiag checkout, with dependencies already available:
+From the trusted kOA-Diag checkout, with dependencies already available:
 
 ```powershell
 py -3 -m unittest discover -s tests -p 'test_alignment*.py' -v

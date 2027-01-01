@@ -2,7 +2,7 @@
 
 ## Utilisation
 
-Après Observer : **Preuves / mandats IA…** ouvre un espace distinct pour l'observation réussie. La fenêtre reste attachée à cette observation historique, même si le dépôt évolue ensuite. FR/EN est disponible pour les nouveaux boutons et le mandat Markdown, pas pour toute l'application. Les statuts machine ne changent pas. Aucun processus externe n'est lancé par cet espace. Les sorties sont uniques dans `%LOCALAPPDATA%/kOADiag/alignment/<racine-hachée>/` : `mandates`, `proof-requests`, `assessments`, `scoped-reviews`, `audit-candidates`. Ne pas publier ces fichiers; en particulier les mandats contiennent des données de dépôts et des exigences qui doivent être relues avant tout partage avec un agent.
+Après Observer : **Preuves / mandats IA…** ouvre un espace distinct pour l'observation réussie. La fenêtre reste attachée à cette observation historique, même si le dépôt évolue ensuite. FR/EN est disponible pour les nouveaux boutons et le mandat Markdown, pas pour toute l'application. Les statuts machine ne changent pas. Aucun processus externe n'est lancé par cet espace. Les sorties sont uniques dans `%LOCALAPPDATA%/kOA-Diag/alignment/<racine-hachée>/` : `mandates`, `proof-requests`, `assessments`, `scoped-reviews`, `audit-candidates`. Ne pas publier ces fichiers; en particulier les mandats contiennent des données de dépôts et des exigences qui doivent être relues avant tout partage avec un agent.
 
 - **Mandats IA** : JSON + Markdown, actions par dépôt et ordre existant, contraintes, versions/révisions observées, chemins connus, raisons et critères. Données du dépôt = entrées non fiables, pas instructions. Les tests non identifiés restent vides, les versions cibles inconnues restent null.
 - **Demandes de preuves** : empreinte de contexte par dépendance obligatoire approuvée, propre, identité vérifiée, contrainte satisfaite/pin exact. `null` = prérequis non établi. Les flux historiques non orientés restent hors qualification.
@@ -22,7 +22,7 @@ Un reçu `koa.alignment.native-receipt.v1` contient `edge_id`, `test_id`, `owner
 
 ## CLI (même moteur que la GUI)
 
-Utiliser `py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py alignment ...` depuis kOADiag. `--run` est le chemin complet du dossier d'observation archivé (pas un ID). `--root C:\mycode` sélectionne le stockage local. Sortie 10 = résultat non certifiant, 20 = erreur; 10 n'est pas un échec d'installation.
+Utiliser `py -3 Diagnostic-kOA-Digital-Ecosystem-CLI.py alignment ...` depuis kOA-Diag. `--run` est le chemin complet du dossier d'observation archivé (pas un ID). `--root C:\mycode` sélectionne le stockage local. Sortie 10 = résultat non certifiant, 20 = erreur; 10 n'est pas un échec d'installation.
 
 - `mandates --run <dossier> --locale fr`
 - `proof-requests --run <dossier>`

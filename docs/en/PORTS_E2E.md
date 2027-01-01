@@ -24,7 +24,7 @@ The preserved owner-kit guide documents a **two-stage, operator-confirmed** path
 4. Run the preflight: C0 port registry, local HTTP services, required private-variable **presence**, Docker service readiness and network routing.
 5. After a second explicit confirmation, run the owner-maintained kit only if data changes to the isolated test databases are acceptable.
 
-The documented owner script resides under `C:\mycode\Orgo\Orgo\validation\konnaxion-orgo-ik\run-e2e.ps1`. kOADiag calls that existing owner script; it does **not** reimplement Orgo/Konnaxion business semantics. Optional E2E requires PowerShell 7.5+ and Docker CLI. No new `.ps1` script is supplied by this documentation.
+The documented owner script resides under `C:\mycode\Orgo\Orgo\validation\konnaxion-orgo-ik\run-e2e.ps1`. kOA-Diag calls that existing owner script; it does **not** reimplement Orgo/Konnaxion business semantics. Optional E2E requires PowerShell 7.5+ and Docker CLI. No new `.ps1` script is supplied by this documentation.
 
 ### Dedicated Fakeplant port
 

@@ -1,4 +1,4 @@
-# KoaDiag — chaîne EkoH FakePlant (2026-12-15)
+# kOA-Diag — chaîne EkoH FakePlant (2026-12-15)
 
 Preuves natives intermédiaires existantes : native-katalyse-tests,
 native-katalyse-fakeplant-return, native-katalyse-ik-dev-readback,

@@ -26,7 +26,7 @@ Check the selected `--root`, `--config`, declared paths and actual filesystem pe
 
 ## Need to compare the results to other tools?
 
-Use C0 for architectural obligations, kOADiag for scoped diagnostic findings, RepoSurveyor for engineering profiles and Doc Server for navigation/extraction. Disagreements call for owner evidence review, not a synthetic global pass status.
+Use C0 for architectural obligations, kOA-Diag for scoped diagnostic findings, RepoSurveyor for engineering profiles and Doc Server for navigation/extraction. Disagreements call for owner evidence review, not a synthetic global pass status.
 
 ## Overview is empty or stale
 

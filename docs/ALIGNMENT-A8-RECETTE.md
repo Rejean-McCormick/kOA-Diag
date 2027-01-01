@@ -27,14 +27,14 @@ Référence : 05-PLAN-DEVELOPPEMENT.md, T01–T26. États ci-dessous : preuves l
 | T21 | Projection minimale, allowlist et import local testés; adoption Audit/C0 restante |
 | T22 | FR/EN partiel A6; A8 FR; recette sans couleurs et localisation complète restante |
 | T23 | Fonctions partagées existantes; parité CLI A8 restante |
-| T24 | Suite locale kOADiag : 222 tests, 219 PASS, 3 ignorés; recette Windows A8 restante |
+| T24 | Suite locale kOA-Diag : 222 tests, 219 PASS, 3 ignorés; recette Windows A8 restante |
 | T25 | Qualification globale bloquée : couverture partielle, propriétaires et preuves exactes manquants |
 | T26 | Modification d'environnement déclaré / politique / reçu détectée; empreintes d'environnement propriétaires à fournir |
 
 ## Recette Windows à effectuer après installation
 
 1. Observer manuellement, vérifier progression 0–100 %, annulation et absence de clignotement CMD. Contrôler le périmètre réel et les états inconnus.
-2. Choisir intervalle 5 min, activer démarrage, fermer puis relancer kOADiag; observer une seule campagne au démarrage, puis la périodicité. Tester désactivation 0 et changement de racine. Vérifier que les campagnes existantes ne déclenchent pas un second scan automatique simultané.
+2. Choisir intervalle 5 min, activer démarrage, fermer puis relancer kOA-Diag; observer une seule campagne au démarrage, puis la périodicité. Tester désactivation 0 et changement de racine. Vérifier que les campagnes existantes ne déclenchent pas un second scan automatique simultané.
 3. Avec politique et reçus effectivement fournis par les propriétaires, activer veille; vérifier PASS/STALE/MISSING. Modifier une copie de la politique : refus jusqu'à revue. Tester les contrôles natifs ciblés après autorisation et annulation; comparer les rapports propriétaires sans les transformer en reçus.
 4. Transférer deux fois une observation à Audit : import puis ALREADY_IMPORTED. Vérifier stockage privé et absence de publication. Consulter `docs/ALIGNMENT-A6-A7.md` pour les contrats.
 5. Revue des critères non satisfaits, couverture C0 et preuves, recette GUI/CLI, langues et décisions de release. Ne pas publier 7.0 sur la seule réussite de l'installation.

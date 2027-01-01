@@ -24,7 +24,7 @@ Intermediate and deep plans issue a local HEAD request to the installed Wormhole
 
 The deep Konstellation build invokes the installed Astro 7 CLI at `node_modules/astro/bin/astro.mjs`. It requires the owner's local dependencies.
 
-Set `KOA_DIAGNOSTICS_ROOT` to an existing private, absolute directory outside the checkouts to opt into the shared local layout. kOADiag writes new campaigns to `<root>/koadiag/runs/<UTC run ID>/`. Compatible owner diagnostics still execute their own commands and write under their own application key. Koali campaigns explicitly select the active `koali-spaces` checkout. The existing campaign lock covers both layouts.
+Set `KOA_DIAGNOSTICS_ROOT` to an existing private, absolute directory outside the checkouts to opt into the shared local layout. kOA-Diag writes new campaigns to `<root>/kOA-Diag/runs/<UTC run ID>/`. Compatible owner diagnostics still execute their own commands and write under their own application key. Koali campaigns explicitly select the active `koali-spaces` checkout. The existing campaign lock covers both layouts.
 
 The central `Diagnostics.cmd collect` command checks Daat and diK reports in both layouts. It uses the installed owner verifier and selects the most recent verified run for each diagnostic selection.
 

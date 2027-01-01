@@ -315,7 +315,7 @@ class CampaignWorkspace:
 
     def refresh_history(self):
         self.historical.delete(*self.historical.get_children())
-        entries = [(path, data, data['started_at_utc'], data['mode'], 'Campagne kOADiag')
+        entries = [(path, data, data['started_at_utc'], data['mode'], 'Campagne kOA-Diag')
                    for path, data in campaign.history(self.tool)]
         for path in sorted((self.tool / campaign.REPORTS.parent / 'ik-e2e').glob('*.json'), reverse=True)[:100]:
             try:
@@ -325,7 +325,7 @@ class CampaignWorkspace:
                 if data.get('schema') != ik_e2e.SCHEMA:
                     continue
                 date = data.get('imported_at_utc') or data['started_at_utc']
-                origin = 'Import PowerShell' if data.get('source') == 'terminal_import' else 'Kit exécuté par kOADiag'
+                origin = 'Import PowerShell' if data.get('source') == 'terminal_import' else 'Kit exécuté par kOA-Diag'
                 entries.append((path, data, date, data.get('world_key', 'E2E IK'), origin))
             except (OSError, ValueError, KeyError, AttributeError):
                 continue

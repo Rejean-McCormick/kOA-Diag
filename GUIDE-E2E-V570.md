@@ -1,4 +1,4 @@
-# kOADiag 5.7.0 — Interaction Kernel et sécurité E2E
+# kOA-Diag 5.7.0 — Interaction Kernel et sécurité E2E
 
 ## Deux parcours non destructifs
 
@@ -19,7 +19,7 @@ Dans **Centre de validation → Interaction Kernel E2E** :
 Le test utilise **uniquement le script maintenu dans le dépôt Orgo** :
 `C:\mycode\Orgo\Orgo\validation\konnaxion-orgo-ik\run-e2e.ps1`
 
-Il lui passe explicitement `-OrgoHostUrl http://127.0.0.1:21111`, le `-WorldKey`, et `-ExportObservations`. Le script exécute les scénarios métier qu'il sait valider, notamment émission, réception, idempotence et retour d'impact. **kOADiag ne réimplémente pas ces règles métier.**
+Il lui passe explicitement `-OrgoHostUrl http://127.0.0.1:21111`, le `-WorldKey`, et `-ExportObservations`. Le script exécute les scénarios métier qu'il sait valider, notamment émission, réception, idempotence et retour d'impact. **kOA-Diag ne réimplémente pas ces règles métier.**
 
 ### Pile Docker et fichier dotenv
 
@@ -32,7 +32,7 @@ Il lui passe explicitement `-OrgoHostUrl http://127.0.0.1:21111`, le `-WorldKey`
 
 ### Autorisation temporaire
 
-Le bouton d'attestation crée `ik-e2e-test-authorization.local.json` dans le dossier kOADiag. **Ne pas l'ajouter à Git.** Il contient uniquement le World autorisé, la date d'expiration et ta déclaration d'isolement. Tu peux supprimer le fichier à tout moment pour révoquer cette déclaration. **Cette attestation ne démontre pas l'isolement réel** : il faut le vérifier à la source dans les deux bases et leurs volumes.
+Le bouton d'attestation crée `ik-e2e-test-authorization.local.json` dans le dossier kOA-Diag. **Ne pas l'ajouter à Git.** Il contient uniquement le World autorisé, la date d'expiration et ta déclaration d'isolement. Tu peux supprimer le fichier à tout moment pour révoquer cette déclaration. **Cette attestation ne démontre pas l'isolement réel** : il faut le vérifier à la source dans les deux bases et leurs volumes.
 
 Le lanceur rejette le fichier absent, expiré, mal formé ou qui ne mentionne pas le World choisi. Le démarrage E2E exige aussi une confirmation indépendante dans l'interface ; **aucun mode automatique**, même « approfondi », ne peut le déclencher.
 
@@ -41,7 +41,7 @@ Le lanceur rejette le fichier absent, expiré, mal formé ou qui ne mentionne pa
 Rapports structurés et expurgés dans :
 `reports\Diagnostic-kOA-Digital-Ecosystem\ik-e2e\*.json`
 
-Sont conservés le verdict, le code de retour pour une exécution kOADiag, l’empreinte du script exécuté, le marqueur PASS et, si le kit les fournit, les statuts, les six horodatages UTC et l’empreinte de corrélation. Les secrets et la sortie brute ne sont pas conservés.
+Sont conservés le verdict, le code de retour pour une exécution kOA-Diag, l’empreinte du script exécuté, le marqueur PASS et, si le kit les fournit, les statuts, les six horodatages UTC et l’empreinte de corrélation. Les secrets et la sortie brute ne sont pas conservés.
 
 **Importer une sortie** accepte un fichier UTF-8 d’une exécution PowerShell comprenant la ligne avec le World et sa release, `KOA_OBSERVATIONS=` et le marqueur exact `KONNAXION <-> ORGO IK E2E PASS`. L’entrée apparaît dans **Dernier résultat** avec la provenance `terminal_import`, sans relancer le test.
 

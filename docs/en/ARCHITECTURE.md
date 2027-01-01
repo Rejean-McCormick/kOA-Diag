@@ -1,6 +1,6 @@
 # Diagnostic architecture and levels
 
-kOADiag 6.0.3 (A18) is an **observational** tool for independent kOA owner repositories. Its LevelUpDiag-style manifest defines fifteen levels (N00 through N14). The CLI's `run`, `manifest`, `ports`, `history` and `export-audit` actions provide separate entry points. The scheduler uses explicit dependencies, bounded worker processes and recorded verdicts.
+kOA-Diag 6.0.3 (A18) is an **observational** tool for independent kOA owner repositories. Its LevelUpDiag-style manifest defines fifteen levels (N00 through N14). The CLI's `run`, `manifest`, `ports`, `history` and `export-audit` actions provide separate entry points. The scheduler uses explicit dependencies, bounded worker processes and recorded verdicts.
 
 ## Levels in the installed manifest
 

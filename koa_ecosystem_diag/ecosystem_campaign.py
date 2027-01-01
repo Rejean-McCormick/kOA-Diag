@@ -49,7 +49,11 @@ def _standard_runs(tool, owner):
 
 
 def _report_runs(tool):
-    return _standard_runs(tool, 'koadiag') or Path(tool) / REPORTS
+    current = _standard_runs(tool, 'koa-diag')
+    if current is None:
+        return Path(tool) / REPORTS
+    legacy = _standard_runs(tool, 'koadiag')
+    return legacy if not current.exists() and legacy.is_dir() else current
 
 
 OWNERS = {
@@ -101,7 +105,7 @@ class Step:
 
 def _steps(mode):
     deep = mode == 'approfondie'
-    yield Step('transversal', 'kOADiag',
+    yield Step('transversal', 'kOA-Diag',
                {'rapide': 'Ports C0 et santé des services essentiels',
                 'intermediaire': 'Services, contrats, frontières et traces',
                 'approfondie': 'Analyse inter-applications N00 à N13'}[mode],
@@ -728,7 +732,7 @@ def _execution_lock(tool):
                 import fcntl
                 fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError as error:
-            raise RuntimeError('Une autre campagne kOADiag utilise déjà ce dossier.') from error
+            raise RuntimeError('Une autre campagne kOA-Diag utilise déjà ce dossier.') from error
         yield
     # Closing the handle releases the lock, including after an interrupted process.
 
@@ -743,7 +747,7 @@ def describe(tool, root, mode, step_id):
     if step_id.startswith('native-'):
         return native_validations.describe(root, step_id)
     if step_id == 'transversal':
-        return 'Contrôles kOADiag en lecture seule.'
+        return 'Contrôles kOA-Diag en lecture seule.'
     if step_id == 'ik-preflight':
         return 'Inspection Docker, routes C0 et authentification du jeton local.'
     if step_id == 'ik-e2e':
@@ -768,7 +772,7 @@ def history(tool):
 
 
 def cli(argv=None):
-    parser = argparse.ArgumentParser(description='Campagne kOADiag')
+    parser = argparse.ArgumentParser(description='Campagne kOA-Diag')
     parser.add_argument('mode', choices=BUDGETS)
     parser.add_argument('--root', default=r'C:\mycode')
     parser.add_argument('--plan', action='store_true')

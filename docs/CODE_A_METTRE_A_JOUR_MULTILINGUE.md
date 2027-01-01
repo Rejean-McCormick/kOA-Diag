@@ -1,12 +1,12 @@
-# kOADiag — code et intégrations à mettre à jour
+# kOA-Diag — code et intégrations à mettre à jour
 
 **Registre de développement séparé de l’architecture cible.** Source : export documentaire kOA du 30 novembre 2026 UTC (partiel). Aucun audit exhaustif des exécutables : les constats ci-dessous sont documentaires; les adaptations restent à confirmer par inspection du code et tests. Les chemins cités sont des documents d’entrée, pas des fichiers de code supposés défaillants.
 
 | ID | Priorité | État | Travail |
 |---|---|---|---|
-| ML-KOADIAG-01 | P1 | À vérifier / adapter | Inspecter profils et rapports pour la traçabilité langue/révision et adapter les tests des surfaces réellement concernées; pas de qualification par simple présence de fichier. |
-| ML-KOADIAG-02 | P1 | À vérifier | Cartographier les points de consommation linguistique et les champs de langue/ID/révision; réutiliser le contrat propriétaire et l’adaptateur diK là où il y a des concepts, sans dépendance diK artificielle. |
-| ML-KOADIAG-03 | P1 | À qualifier | Vérifier mêmes verdicts et IDs de tests entre locales, distinction libellé/phrase/runtime/publication, statut absent/non testé/échec, confidentialité des rapports. Ne lancer que les tests applicables à la cible. Vérifier chaîne Kristal→diK→Konstellation et Kristal→SemantiK→Spek→publication. |
+| ML-kOA-Diag-01 | P1 | À vérifier / adapter | Inspecter profils et rapports pour la traçabilité langue/révision et adapter les tests des surfaces réellement concernées; pas de qualification par simple présence de fichier. |
+| ML-kOA-Diag-02 | P1 | À vérifier | Cartographier les points de consommation linguistique et les champs de langue/ID/révision; réutiliser le contrat propriétaire et l’adaptateur diK là où il y a des concepts, sans dépendance diK artificielle. |
+| ML-kOA-Diag-03 | P1 | À qualifier | Vérifier mêmes verdicts et IDs de tests entre locales, distinction libellé/phrase/runtime/publication, statut absent/non testé/échec, confidentialité des rapports. Ne lancer que les tests applicables à la cible. Vérifier chaîne Kristal→diK→Konstellation et Kristal→SemantiK→Spek→publication. |
 
 ## Conditions de réalisation
 

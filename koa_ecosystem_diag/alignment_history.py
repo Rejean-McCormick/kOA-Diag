@@ -20,7 +20,9 @@ def history_directory(root):
     # No repo writes: scope the archive by normalized absolute root, not by a fixed count.
     key = hashlib.sha256(os.path.normcase(str(Path(root).expanduser().resolve())).encode('utf-8')).hexdigest()[:24]
     base = Path(os.environ.get('LOCALAPPDATA') or Path.home()/'.local/share')
-    return base/'kOADiag'/'alignment'/key
+    current = base / 'kOA-Diag' / 'alignment' / key
+    legacy = base / 'kOADiag' / 'alignment' / key
+    return legacy if not current.exists() and legacy.is_dir() else current
 
 
 def load_run(folder):

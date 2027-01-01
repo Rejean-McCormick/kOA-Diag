@@ -1,4 +1,4 @@
-# kOADiag — kOA Digital Ecosystem Diagnostics
+# kOA-Diag — kOA Digital Ecosystem Diagnostics
 
 ## Stabilization and operating policy (A19.2)
 
@@ -10,9 +10,9 @@ Local-first diagnostic workbench for independent kOA repositories. Observe repos
 
 ## Start here
 
-[Latest ecosystem observation — 31 December 2026](docs/observations/20261231T170131Z-9aef1fc0.md) summarizes the local integral campaign and the isolated Fakeplant test. [Previous observation](docs/observations/20261231T150425Z-2b7c002b.md)
+[Latest ecosystem observation — 1 January 2027](docs/observations/20270101T155213Z-23bb8975.md) covers both isolated Fakeplant modes and the full local campaign. [Previous observation](docs/observations/20270101T044018Z-fa7c5164.md)
 
-[GitHub Actions](https://github.com/Rejean-McCormick/kOADiag/actions/workflows/ci.yml) runs the diagnostic suite against pinned Interaction Kernel and kOA Linux references.
+[GitHub Actions](https://github.com/Rejean-McCormick/kOA-Diag/actions/workflows/ci.yml) runs the diagnostic suite against pinned Interaction Kernel and kOA Linux references.
 
 On Windows, open `Diagnostic-kOA-Digital-Ecosystem.pyw` with the installed Python GUI interpreter (or use the existing launcher). In PowerShell 7 from the checkout:
 
@@ -42,7 +42,7 @@ The Overview displays the latest verified archive for the selected root, if pres
 
 ## Authority and safety
 
-C0 governs the catalogue and portfolio, IK owns internal interaction protocols, Daat owns external integration protocols, and domain/platform owners retain their own contracts and native tests. kOADiag records scoped observations and evidence requests. GitHub Audit is a separate consumer; no transfer is a publication or release approval. Matching bytes, an indexed profile, a clean checkout, and a passing test are distinct facts. Candidate files and historical flows are not adopted dependencies. No automatic global green status or 7.0 release is implied.
+C0 governs the catalogue and portfolio, IK owns internal interaction protocols, Daat owns external integration protocols, and domain/platform owners retain their own contracts and native tests. kOA-Diag records scoped observations and evidence requests. GitHub Audit is a separate consumer; no transfer is a publication or release approval. Matching bytes, an indexed profile, a clean checkout, and a passing test are distinct facts. Candidate files and historical flows are not adopted dependencies. No automatic global green status or 7.0 release is implied.
 
 Keep local settings, private reports, source bytes, owner traces, credentials and backups out of public sharing. Export only the selected report and review it before handing it to another AI. Existing native test and isolated transaction confirmations remain mandatory. No Git operation is part of overlay installation.
 

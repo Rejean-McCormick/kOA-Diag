@@ -1,4 +1,4 @@
-# kOADiag C0 v5.5.4 — Vérification de disponibilité après démarrage
+# kOA-Diag C0 v5.5.4 — Vérification de disponibilité après démarrage
 
 ## Problème corrigé
 
@@ -10,17 +10,17 @@ Le 19 novembre 2026, la commande « Redémarrer » a lancé kOA et Konnaxion ver
 - Afficher « TCP READY » port par port, puis « DISPONIBILITÉ TCP CONFIRMÉE ».
 - Délai maximal **75 secondes par groupe** (15 secondes pour une instance déjà suivie).
 - Si les ports restent indisponibles, renvoyer un code d'erreur non nul et conserver les journaux. Ne pas annoncer la réussite.
-- kOADiag ne lance son audit global qu'après la fin de ces vérifications.
+- kOA-Diag ne lance son audit global qu'après la fin de ces vérifications.
 - Pour Orgo, redémarrage Compose inchangé ; désormais ses ports exposés sont vérifiés aussi.
 - Cela vérifie **l'accessibilité TCP**, pas l'identité certifiée, l'authentification ou une transaction Interaction Kernel de bout en bout.
 
 ## Installation Windows
 
-1. **Fermer kOADiag**.
+1. **Fermer kOA-Diag**.
 2. Décompresser le ZIP dans un dossier à part.
-3. Lancer `INSTALLER-C0-READY.bat` ; le chemin est auto-détecté : `C:\mycode\kOA_Digital_Ecosystem\kOADiag`.
+3. Lancer `INSTALLER-C0-READY.bat` ; le chemin est auto-détecté : `C:\mycode\kOA_Digital_Ecosystem\kOA-Diag`.
 4. Lancer `VERIFIER-C0-READY.bat` : attendu « conformes 5/5 » (le guide présent dans le dépôt compte comme fichier ajouté).
-5. Rouvrir kOADiag, onglet « Ports C0 », choisir « Essentiels » puis « Redémarrer », après consultation du plan et confirmation.
+5. Rouvrir kOA-Diag, onglet « Ports C0 », choisir « Essentiels » puis « Redémarrer », après consultation du plan et confirmation.
 6. Dans le journal, vérifier les lignes `TCP READY` et `DISPONIBILITÉ TCP CONFIRMÉE` avant l'audit automatisé.
 
 Restauration : `ANNULER-C0-READY.bat`. Sauvegardes séparées de la vague 5.5.3.

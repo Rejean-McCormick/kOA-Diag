@@ -2,6 +2,9 @@
 
 ## Unreleased — Owner profiles and local interfaces
 
+- Rename the diagnostic to kOA-Diag across the desktop, CLI and repository.
+  Read both repository identifiers in version inventories and keep existing
+  private history and campaign directories accessible.
 - Reconcile the LevelUpDiag summary variants by exact owner, file, digest and
   copy relationship. Reopen review when the observed set changes.
 - List every outstanding link with its decision, per-mode result and review

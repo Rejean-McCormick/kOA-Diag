@@ -360,7 +360,7 @@ def run(root,folder,step_id,mode,activity):
 def write_diagnostic_log(folder, summary):
     """Local report for one correction round, bounded excerpts for non-PASS steps."""
     folder=Path(folder)
-    lines=['kOADiag — diagnostic local de développement',
+    lines=['kOA-Diag — diagnostic local de développement',
            'Relire avant partage : les sorties propriétaires peuvent contenir des données locales sensibles.',
            f"Mode: {summary['mode']} | Verdict: {summary['verdict']}",
            f"Début: {summary['started_at_utc']} | Fin: {summary['ended_at_utc']}", '']

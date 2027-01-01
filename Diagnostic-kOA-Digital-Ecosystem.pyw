@@ -1462,12 +1462,12 @@ class App(tk.Tk):
             messagebox.showwarning('Opération en cours','Attends la fin de la lecture, du transfert ou des tests ciblés avant de fermer.');return
         if self.alignment_page.busy:
             self.alignment_page.cancel.set()
-            messagebox.showwarning('Observation en cours','Annulation demandée. Ferme kOADiag après la fin de l’observation.');return
+            messagebox.showwarning('Observation en cours','Annulation demandée. Ferme kOA-Diag après la fin de l’observation.');return
         if self.workspace.running or self.hub_running:
-            messagebox.showwarning('Validation en cours','Utilise Arrêter la validation, puis ferme kOADiag.');return
+            messagebox.showwarning('Validation en cours','Utilise Arrêter la validation, puis ferme kOA-Diag.');return
         if self.reboot_running:
             messagebox.showwarning('Redémarrage en cours',
-                'L’opération est toujours en cours. Ne ferme pas kOADiag avant le bilan.');return
+                'L’opération est toujours en cours. Ne ferme pas kOA-Diag avant le bilan.');return
         self.destroy()
 
     def finish_ports(self,result,folder):

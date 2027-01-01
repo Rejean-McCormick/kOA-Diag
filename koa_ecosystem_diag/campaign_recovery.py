@@ -75,7 +75,7 @@ def recovery_plan(run_dir: Path):
     if isinstance(exchange, list) and isinstance(ik, list) and not exchange and not ik:
         plan.append({'id': 'TRACE_SOURCES_MISSING', 'category': 'preuves_e2e', 'priority': 'P1',
                      'owner': 'Orgo / Konnaxion',
-                     'action': 'Produire des exports de preuve assainis depuis les dépôts propriétaires, puis déclarer les fichiers et empreintes dans la configuration locale de kOADiag. Aucun log brut ni jeton.'})
+                     'action': 'Produire des exports de preuve assainis depuis les dépôts propriétaires, puis déclarer les fichiers et empreintes dans la configuration locale de kOA-Diag. Aucun log brut ni jeton.'})
     return {'schema': 'koa.diag.campaign-recovery.v1',
             'items': plan,
             'counts': {cat:sum(r['category']==cat for r in plan)
