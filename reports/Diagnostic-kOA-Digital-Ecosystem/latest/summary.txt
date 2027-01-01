@@ -1,38 +1,38 @@
 Diagnostic du kOA Digital Ecosystem - validation-integrale
-Run: 20261231T003553Z-f5ddb655
-Verdict: PARTIAL
+Run: 20270101T155213Z-23bb8975
+Verdict: PASS
 Racine: C:\mycode
 
 NIVEAUX
-N00  WARN         Intégrité des références et sécurité
-N01  PARTIAL      Collecte de preuves inter-repos
-N02  PARTIAL      Topologie et propriété des liaisons
-N03  PARTIAL      Contrats IK et dérive de schémas
-N04  PARTIAL      API sortantes et routes entrantes
-N05  PARTIAL      Événements, topics, abonnements
-N06  PARTIAL      Dépendances et versions
-N07  PARTIAL      Imports, CI et variables de service
-N08  PARTIAL      Obligations de frontière
-N09  PARTIAL      Traces, enveloppes et reçus IK
+N00  PASS         Intégrité des références et sécurité
+N01  PASS         Collecte de preuves inter-repos
+N02  PASS         Topologie et propriété des liaisons
+N03  PASS         Contrats IK et dérive de schémas
+N04  PASS         API sortantes et routes entrantes
+N05  PASS         Événements, topics, abonnements
+N06  PASS         Dépendances et versions
+N07  PASS         Imports, CI et variables de service
+N08  SKIP         Obligations de frontière
+N09  PASS         Traces, enveloppes et reçus IK
 N10  SKIP         Sondes API opt-in (GET/HEAD)
-N11  PARTIAL      Continuité et qualification des parcours
-N12  PARTIAL      Preuves et qualification des parcours E2E
-N13  PARTIAL      Validation intégrale par dépôt, frontière et mode
+N11  PASS         Continuité et qualification des parcours
+N12  PASS         Preuves et qualification des parcours E2E
+N13  PASS         Validation intégrale par dépôt, frontière et mode
 N14  SKIP         Kit métier officiel Konnaxion–Orgo (pile locale d’essai)
+N04 · La concordance des routes ne prouve pas la réussite d’un appel entre applications.
+N05 · Un nom de canal commun ne prouve pas la livraison d’un message.
+N11 · La continuité observée ne certifie pas les parcours métier de bout en bout.
+N12 · La preuve d’un parcours déclaré ne valide pas les autres parcours non configurés.
 
 COUVERTURE : 54/54 dépôts; 0 tronqués
-PARCOURS : 0/1 suffisamment corroborés
+PARCOURS : 13/13 suffisamment corroborés
 E2E GLOBAL : NON CERTIFIÉ
-FRONTIÈRES À QUALIFIER : 44
+FRONTIÈRES À QUALIFIER : 0
 
 PRIORITÉS
-Collecte : 23 fichiers volumineux et 0 fichiers illisibles ignorés.
-E2E : 1 parcours sur 1 n’ont pas assez de preuves de livraison/réponse.
-Traces : importer des exports passifs attribués aux dépôts émetteur et récepteur.
-Preuves : 2 frontières obligatoires sans parcours corroboré; voir matrice-preuves-frontieres.csv.
-API : rattacher les appels statiques à des dépôts/routes via les endpoints déclarés; ne pas inférer les cibles.
+Les relations auditées sont qualifiées. Une preuve E2E globale exige toujours une couverture exhaustive des parcours.
 
-VALIDATION INTÉGRALE : 49/60 contrôles obligatoires PASS
+VALIDATION INTÉGRALE : 60/60 contrôles obligatoires PASS
 Détail : validation-integrale.json et exports/validation-integrale.csv
 
 Une route, un import ou une réponse GET ne valide pas un échange métier E2E.

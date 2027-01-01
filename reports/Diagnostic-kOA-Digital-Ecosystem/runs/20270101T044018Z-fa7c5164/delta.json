@@ -1,0 +1,62 @@
+{
+  "comparison_available": true,
+  "previous_run_id": "20270101T004124Z-09b38141",
+  "previous_verdict": "PASS",
+  "metrics": {
+    "inventory.present": {
+      "before": 54,
+      "after": 54,
+      "delta": 0
+    },
+    "inventory.truncated": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "api.static_calls": {
+      "before": 7,
+      "after": 7,
+      "delta": 0
+    },
+    "api.routes_matched": {
+      "before": 1,
+      "after": 1,
+      "delta": 0
+    },
+    "traces.correlated_pairs": {
+      "before": 113,
+      "after": 115,
+      "delta": 2
+    },
+    "journeys.evidence_complete": {
+      "before": 11,
+      "after": 13,
+      "delta": 2
+    }
+  },
+  "relations_added": [
+    {
+      "source": "Kristal-Framework",
+      "target": "kOA-Linux-Koali",
+      "contract": "kristal.framework.state-exchange/1.0.0",
+      "qualification": "ECHANGE_CORRELE"
+    }
+  ],
+  "relations_not_observed": [],
+  "relations_changed": [
+    {
+      "source": "Orgo",
+      "target": "Konnaxion",
+      "contract": "operational.reconsideration.recommended/1.0.0",
+      "before": "CONTRAT_OU_ROUTE",
+      "after": "ECHANGE_CORRELE"
+    },
+    {
+      "source": "Kristal-Framework",
+      "target": "kOA-Linux-Koali",
+      "contract": "",
+      "before": "ECHANGE_CORRELE",
+      "after": "DOCUMENTE"
+    }
+  ]
+}

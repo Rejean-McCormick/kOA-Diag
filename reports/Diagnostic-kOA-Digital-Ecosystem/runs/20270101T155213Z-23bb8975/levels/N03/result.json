@@ -1,0 +1,179 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T155213Z-23bb8975",
+  "level_id": "N03",
+  "level_name": "Contrats IK et dérive de schémas",
+  "purpose": "Valider versions, profils, verrous et intégrité des schémas de frontière",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T15:54:26+00:00",
+  "ended_at": "2027-01-01T15:54:27+00:00",
+  "verdict": "PASS",
+  "required": true,
+  "findings": [
+    {
+      "id": "contracts.schema.profiles.1",
+      "verdict": "PASS",
+      "category": "schema",
+      "message": "https://kristal.org/schemas/v6/kristal-state.schema.json — Deux verrous distincts vérifiés. Les états v6 ne sont pas interchangeables.",
+      "evidence": {
+        "id": "https://kristal.org/schemas/v6/kristal-state.schema.json",
+        "version": "",
+        "files": [
+          {
+            "repo": "Interaction-Kernel",
+            "file": "locks/kristal-v6.0.0-upstream/schemas/kristal-state.schema.json",
+            "digest": "3b83525838a41abe4a8f88358127f6d5f582b231d6ddd0fdb26c88c810917e9b",
+            "kind": "owner",
+            "lock": "locks/kristal-v6.0.0.lock.json",
+            "sha256": "sha256:47e5cd7fd3a801adfd230a7591a70a62ff89a39d42023d87fe99851bc32725c5"
+          },
+          {
+            "repo": "Konnaxion-Capsule-Manager",
+            "file": "tools/kristal-operations/retained-tools/Kristal/KristalDiag/contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Konnaxion-Capsule-Manager",
+            "file": "tools/kristal-operations/retained-tools/Kristal/KristalDiag/kristaldiag/resources/baseline/9.0.0-draft.1/schemas/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Konnaxion-Capsule-Manager",
+            "file": "tools/kristal-operations/retained-tools/Kristal/KristalDiag/kristaldiag/resources/contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Konstellation",
+            "file": "contracts/upstream/kristal-state-v6.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Kristal-Framework",
+            "file": "schemas/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "owner",
+            "lock": "contracts/v11-compatibility-lock.json",
+            "sha256": "sha256:8f3df9a93d6a7c0ca8d7143946ed6f2009ae6d6b5105b8e7d7e873b5288e807c"
+          },
+          {
+            "repo": "Kristal-Manager",
+            "file": "koa_upgrade_runs/runs/run-20261120T012750607983Z/staging/Kristal-kOA-Ecosystem/knowledge-base/schemas/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "archive"
+          },
+          {
+            "repo": "Kristal-Manager",
+            "file": "tools/KristalDiag/contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Kristal-Manager",
+            "file": "tools/KristalDiag/kristaldiag/resources/baseline/9.0.0-draft.1/schemas/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "Kristal-Manager",
+            "file": "tools/KristalDiag/kristaldiag/resources/contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "kristal-public",
+            "file": "kristals/prime-numbers/schemas/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "KristalDiag",
+            "file": "contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "KristalDiag",
+            "file": "kristaldiag/resources/baseline/9.0.0-draft.1/schemas/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          },
+          {
+            "repo": "KristalDiag",
+            "file": "kristaldiag/resources/contracts/v6/kristal-state.schema.json",
+            "digest": "c5eda4b2a31fdb6265d8ea97485ec79bda9c67ccab0b8567b5db47ff32551b60",
+            "kind": "copy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contracts.schema.profiles.2",
+      "verdict": "PASS",
+      "category": "schema",
+      "message": "levelupdiag.campaign-summary.v2 — Profils propriétaires distincts, copies et archive identifiées.",
+      "evidence": {
+        "id": "levelupdiag.campaign-summary.v2",
+        "version": "",
+        "files": [
+          {
+            "repo": "Konnaxion",
+            "file": "_BUG_HARVEST_REVIEW/LevelUpDiag/schemas/campaign-summary.schema.json",
+            "digest": "1b6c720b5edfb66deafea819b590669ea7734a9a8e598480946f213103ba9e1b",
+            "kind": "archive"
+          },
+          {
+            "repo": "LevelUpDiag-kOA-Linux",
+            "file": "schemas/campaign-summary.schema.json",
+            "digest": "4c6b03d0ca85131abbf258cd244a92258bf1f2f0e0dc2a8de29f38cb54566249",
+            "kind": "owner"
+          },
+          {
+            "repo": "LevelUpDiag-Orgo",
+            "file": "schemas/campaign-summary.schema.json",
+            "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+            "kind": "owner"
+          },
+          {
+            "repo": "LevelUpDiag-Orgo",
+            "file": "tools/tandem_tour7/payload/schemas/campaign-summary.schema.json",
+            "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+            "kind": "copy"
+          },
+          {
+            "repo": "LevelUpDiag-Orgo",
+            "file": "tools/tandem_tour7_v2/payload/schemas/campaign-summary.schema.json",
+            "digest": "b6e4f76b629c5840ba6c767f07539ac6cb994ef6d1d9934eae4c3cc14c1da3ae",
+            "kind": "copy"
+          },
+          {
+            "repo": "LevelUpDiag_SemantiK-Architect",
+            "file": "schemas/campaign-summary.schema.json",
+            "digest": "35ce6a6650846b368627dcb7156fe088a95800bef9bdd968575661a8430c0dc9",
+            "kind": "owner"
+          }
+        ]
+      }
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "schema_review_groups": 0,
+    "profiled_schema_files": 20,
+    "ik_contracts": 29,
+    "schemas": 661,
+    "issues": 0,
+    "schema_review": 0,
+    "upstream_quality": {
+      "N01": "PASS"
+    },
+    "worker_duration_seconds": 0.34
+  }
+}

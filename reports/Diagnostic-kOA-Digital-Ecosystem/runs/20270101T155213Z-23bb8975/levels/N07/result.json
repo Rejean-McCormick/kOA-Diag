@@ -1,0 +1,34 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T155213Z-23bb8975",
+  "level_id": "N07",
+  "level_name": "Imports, CI et variables de service",
+  "purpose": "Cartographier les références de code, workflows et variables sans secrets",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T15:54:27+00:00",
+  "ended_at": "2027-01-01T15:54:27+00:00",
+  "verdict": "PASS",
+  "required": false,
+  "findings": [
+    {
+      "id": "coupling.static.detected",
+      "verdict": "PASS",
+      "category": "coupling",
+      "message": "209 imports, 0 workflows, 23 références de configuration"
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "imports": 209,
+    "workflows": 0,
+    "env_edges": 23,
+    "upstream_quality": {
+      "N01": "PASS"
+    },
+    "worker_duration_seconds": 0.33
+  }
+}

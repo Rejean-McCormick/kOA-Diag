@@ -6,6 +6,7 @@
   "allowed_world_keys": [
     "fp-electromecanique-informatique"
   ],
-  "expires_utc": "2026-11-27T03:00:09.724511+00:00",
+  "orgo_test_port": 21117,
+  "expires_utc": "2027-01-01T16:41:11.756715+00:00",
   "notice": "Déclaration utilisateur uniquement ; aucune preuve indépendante d’isolement."
 }

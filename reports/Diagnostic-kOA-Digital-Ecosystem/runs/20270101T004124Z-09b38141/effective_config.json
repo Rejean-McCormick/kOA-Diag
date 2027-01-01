@@ -1,0 +1,446 @@
+{
+  "format": "koa.digital-ecosystem-diagnostic.config/v1",
+  "target_root": "C:\\mycode",
+  "control_dir": "reports/Diagnostic-kOA-Digital-Ecosystem",
+  "execution": {
+    "max_parallel": 4,
+    "default_timeout_seconds": 120,
+    "fail_fast": false,
+    "partial_dependencies_allowed": true
+  },
+  "interrepo": {
+    "format": "koa.interrepo-kernel.config/1",
+    "scan": {
+      "max_files_per_repo": 12000,
+      "max_file_bytes": 480000
+    },
+    "repo_aliases": {
+      "daat": "Daat",
+      "encyk": "EncyKlopedia",
+      "mediatheque-koa": "Mediatheque",
+      "kristal": "Kristal-Framework",
+      "ekole": "Ekole"
+    },
+    "service_endpoints": {
+      "Orgo": [
+        "http://127.0.0.1:21111"
+      ],
+      "Konnaxion": [
+        "http://127.0.0.1:21131"
+      ],
+      "Ekole": [
+        "http://127.0.0.1:21150",
+        "http://127.0.0.1:21151"
+      ],
+      "Skope": [
+        "http://127.0.0.1:21140"
+      ],
+      "initkoa": [
+        "http://127.0.0.1:21120"
+      ]
+    },
+    "relations": [
+      {
+        "source": "Orgo",
+        "target": "Orgo-Worlds",
+        "reference": "apps/api/src/orgo/modules/education/world-peer.ts"
+      }
+    ],
+    "exchange_trace_files": [
+      {
+        "owner_repo": "Konnaxion",
+        "path": "preuves/konnaxion-orgo/20261231T212802Z-f20e68/konnaxion-observations.json",
+        "sha256": "24a4b6131e57291138a6b9dd687cc5e73012f1511206cf0b320ad84713b54f0c",
+        "mode": "autonome"
+      },
+      {
+        "owner_repo": "Orgo",
+        "path": "preuves/konnaxion-orgo/20261231T212802Z-f20e68/orgo-observations.json",
+        "sha256": "d48d802e94c3377b899af049d3c6de39acd95742ea9d5ebf9bbe689e3a72c9e7",
+        "mode": "autonome"
+      },
+      {
+        "owner_repo": "Konnaxion",
+        "path": "preuves/konnaxion-orgo/20261231T205244Z-7225b3/konnaxion-observations.json",
+        "sha256": "196349eb4621ba0d7a9d3333c6a1a003c2b18aa72a8ec57170413f8ca8d2f41c",
+        "mode": "integre"
+      },
+      {
+        "owner_repo": "Orgo",
+        "path": "preuves/konnaxion-orgo/20261231T205244Z-7225b3/orgo-observations.json",
+        "sha256": "b3836e101ba61f178a2c9b8d0abdd0d26ba4f49de857ddfa0e51593596592e16",
+        "mode": "integre"
+      },
+      {
+        "owner_repo": "SemantiK-Architect",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sa-export.json",
+        "sha256": "84ee8531661716b84ebd4fe87484eefcb4f848e2f8f05eb4c5ca65d6ef631b4a"
+      },
+      {
+        "owner_repo": "SemantiK_Runtime_Orchestrator",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sro-export.json",
+        "sha256": "d11f3bdda393ddc66f682257e7399cb6ed90c24519bc61c58d5af910345757a4"
+      },
+      {
+        "owner_repo": "SemantiK-Architect",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sa-export.json",
+        "sha256": "4abfd0a6be55639f16b5beb9355f6e4c43b5bcfa646edb8f5b4fe377229381f4"
+      },
+      {
+        "owner_repo": "SemantiK_Runtime_Orchestrator",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sro-export.json",
+        "sha256": "b1fd2dc144d8508f064c0f088e6dee365b406d939a5d0d1336a1bb31562657e8"
+      },
+      {
+        "owner_repo": "SemantiK-Architect",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sa-export.json",
+        "sha256": "55e68dc7dc1391728109dae46aff11e1faaee77e6ab7a448104714fb599ccbec"
+      },
+      {
+        "owner_repo": "SemantiK_Runtime_Orchestrator",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sro-export.json",
+        "sha256": "58cb2773f8b9405225b81a69ce7247312ef5fd53bd817b233a96f517b85ee289"
+      },
+      {
+        "owner_repo": "SemantiK-Architect",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sa-export.json",
+        "sha256": "8c365aca5b3b9d67c1722a5209e518833079b243822d2713e61a981bfafe1ee0"
+      },
+      {
+        "owner_repo": "SemantiK_Runtime_Orchestrator",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sro-export.json",
+        "sha256": "bf30abb5c8a8c0defb4e7fa7d89a2de505ed369e6f979ac5038e759ef7124c53"
+      },
+      {
+        "owner_repo": "Kontexte",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Kontexte.json",
+        "sha256": "68a17e7fab815e94432186d610858d46bd393698a3e404fab937668bab56a99c"
+      },
+      {
+        "owner_repo": "Orgo",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Orgo.json",
+        "sha256": "7aa85194fca8f95336966e3122b240cb2090a1812e06b83bba22190f419d1ffb"
+      },
+      {
+        "owner_repo": "Orgo",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo.json",
+        "sha256": "6950e0364f5431f3ae9629ff7978ddad2996ecef001c12e0768851460699f7d9"
+      },
+      {
+        "owner_repo": "Orgo-Worlds",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo-Worlds.json",
+        "sha256": "90960bb0ac7be7ffb0c78d8edf26d2d3942f6d13ea6b1f97c845e122c849f456"
+      },
+      {
+        "owner_repo": "Kontexte",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Kontexte.json",
+        "sha256": "d74682729fd22545d29aa9404acbb309fd362b428ae40f9b450ee2ffb0479c02"
+      },
+      {
+        "owner_repo": "Orgo",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Orgo.json",
+        "sha256": "0114f252c63763f4429a60a483989d17b3c1da1e2dbe03ac75f223a3d6a228d5"
+      },
+      {
+        "owner_repo": "Orgo",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo.json",
+        "sha256": "27e3279228574aaaa4bd8421f66ccf09210782334b40d07ceed603a2db062f42"
+      },
+      {
+        "owner_repo": "Orgo-Worlds",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo-Worlds.json",
+        "sha256": "e4526c8a70daeebd93fc4e9b89372195a77f27fe36ceea7fa443c7564b7a810a"
+      },
+      {
+        "owner_repo": "Kristal-Framework",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-Kristal-Framework.json",
+        "sha256": "0cc064470a93e05263f0135ae5f84d6c75491109d5555e3bdc6820a4c4c1ee70"
+      },
+      {
+        "owner_repo": "kOA-Linux-Koali",
+        "mode": "autonome",
+        "path": "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-kOA-Linux-Koali.json",
+        "sha256": "99bcf99c56aadbea95a2930b309128e5c74d39df6b237b7e25f20681881d689d"
+      },
+      {
+        "owner_repo": "Kristal-Framework",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-Kristal-Framework.json",
+        "sha256": "854f1b16c717ca9387eeaffb5204538c2af1fbcd6afa9fe8a97fe0133eb74bf0"
+      },
+      {
+        "owner_repo": "kOA-Linux-Koali",
+        "mode": "integre",
+        "path": "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-kOA-Linux-Koali.json",
+        "sha256": "40cdd609a378a0dc4a42f49ea76c66f3e874b8257f69479d199c61f5c7b22ec5"
+      }
+    ],
+    "ik": {
+      "trace_files": [],
+      "probes": [
+        {
+          "id": "orgo-ready-example-disabled",
+          "label": "Orgo readiness (exemple, non preuve E2E)",
+          "enabled": false,
+          "source": "Konnaxion",
+          "target": "Orgo",
+          "kind": "readiness",
+          "method": "GET",
+          "url": "http://127.0.0.1:21111/health/ready",
+          "expect_status": [
+            200
+          ],
+          "expect_content_type": "application/json",
+          "expect_json": {
+            "status": "ready"
+          }
+        }
+      ]
+    },
+    "boundary_expectations": [],
+    "journeys": [
+      {
+        "id": "konnaxion-orgo-decision-impact",
+        "nodes": [
+          "Konnaxion",
+          "Orgo",
+          "Konnaxion"
+        ],
+        "enabled": true,
+        "required": true,
+        "require_response": true,
+        "description": "Parcours contractuel QUALIFIED local: governance.decision.execute puis accountability.impact.publish via IK; preuve passive v5.3 à fournir.",
+        "contract_refs": [
+          "governance.decision.execute/1.0.0",
+          "accountability.impact.publish/1.0.0"
+        ],
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/contract-map.md",
+          "docs/2-Technical-Reference/40-integration/orgo-konnaxion/index.md"
+        ]
+      },
+      {
+        "id": "encyklopedia-daat-kristal-v6",
+        "nodes": [
+          "EncyKlopedia",
+          "Daat",
+          "Kristal-Framework"
+        ],
+        "enabled": false,
+        "required": false,
+        "require_response": false,
+        "description": "Baseline v6 figée; activer seulement après confirmation d’une identité de transaction partagée et des exports de preuves.",
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/contract-map.md",
+          "docs/2-Technical-Reference/40-integration/knowledge-projection-contract-set.json",
+          "docs/2-Technical-Reference/40-integration/knowledge-projection.md"
+        ]
+      },
+      {
+        "id": "orgo-daat-kristal-owner-export",
+        "nodes": [
+          "Orgo",
+          "Daat",
+          "Kristal-Framework"
+        ],
+        "enabled": false,
+        "required": false,
+        "require_response": false,
+        "description": "Flux owner-specific; activation conditionnelle aux exports réels et à la corrélation d’identités.",
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/contract-map.md"
+        ]
+      },
+      {
+        "id": "encyk-v2-mediatheque-c6",
+        "nodes": [
+          "EncyKlopedia",
+          "Mediatheque"
+        ],
+        "enabled": false,
+        "required": false,
+        "require_response": true,
+        "description": "C6 en attente de récepteur/receipt, déclaré mais désactivé jusqu’à acceptation indépendante.",
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/contract-map.md",
+          "docs/2-Technical-Reference/40-integration/orchestration-c0/README.md"
+        ]
+      },
+      {
+        "id": "authoring-manager-konstellation-v10",
+        "nodes": [
+          "Kristal-Authoring-Kit",
+          "Kristal-Manager",
+          "Konstellation-Light"
+        ],
+        "enabled": false,
+        "required": false,
+        "require_response": true,
+        "description": "C1→C4 bloqué/non qualifié. Parcours préparé, désactivé sans homologation de l’index et du read surface.",
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/contract-map.md",
+          "docs/2-Technical-Reference/40-integration/kristal-v10-alignment/contracts-and-versions.md"
+        ]
+      },
+      {
+        "id": "skope-encyk-acquisition-candidate",
+        "nodes": [
+          "Skope",
+          "EncyKlopedia"
+        ],
+        "enabled": false,
+        "required": false,
+        "require_response": false,
+        "description": "Handoff source review candidat. Ne pas prétendre à un échange intégré.",
+        "documentation_refs": [
+          "docs/2-Technical-Reference/40-integration/skope-ekole/index.md"
+        ]
+      },
+      {
+        "id": "semantik-conformance-autonome-2",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-autonome-3",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-integre-2",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "semantik-conformance-integre-3",
+        "nodes": [
+          "SemantiK-Architect",
+          "SemantiK_Runtime_Orchestrator"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kontexte-scenario-autonome",
+        "nodes": [
+          "Kontexte",
+          "Orgo"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "orgo-worlds-scope-autonome",
+        "nodes": [
+          "Orgo",
+          "Orgo-Worlds"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kontexte-scenario-integre",
+        "nodes": [
+          "Kontexte",
+          "Orgo"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "orgo-worlds-scope-integre",
+        "nodes": [
+          "Orgo",
+          "Orgo-Worlds"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kristal-local-candidate-autonome",
+        "nodes": [
+          "Kristal-Framework",
+          "kOA-Linux-Koali"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      },
+      {
+        "id": "kristal-local-candidate-integre",
+        "nodes": [
+          "Kristal-Framework",
+          "kOA-Linux-Koali"
+        ],
+        "mode": "integre",
+        "required": false,
+        "contract_refs": [
+          ""
+        ]
+      }
+    ],
+    "expected_api_links": [],
+    "evidence_policy": {
+      "require_timestamps": true,
+      "max_age_hours": 168,
+      "strict_evidence": true,
+      "mode": "non_renseigne",
+      "reference_revisions": {}
+    }
+  }
+}

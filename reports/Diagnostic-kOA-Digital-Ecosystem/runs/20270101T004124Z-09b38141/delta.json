@@ -1,0 +1,40 @@
+{
+  "comparison_available": true,
+  "previous_run_id": "20270101T003758Z-92ddef83",
+  "previous_verdict": "WARN",
+  "metrics": {
+    "inventory.present": {
+      "before": 54,
+      "after": 54,
+      "delta": 0
+    },
+    "inventory.truncated": {
+      "before": 0,
+      "after": 0,
+      "delta": 0
+    },
+    "api.static_calls": {
+      "before": 6,
+      "after": 7,
+      "delta": 1
+    },
+    "api.routes_matched": {
+      "before": 0,
+      "after": 1,
+      "delta": 1
+    },
+    "traces.correlated_pairs": {
+      "before": 113,
+      "after": 113,
+      "delta": 0
+    },
+    "journeys.evidence_complete": {
+      "before": 11,
+      "after": 11,
+      "delta": 0
+    }
+  },
+  "relations_added": [],
+  "relations_not_observed": [],
+  "relations_changed": []
+}

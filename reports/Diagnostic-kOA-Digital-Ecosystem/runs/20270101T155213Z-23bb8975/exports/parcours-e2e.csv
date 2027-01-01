@@ -1,0 +1,14 @@
+﻿id;status;verified_hops;required;reason
+konnaxion-orgo-decision-impact;EVIDENCE_COMPLETE;2;True;Transaction unique corroborée sur tous les sauts
+semantik-conformance-autonome-2;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+semantik-conformance-autonome-3;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+semantik-conformance-integre-2;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+semantik-conformance-integre-3;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+kontexte-scenario-autonome;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+orgo-worlds-scope-autonome;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+kontexte-scenario-integre;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+orgo-worlds-scope-integre;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+reconsideration-autonome;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+kristal-signed-autonome;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+reconsideration-integre;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts
+kristal-signed-integre;EVIDENCE_COMPLETE;1;False;Transaction unique corroborée sur tous les sauts

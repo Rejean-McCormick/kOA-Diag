@@ -1,0 +1,17 @@
+Diagnostic kOA · Clôture
+Campagne 20270101T044018Z-fa7c5164
+PRET_POUR_REVUE_FINALE
+
+Frontières obligatoires corroborées
+- autonome : 2/2
+- integre : 2/2
+
+Décisions de revue ouvertes : 0
+Décisions reportées : 0
+Frontières optionnelles à documenter : 0
+Sources documentaires alignées : oui
+
+Contrôles obligatoires à reprendre
+- Inventaire · Diag seulement · Rejean-McCormick/Karacter, Rejean-McCormick/Katalyse, Rejean-McCormick/Kolor, Rejean-McCormick/Kristalizer, Rejean-McCormick/diK
+
+Consulter cloture.json pour les détails. La décision de certification appartient au responsable.

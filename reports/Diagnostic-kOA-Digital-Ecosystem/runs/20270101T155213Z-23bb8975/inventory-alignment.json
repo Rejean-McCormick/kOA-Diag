@@ -1,0 +1,24 @@
+{
+  "source": "dated_snapshot_2026-11-10",
+  "diag_count": 54,
+  "audit_count": 49,
+  "common": 49,
+  "diag_only": [
+    "Rejean-McCormick/Karacter",
+    "Rejean-McCormick/Katalyse",
+    "Rejean-McCormick/Kolor",
+    "Rejean-McCormick/Kristalizer",
+    "Rejean-McCormick/diK"
+  ],
+  "audit_only": [],
+  "aligned": false,
+  "qualification": "PROFILS_COMPLEMENTAIRES_NON_CERTIFIANTS",
+  "supplemental_profiles": [
+    "Rejean-McCormick/Karacter",
+    "Rejean-McCormick/Katalyse",
+    "Rejean-McCormick/Kolor",
+    "Rejean-McCormick/Kristalizer",
+    "Rejean-McCormick/diK"
+  ],
+  "profile_revision": "bba6826cc1236bca600ef70c11cecf389612d196"
+}

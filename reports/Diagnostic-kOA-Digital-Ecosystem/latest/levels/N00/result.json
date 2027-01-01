@@ -4,14 +4,14 @@
   "standard_version": "1.0.0",
   "suite": "Diagnostic du kOA Digital Ecosystem",
   "suite_version": "6.0.3",
-  "run_id": "20261231T003553Z-f5ddb655",
+  "run_id": "20270101T155213Z-23bb8975",
   "level_id": "N00",
   "level_name": "Intégrité des références et sécurité",
   "purpose": "Valider le registre, les manifests et les limites de sécurité",
   "target_repo_root": "C:\\mycode",
-  "started_at": "2026-12-31T00:35:53+00:00",
-  "ended_at": "2026-12-31T00:35:53+00:00",
-  "verdict": "WARN",
+  "started_at": "2027-01-01T15:52:13+00:00",
+  "ended_at": "2027-01-01T15:52:13+00:00",
+  "verdict": "PASS",
   "required": true,
   "findings": [
     {
@@ -20,7 +20,7 @@
       "category": "references",
       "message": "repositories.json lisible",
       "evidence": {
-        "sha256": "1d3ae0ffa702bbd3e26534e840128962bff75662e81130a6bf522732179d5107",
+        "sha256": "e8cf7a030aed1138526afdecb971db5f740175d462edc71ffaac1360cfc35323",
         "type": "list"
       }
     },
@@ -30,7 +30,7 @@
       "category": "references",
       "message": "graph-registry.v1.json lisible",
       "evidence": {
-        "sha256": "d6cafce739e57cf071b311c25a96d4851c722e7d6c25f269fa33afcc968a7a81",
+        "sha256": "a42b5c093173fa28ef53f80905cf39c0724ff84a98bd5a05bc34ffe975174f32",
         "type": "dict"
       }
     },
@@ -40,7 +40,7 @@
       "category": "references",
       "message": "graph-focus.v1.json lisible",
       "evidence": {
-        "sha256": "617861a2403c8730f7ed13c35e1e4b7fdfbcd205b98402242f31a7d03467c9dd",
+        "sha256": "57130891d98aee44278e61db528c45201479bd695836d5216bf8d16257146fc3",
         "type": "dict"
       }
     },
@@ -51,20 +51,19 @@
       "message": "54 dépôts dans le registre"
     },
     {
-      "id": "inventory.audit.reference.difference",
-      "verdict": "WARN",
+      "id": "inventory.audit.supplemental",
+      "verdict": "PASS",
       "category": "references",
-      "message": "Écart entre l’inventaire de référence Audit et la liste Diagnostic : revue nécessaire",
+      "message": "Référence Audit de 49 dépôts et 5 profils complémentaires vérifiés.",
       "evidence": {
-        "diag_only": [
+        "profiles": [
           "Rejean-McCormick/Karacter",
           "Rejean-McCormick/Katalyse",
           "Rejean-McCormick/Kolor",
           "Rejean-McCormick/Kristalizer",
           "Rejean-McCormick/diK"
         ],
-        "audit_only": [],
-        "source": "dated_snapshot_2026-11-10"
+        "revision": "bba6826cc1236bca600ef70c11cecf389612d196"
       }
     },
     {
@@ -76,15 +75,15 @@
   ],
   "artifacts": [],
   "metrics": {
-    "repositories.json_sha256": "1d3ae0ffa702bbd3e26534e840128962bff75662e81130a6bf522732179d5107",
-    "graph-registry.v1.json_sha256": "d6cafce739e57cf071b311c25a96d4851c722e7d6c25f269fa33afcc968a7a81",
-    "graph-focus.v1.json_sha256": "617861a2403c8730f7ed13c35e1e4b7fdfbcd205b98402242f31a7d03467c9dd",
+    "repositories.json_sha256": "e8cf7a030aed1138526afdecb971db5f740175d462edc71ffaac1360cfc35323",
+    "graph-registry.v1.json_sha256": "a42b5c093173fa28ef53f80905cf39c0724ff84a98bd5a05bc34ffe975174f32",
+    "graph-focus.v1.json_sha256": "57130891d98aee44278e61db528c45201479bd695836d5216bf8d16257146fc3",
     "inventory_declared": 54,
-    "registry_rows": 61,
+    "registry_rows": 88,
     "audit_inventory_diag_count": 54,
     "audit_inventory_reference_count": 49,
     "audit_inventory_unmatched": 5,
     "upstream_quality": {},
-    "worker_duration_seconds": 0.66
+    "worker_duration_seconds": 0.39
   }
 }

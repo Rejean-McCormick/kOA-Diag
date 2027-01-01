@@ -1,0 +1,8 @@
+﻿source;target;method;path;status;mapping
+Koali-Scenario-Mosaic;;GET;/health/ready;APPEL_LOCAL;appel_local
+Konnaxion-Capsule-Manager;;UNKNOWN;/health/ready/;SONDE_PREPARATION;non_resolu
+Konstellation;;GET;/api/bootstrap;APPEL_LOCAL;appel_local
+Konstellation;;POST;/api/query;APPEL_LOCAL;appel_local
+Konstellation;;GET;/;APPEL_LOCAL;appel_local
+Orgo;Orgo-Worlds;POST;/education/scope;ROUTE_CORRESPONDANTE;revue_https
+Orgo;;GET;/health/ready/;SONDE_PREPARATION;non_resolu

@@ -1,0 +1,37 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T004124Z-09b38141",
+  "level_id": "N09",
+  "level_name": "Traces, enveloppes et reçus IK",
+  "purpose": "Corréler passivement les preuves émises et reçues",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T00:42:35+00:00",
+  "ended_at": "2027-01-01T00:42:35+00:00",
+  "verdict": "PASS",
+  "required": false,
+  "findings": [
+    {
+      "id": "traces.correlated",
+      "verdict": "PASS",
+      "category": "evidence",
+      "message": "113 paires observées dont 113 avec provenance déclarée; 0 reçu(s) IK"
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "exported_exchanges": 113,
+    "correlated": 113,
+    "attested": 113,
+    "ik_receipts": 0,
+    "source_errors": 0,
+    "complementary_sources": 0,
+    "upstream_quality": {
+      "N01": "PASS"
+    },
+    "worker_duration_seconds": 0.28
+  }
+}

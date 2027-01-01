@@ -1,0 +1,36 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T155213Z-23bb8975",
+  "level_id": "N05",
+  "level_name": "Événements, topics, abonnements",
+  "purpose": "Comparer les publications et abonnements nommés",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T15:54:26+00:00",
+  "ended_at": "2027-01-01T15:54:27+00:00",
+  "verdict": "PASS",
+  "required": false,
+  "findings": [
+    {
+      "id": "events.none",
+      "verdict": "PASS",
+      "category": "event",
+      "message": "Aucun canal inter-repos détecté dans les sources analysées."
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "channels": 0,
+    "edges": 0,
+    "approved_event_boundaries": 0,
+    "local_occurrences": 238,
+    "scope_note": "Un nom de canal commun ne prouve pas la livraison d’un message.",
+    "upstream_quality": {
+      "N01": "PASS"
+    },
+    "worker_duration_seconds": 0.34
+  }
+}

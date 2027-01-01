@@ -1,0 +1,89 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T044018Z-fa7c5164",
+  "level_id": "N00",
+  "level_name": "Intégrité des références et sécurité",
+  "purpose": "Valider le registre, les manifests et les limites de sécurité",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T04:40:18+00:00",
+  "ended_at": "2027-01-01T04:40:18+00:00",
+  "verdict": "PASS",
+  "required": true,
+  "findings": [
+    {
+      "id": "references.repositories.json.readable",
+      "verdict": "PASS",
+      "category": "references",
+      "message": "repositories.json lisible",
+      "evidence": {
+        "sha256": "e8cf7a030aed1138526afdecb971db5f740175d462edc71ffaac1360cfc35323",
+        "type": "list"
+      }
+    },
+    {
+      "id": "references.graph-registry.v1.json.readable",
+      "verdict": "PASS",
+      "category": "references",
+      "message": "graph-registry.v1.json lisible",
+      "evidence": {
+        "sha256": "a42b5c093173fa28ef53f80905cf39c0724ff84a98bd5a05bc34ffe975174f32",
+        "type": "dict"
+      }
+    },
+    {
+      "id": "references.graph-focus.v1.json.readable",
+      "verdict": "PASS",
+      "category": "references",
+      "message": "graph-focus.v1.json lisible",
+      "evidence": {
+        "sha256": "57130891d98aee44278e61db528c45201479bd695836d5216bf8d16257146fc3",
+        "type": "dict"
+      }
+    },
+    {
+      "id": "inventory.count",
+      "verdict": "PASS",
+      "category": "references",
+      "message": "54 dépôts dans le registre"
+    },
+    {
+      "id": "inventory.audit.supplemental",
+      "verdict": "PASS",
+      "category": "references",
+      "message": "Référence Audit de 49 dépôts et 5 profils complémentaires vérifiés.",
+      "evidence": {
+        "profiles": [
+          "Rejean-McCormick/Karacter",
+          "Rejean-McCormick/Katalyse",
+          "Rejean-McCormick/Kolor",
+          "Rejean-McCormick/Kristalizer",
+          "Rejean-McCormick/diK"
+        ],
+        "revision": "bba6826cc1236bca600ef70c11cecf389612d196"
+      }
+    },
+    {
+      "id": "security.no-target-commands",
+      "verdict": "PASS",
+      "category": "security",
+      "message": "Les niveaux de collecte et d’analyse lisent les dépôts. Le kit métier N14 est explicite et réservé à une pile d’essai."
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "repositories.json_sha256": "e8cf7a030aed1138526afdecb971db5f740175d462edc71ffaac1360cfc35323",
+    "graph-registry.v1.json_sha256": "a42b5c093173fa28ef53f80905cf39c0724ff84a98bd5a05bc34ffe975174f32",
+    "graph-focus.v1.json_sha256": "57130891d98aee44278e61db528c45201479bd695836d5216bf8d16257146fc3",
+    "inventory_declared": 54,
+    "registry_rows": 88,
+    "audit_inventory_diag_count": 54,
+    "audit_inventory_reference_count": 49,
+    "audit_inventory_unmatched": 5,
+    "upstream_quality": {},
+    "worker_duration_seconds": 0.28
+  }
+}

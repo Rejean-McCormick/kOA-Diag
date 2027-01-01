@@ -1,0 +1,573 @@
+{
+  "schema": "levelupdiag.report.v2",
+  "standard": "LevelUpDiag",
+  "standard_version": "1.0.0",
+  "suite": "Diagnostic du kOA Digital Ecosystem",
+  "suite_version": "6.0.3",
+  "run_id": "20270101T004124Z-09b38141",
+  "level_id": "N12",
+  "level_name": "Preuves et qualification des parcours E2E",
+  "purpose": "Qualifier les parcours explicites, saut par saut, sans inférer une transaction E2E depuis un simple healthcheck",
+  "target_repo_root": "C:\\mycode",
+  "started_at": "2027-01-01T00:42:36+00:00",
+  "ended_at": "2027-01-01T00:42:36+00:00",
+  "verdict": "PASS",
+  "required": false,
+  "findings": [
+    {
+      "id": "journey.konnaxion-orgo-decision-impact.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "konnaxion-orgo-decision-impact (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Konnaxion",
+            "target": "Orgo",
+            "contract": "governance.decision.execute/1.0.0",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "2f0c37dc4931ebb9",
+            "attempt_hash": "e62e5fdb71530f18",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/konnaxion-observations.json",
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/orgo-observations.json"
+            ],
+            "evidence_sha256": {
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/konnaxion-observations.json": "196349eb4621ba0d7a9d3333c6a1a003c2b18aa72a8ec57170413f8ca8d2f41c",
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/orgo-observations.json": "b3836e101ba61f178a2c9b8d0abdd0d26ba4f49de857ddfa0e51593596592e16"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2026-12-31T20:52:28.635+00:00",
+            "received_at": "2026-12-31T20:52:29.042+00:00",
+            "responded_at": "2026-12-31T20:52:29.118+00:00",
+            "completed_at": "2026-12-31T20:52:49.411+00:00",
+            "observed_revisions": [
+              [
+                "dd885405521297dc443f6c3484667c997f77fbff",
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68"
+              ]
+            ]
+          },
+          {
+            "source": "Orgo",
+            "target": "Konnaxion",
+            "contract": "accountability.impact.publish/1.0.0",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "2f0c37dc4931ebb9",
+            "attempt_hash": "48148650551940c7",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/konnaxion-observations.json",
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/orgo-observations.json"
+            ],
+            "evidence_sha256": {
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/orgo-observations.json": "b3836e101ba61f178a2c9b8d0abdd0d26ba4f49de857ddfa0e51593596592e16",
+              "preuves/konnaxion-orgo/20261231T205244Z-7225b3/konnaxion-observations.json": "196349eb4621ba0d7a9d3333c6a1a003c2b18aa72a8ec57170413f8ca8d2f41c"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2026-12-31T20:52:29.558+00:00",
+            "received_at": "2026-12-31T20:52:29.634+00:00",
+            "responded_at": "2026-12-31T20:52:29.635+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68",
+                "dd885405521297dc443f6c3484667c997f77fbff"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "4087c32518869322"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.semantik-conformance-autonome-2.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "semantik-conformance-autonome-2 (autonome): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "SemantiK-Architect",
+            "target": "SemantiK_Runtime_Orchestrator",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "3030ac73d1879010",
+            "attempt_hash": "34af7ccd7cfd94ad",
+            "mode": "autonome",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sa-export.json",
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sro-export.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sa-export.json": "84ee8531661716b84ebd4fe87484eefcb4f848e2f8f05eb4c5ca65d6ef631b4a",
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-2-sro-export.json": "d11f3bdda393ddc66f682257e7399cb6ed90c24519bc61c58d5af910345757a4"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:21:46.178+00:00",
+            "received_at": "2027-01-01T00:21:46.202+00:00",
+            "responded_at": "2027-01-01T00:21:46.211+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "f813b5dd6058b0a26af632aa0980fa1a2569cb4f",
+                "824c1ee79b3f7354e9ded207e3c7a90879c3fde7"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "edf5acb0812de72a"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.semantik-conformance-autonome-3.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "semantik-conformance-autonome-3 (autonome): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "SemantiK-Architect",
+            "target": "SemantiK_Runtime_Orchestrator",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "a4a18ec91f63a62a",
+            "attempt_hash": "1bba1285ddb35820",
+            "mode": "autonome",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sa-export.json",
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sro-export.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sa-export.json": "4abfd0a6be55639f16b5beb9355f6e4c43b5bcfa646edb8f5b4fe377229381f4",
+              "preuves/koadiag-simulations/20261231-local/sem-autonome-konstellation-fr-3-sro-export.json": "b1fd2dc144d8508f064c0f088e6dee365b406d939a5d0d1336a1bb31562657e8"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:21:47.820+00:00",
+            "received_at": "2027-01-01T00:21:47.844+00:00",
+            "responded_at": "2027-01-01T00:21:47.852+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "f813b5dd6058b0a26af632aa0980fa1a2569cb4f",
+                "824c1ee79b3f7354e9ded207e3c7a90879c3fde7"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "fbb4ccf18b69d357"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.semantik-conformance-integre-2.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "semantik-conformance-integre-2 (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "SemantiK-Architect",
+            "target": "SemantiK_Runtime_Orchestrator",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "792c4da0a500daed",
+            "attempt_hash": "b3dccf3c4c2b0948",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sa-export.json",
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sro-export.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sa-export.json": "55e68dc7dc1391728109dae46aff11e1faaee77e6ab7a448104714fb599ccbec",
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-2-sro-export.json": "58cb2773f8b9405225b81a69ce7247312ef5fd53bd817b233a96f517b85ee289"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:21:56.635+00:00",
+            "received_at": "2027-01-01T00:21:56.659+00:00",
+            "responded_at": "2027-01-01T00:21:56.670+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "f813b5dd6058b0a26af632aa0980fa1a2569cb4f",
+                "824c1ee79b3f7354e9ded207e3c7a90879c3fde7"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "cf9ed383c6538ce4"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.semantik-conformance-integre-3.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "semantik-conformance-integre-3 (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "SemantiK-Architect",
+            "target": "SemantiK_Runtime_Orchestrator",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "f28daca742cb4a01",
+            "attempt_hash": "4d24c4d88dbd3b45",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sa-export.json",
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sro-export.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sa-export.json": "8c365aca5b3b9d67c1722a5209e518833079b243822d2713e61a981bfafe1ee0",
+              "preuves/koadiag-simulations/20261231-local/sem-integre-konstellation-fr-3-sro-export.json": "bf30abb5c8a8c0defb4e7fa7d89a2de505ed369e6f979ac5038e759ef7124c53"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:21:58.878+00:00",
+            "received_at": "2027-01-01T00:21:58.914+00:00",
+            "responded_at": "2027-01-01T00:21:58.923+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "f813b5dd6058b0a26af632aa0980fa1a2569cb4f",
+                "824c1ee79b3f7354e9ded207e3c7a90879c3fde7"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "bcd6dcf0f51b4f68"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.kontexte-scenario-autonome.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "kontexte-scenario-autonome (autonome): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Kontexte",
+            "target": "Orgo",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "9e94a4a0dc73205b",
+            "attempt_hash": "9e94a4a0dc73205b",
+            "mode": "autonome",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Kontexte.json",
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Orgo.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Kontexte.json": "68a17e7fab815e94432186d610858d46bd393698a3e404fab937668bab56a99c",
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-autonome-Orgo.json": "7aa85194fca8f95336966e3122b240cb2090a1812e06b83bba22190f419d1ffb"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:24:28.913+00:00",
+            "received_at": "2027-01-01T00:24:40.027+00:00",
+            "responded_at": "2027-01-01T00:24:40.218+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "773f806c62caac879d5008672ddddd838978595c",
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "afc8730c873f7b66"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.orgo-worlds-scope-autonome.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "orgo-worlds-scope-autonome (autonome): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Orgo",
+            "target": "Orgo-Worlds",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "POST",
+            "path": "/education/scope",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "c31aa9da678d2c9e",
+            "attempt_hash": "c31aa9da678d2c9e",
+            "mode": "autonome",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo-Worlds.json",
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo.json": "6950e0364f5431f3ae9629ff7978ddad2996ecef001c12e0768851460699f7d9",
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-autonome-Orgo-Worlds.json": "90960bb0ac7be7ffb0c78d8edf26d2d3942f6d13ea6b1f97c845e122c849f456"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:24:48.858+00:00",
+            "received_at": "2027-01-01T00:24:48.898+00:00",
+            "responded_at": "2027-01-01T00:24:48.899+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68",
+                "22b337214cc74c3340407a3ca6e6c5dfa9eed7b6"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "fca4529edb52e398"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.kontexte-scenario-integre.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "kontexte-scenario-integre (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Kontexte",
+            "target": "Orgo",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "db78ecf99d008053",
+            "attempt_hash": "db78ecf99d008053",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Kontexte.json",
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Orgo.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Kontexte.json": "d74682729fd22545d29aa9404acbb309fd362b428ae40f9b450ee2ffb0479c02",
+              "preuves/koadiag-simulations/20261231-local/kontexte-scenario-integre-Orgo.json": "0114f252c63763f4429a60a483989d17b3c1da1e2dbe03ac75f223a3d6a228d5"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:24:49.348+00:00",
+            "received_at": "2027-01-01T00:25:00.356+00:00",
+            "responded_at": "2027-01-01T00:25:00.754+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "773f806c62caac879d5008672ddddd838978595c",
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "953127c7814679cf"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.orgo-worlds-scope-integre.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "orgo-worlds-scope-integre (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Orgo",
+            "target": "Orgo-Worlds",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "POST",
+            "path": "/education/scope",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "00523a655cd8e174",
+            "attempt_hash": "00523a655cd8e174",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo-Worlds.json",
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo.json": "27e3279228574aaaa4bd8421f66ccf09210782334b40d07ceed603a2db062f42",
+              "preuves/koadiag-simulations/20261231-local/orgo-worlds-scope-integre-Orgo-Worlds.json": "e4526c8a70daeebd93fc4e9b89372195a77f27fe36ceea7fa443c7564b7a810a"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:25:10.591+00:00",
+            "received_at": "2027-01-01T00:25:10.602+00:00",
+            "responded_at": "2027-01-01T00:25:10.602+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "2b274ae0346f8f687a6a75e05367808b0ecfee68",
+                "22b337214cc74c3340407a3ca6e6c5dfa9eed7b6"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "9c8a0c4d425548cd"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.kristal-local-candidate-autonome.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "kristal-local-candidate-autonome (autonome): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Kristal-Framework",
+            "target": "kOA-Linux-Koali",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "be5b8f1996ed492d",
+            "attempt_hash": "be5b8f1996ed492d",
+            "mode": "autonome",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-Kristal-Framework.json",
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-kOA-Linux-Koali.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-Kristal-Framework.json": "0cc064470a93e05263f0135ae5f84d6c75491109d5555e3bdc6820a4c4c1ee70",
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-autonome-kOA-Linux-Koali.json": "99bcf99c56aadbea95a2930b309128e5c74d39df6b237b7e25f20681881d689d"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:35:22.124+00:00",
+            "received_at": "2027-01-01T00:35:22.146+00:00",
+            "responded_at": "2027-01-01T00:35:22.647+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "e41e589760774f9217ce72f7dac4176e096c7399",
+                "7b08495fb7defb4085a1f83530b2cac9aec2e9e4"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "36766e03ec7e2e6b"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    },
+    {
+      "id": "journey.kristal-local-candidate-integre.evidence",
+      "verdict": "PASS",
+      "category": "e2e",
+      "message": "kristal-local-candidate-integre (integre): transaction corroborée sur tous les sauts.",
+      "evidence": {
+        "hops": [
+          {
+            "source": "Kristal-Framework",
+            "target": "kOA-Linux-Koali",
+            "contract": "",
+            "status": "FRONTIERE_CORROBOREE",
+            "method": "",
+            "path": "",
+            "channel": "",
+            "relation_reference_present": true,
+            "correlation_hash": "37e64dee89491d7f",
+            "attempt_hash": "37e64dee89491d7f",
+            "mode": "integre",
+            "evidence_files": [
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-Kristal-Framework.json",
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-kOA-Linux-Koali.json"
+            ],
+            "evidence_sha256": {
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-Kristal-Framework.json": "854f1b16c717ca9387eeaffb5204538c2af1fbcd6afa9fe8a97fe0133eb74bf0",
+              "preuves/koadiag-simulations/20261231-local/kristal-local-candidate-integre-kOA-Linux-Koali.json": "40cdd609a378a0dc4a42f49ea76c66f3e874b8257f69479d199c61f5c7b22ec5"
+            },
+            "complementary_observations": [],
+            "response_observed": true,
+            "response_ok": true,
+            "occurred_at": "2027-01-01T00:35:22.872+00:00",
+            "received_at": "2027-01-01T00:35:22.893+00:00",
+            "responded_at": "2027-01-01T00:35:23.355+00:00",
+            "completed_at": null,
+            "observed_revisions": [
+              [
+                "e41e589760774f9217ce72f7dac4176e096c7399",
+                "7b08495fb7defb4085a1f83530b2cac9aec2e9e4"
+              ]
+            ]
+          }
+        ],
+        "journey_hash": "d9a8816faef824d0"
+      },
+      "recommendation": "Validation basée sur exports fournis, pas une attestation cryptographique du comportement métier."
+    }
+  ],
+  "artifacts": [],
+  "metrics": {
+    "koali_summary_exports": 0,
+    "koali_dependency_indicators": 0,
+    "autonomous_complete": 5,
+    "integrated_complete": 6,
+    "configured": 11,
+    "evidence_complete": 11,
+    "incomplete": 0,
+    "scope_note": "La preuve d’un parcours déclaré ne valide pas les autres parcours non configurés.",
+    "upstream_quality": {
+      "N01": "PASS"
+    },
+    "worker_duration_seconds": 0.23
+  }
+}

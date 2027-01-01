@@ -1,0 +1,1 @@
+Les relations auditées sont qualifiées. Une preuve E2E globale exige toujours une couverture exhaustive des parcours.
