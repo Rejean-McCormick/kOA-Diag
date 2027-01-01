@@ -195,7 +195,20 @@
         ]
       },
       {
-        "id": "kristal-local-candidate-autonome",
+        "id": "reconsideration-autonome",
+        "nodes": [
+          "Orgo",
+          "Konnaxion"
+        ],
+        "mode": "autonome",
+        "required": false,
+        "require_response": false,
+        "contract_refs": [
+          "operational.reconsideration.recommended/1.0.0"
+        ]
+      },
+      {
+        "id": "kristal-signed-autonome",
         "nodes": [
           "Kristal-Framework",
           "kOA-Linux-Koali"
@@ -203,11 +216,24 @@
         "mode": "autonome",
         "required": false,
         "contract_refs": [
-          ""
+          "kristal.framework.state-exchange/1.0.0"
         ]
       },
       {
-        "id": "kristal-local-candidate-integre",
+        "id": "reconsideration-integre",
+        "nodes": [
+          "Orgo",
+          "Konnaxion"
+        ],
+        "mode": "integre",
+        "required": false,
+        "require_response": false,
+        "contract_refs": [
+          "operational.reconsideration.recommended/1.0.0"
+        ]
+      },
+      {
+        "id": "kristal-signed-integre",
         "nodes": [
           "Kristal-Framework",
           "kOA-Linux-Koali"
@@ -215,7 +241,7 @@
         "mode": "integre",
         "required": false,
         "contract_refs": [
-          ""
+          "kristal.framework.state-exchange/1.0.0"
         ]
       }
     ],
@@ -224,6 +250,12 @@
         "source": "Orgo",
         "target": "Orgo-Worlds",
         "reference": "apps/api/src/orgo/modules/education/world-peer.ts"
+      },
+      {
+        "source": "Kristal-Framework",
+        "target": "kOA-Linux-Koali",
+        "contract": "kristal.framework.state-exchange/1.0.0",
+        "reference": "profiles/state-exchange/state-exchange.schema.json"
       }
     ]
   }
